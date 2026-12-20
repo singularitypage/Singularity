@@ -15,7 +15,7 @@
       ostLabel: "Официальный саундтрек", play: 'Включить саундтрек', pause: 'Поставить саундтрек на паузу',
       next: 'Следующий трек', volume: 'Громкость саундтрека',
       tracks: ['Сингулярность · главная тема', 'Виктория · ночной город'],
-      handLabel: 'Активировать руку времени', verbsLabel: 'Темы цикла и связанные истории',
+      handLabel: "Активировать гравитационную пушку", verbsLabel: 'Темы цикла и связанные истории',
       parallaxLabel: 'Сингулярность 2: Параллакс'
     },
     en: {
@@ -25,7 +25,7 @@
       ostLabel: "Official soundtrack", play: 'Play soundtrack', pause: 'Pause soundtrack',
       next: 'Next track', volume: 'Soundtrack volume',
       tracks: ['Singularity · Main Theme', 'Victoria · Night City'],
-      handLabel: 'Activate the hand of time', verbsLabel: 'Themes of the cycle and related stories',
+      handLabel: "Activate gravity gun", verbsLabel: 'Themes of the cycle and related stories',
       parallaxLabel: 'Singularity 2: Parallax'
     },
     pl: {
@@ -35,7 +35,7 @@
       ostLabel: "Oficjalna ścieżka dźwiękowa", play: 'Włącz ścieżkę dźwiękową', pause: 'Wstrzymaj ścieżkę dźwiękową',
       next: 'Następny utwór', volume: 'Głośność ścieżki dźwiękowej',
       tracks: ['Singularność · motyw główny', 'Wiktoria · nocne miasto'],
-      handLabel: 'Aktywuj rękę czasu', verbsLabel: 'Motywy cyklu i powiązane historie',
+      handLabel: "Aktywuj działo grawitacyjne", verbsLabel: 'Motywy cyklu i powiązane historie',
       parallaxLabel: 'Singularność 2: Paralaksa'
     },
     uk: {
@@ -45,7 +45,7 @@
       ostLabel: "Офіційний саундтрек", play: 'Увімкнути саундтрек', pause: 'Поставити саундтрек на паузу',
       next: 'Наступний трек', volume: 'Гучність саундтреку',
       tracks: ['Сингулярність · головна тема', 'Вікторія · нічне місто'],
-      handLabel: 'Активувати руку часу', verbsLabel: 'Теми циклу та пов’язані історії',
+      handLabel: "Активувати гравітаційну гармату", verbsLabel: 'Теми циклу та пов’язані історії',
       parallaxLabel: 'Сингулярність 2: Паралакс'
     },
     be: {
@@ -55,7 +55,7 @@
       ostLabel: "Афіцыйны саўндтрэк", play: 'Уключыць саўндтрэк', pause: 'Паставіць саўндтрэк на паўзу',
       next: 'Наступны трэк', volume: 'Гучнасць саўндтрэка',
       tracks: ['Сінгулярнасць · галоўная тэма', 'Вікторыя · начны горад'],
-      handLabel: 'Актываваць руку часу', verbsLabel: 'Тэмы цыклу і звязаныя гісторыі',
+      handLabel: "Актываваць гравітацыйную гармату", verbsLabel: 'Тэмы цыклу і звязаныя гісторыі',
       parallaxLabel: 'Сінгулярнасць 2: Паралакс'
     },
     es: {
@@ -65,7 +65,7 @@
       ostLabel: "Banda sonora oficial", play: "Reproducir banda sonora", pause: "Pausar banda sonora",
       next: "Siguiente pista", volume: "Volumen de la banda sonora",
       tracks: ["Singularidad · Tema principal", "Victoria · Ciudad Nocturna"],
-      handLabel: "Activa la mano del tiempo", verbsLabel: "Temas del ciclo e historias relacionadas.",
+      handLabel: "Activar pistola de gravedad", verbsLabel: "Temas del ciclo e historias relacionadas.",
       parallaxLabel: "Singularidad 2: Paralaje"
     },
     de: {
@@ -75,7 +75,7 @@
       ostLabel: "Offizieller Soundtrack", play: "Soundtrack abspielen", pause: "Soundtrack anhalten",
       next: "Nächster Titel", volume: "Soundtrack-Lautstärke",
       tracks: ["Singularität · Hauptthema", "Victoria · Nachtstadt"],
-      handLabel: "Aktivieren Sie den Zeiger der Zeit", verbsLabel: "Themen des Zyklus und verwandte Geschichten",
+      handLabel: "Schwerkraftpistole aktivieren", verbsLabel: "Themen des Zyklus und verwandte Geschichten",
       parallaxLabel: "Singularität 2: Parallaxe"
     },
     fr: {
@@ -85,7 +85,7 @@
       ostLabel: "Bande originale officielle", play: "Jouer la bande-son", pause: "Mettre la bande-son en pause",
       next: "Piste suivante", volume: "Volume de la bande son",
       tracks: ["Singularité · Thème principal", "Victoria · Ville de nuit"],
-      handLabel: "Activer l'aiguille du temps", verbsLabel: "Thèmes du cycle et histoires associées",
+      handLabel: "Activer le pistolet à gravité", verbsLabel: "Thèmes du cycle et histoires associées",
       parallaxLabel: "Singularité 2 : Parallaxe"
     },
     it: {
@@ -95,7 +95,7 @@
       ostLabel: "Colonna sonora ufficiale", play: "Riproduci la colonna sonora", pause: "Metti in pausa la colonna sonora",
       next: "Traccia successiva", volume: "Volume della colonna sonora",
       tracks: ["Singolarità · Tema principale", "Victoria · Città Notturna"],
-      handLabel: "Attiva la lancetta del tempo", verbsLabel: "Temi del ciclo e storie correlate",
+      handLabel: "Attiva la pistola gravitazionale", verbsLabel: "Temi del ciclo e storie correlate",
       parallaxLabel: "Singolarità 2: Parallasse"
     },
     pt: {
@@ -105,7 +105,7 @@
       ostLabel: "Trilha sonora oficial", play: "Reproduzir trilha sonora", pause: "Pausar trilha sonora",
       next: "Próxima faixa", volume: "Volume da trilha sonora",
       tracks: ["Singularidade · Tema Principal", "Victoria · Cidade Noturna"],
-      handLabel: "Ative o ponteiro do tempo", verbsLabel: "Temas do ciclo e histórias relacionadas",
+      handLabel: "Ativar arma de gravidade", verbsLabel: "Temas do ciclo e histórias relacionadas",
       parallaxLabel: "Singularidade 2: Paralaxe"
     },
     nl: {
@@ -115,7 +115,7 @@
       ostLabel: "Officiële soundtrack", play: "Speel soundtrack af", pause: "Pauzeer de soundtrack",
       next: "Volgende nummer", volume: "Soundtrackvolume",
       tracks: ["Singulariteit · Hoofdthema", "Victoria · Nachtstad"],
-      handLabel: "Activeer de hand van de tijd", verbsLabel: "Thema's van de cyclus en aanverwante verhalen",
+      handLabel: "Activeer het zwaartekrachtpistool", verbsLabel: "Thema's van de cyclus en aanverwante verhalen",
       parallaxLabel: "Singulariteit 2: Parallax"
     },
     tr: {
@@ -125,7 +125,7 @@
       ostLabel: "Resmî film müziği", play: "Film müziğini çal", pause: "Film müziğini duraklat",
       next: "Sonraki parça", volume: "Film müziği ses düzeyi",
       tracks: ["Tekillik · Ana Tema", "Victoria · Gece Şehri"],
-      handLabel: "Zamanın İbresini Etkinleştirin", verbsLabel: "Döngünün temaları ve ilgili hikayeler",
+      handLabel: "Yerçekimi tabancasını etkinleştir", verbsLabel: "Döngünün temaları ve ilgili hikayeler",
       parallaxLabel: "Tekillik 2: Paralaks"
     },
     id: {
@@ -135,7 +135,7 @@
       ostLabel: "Soundtrack resmi", play: "Putar soundtrack", pause: "Jeda soundtrack",
       next: "Lagu berikutnya", volume: "Volume trek suara",
       tracks: ["Singularitas · Tema Utama", "Victoria · Kota Malam"],
-      handLabel: "Aktifkan jarum waktu", verbsLabel: "Tema siklus dan cerita terkait",
+      handLabel: "Aktifkan senjata gravitasi", verbsLabel: "Tema siklus dan cerita terkait",
       parallaxLabel: "Singularitas 2: Paralaks"
     },
     vi: {
@@ -145,7 +145,7 @@
       ostLabel: "Nhạc phim chính thức", play: "Phát nhạc phim", pause: "Tạm dừng nhạc phim",
       next: "Bài hát tiếp theo", volume: "Âm lượng nhạc phim",
       tracks: ["Điểm kỳ dị · Chủ đề chính", "Victoria · Thành phố về đêm"],
-      handLabel: "Kích hoạt bàn tay thời gian", verbsLabel: "Chủ đề của chu kỳ và những câu chuyện liên quan",
+      handLabel: "Kích hoạt súng trọng lực", verbsLabel: "Chủ đề của chu kỳ và những câu chuyện liên quan",
       parallaxLabel: "Điểm kỳ dị 2: Thị sai"
     },
     hi: {
@@ -155,7 +155,7 @@
       ostLabel: "आधिकारिक साउंडट्रैक", play: "साउंडट्रैक चलायें", pause: "साउंडट्रैक रोकें",
       next: "अगला ट्रैक", volume: "साउंडट्रैक वॉल्यूम",
       tracks: ["विलक्षणता · मुख्य विषयवस्तु", "विक्टोरिया · नाइट सिटी"],
-      handLabel: "समय की सुई को सक्रिय करें", verbsLabel: "चक्र के विषय और संबंधित कहानियाँ",
+      handLabel: "गुरुत्वाकर्षण बंदूक सक्रिय करें", verbsLabel: "चक्र के विषय और संबंधित कहानियाँ",
       parallaxLabel: "विलक्षणता 2: लंबन"
     },
     ar: {
@@ -165,7 +165,7 @@
       ostLabel: "الموسيقى التصويرية الرسمية", play: "تشغيل الموسيقى التصويرية", pause: "إيقاف الموسيقى التصويرية مؤقتًا",
       next: "المسار التالي", volume: "حجم الموسيقى التصويرية",
       tracks: ["التفرد · الموضوع الرئيسي", "فيكتوريا · نايت سيتي"],
-      handLabel: "تفعيل يد الوقت", verbsLabel: "موضوعات الدورة والقصص المرتبطة بها",
+      handLabel: "تفعيل بندقية الجاذبية", verbsLabel: "موضوعات الدورة والقصص المرتبطة بها",
       parallaxLabel: "التفرد 2: المنظر"
     },
     zh: {
@@ -175,7 +175,7 @@
       ostLabel: "官方原声带", play: "播放原声带", pause: "暂停配乐",
       next: "下一曲目", volume: "配乐音量",
       tracks: ["奇点·主旋律", "维多利亚·夜之城"],
-      handLabel: "激活时间之手", verbsLabel: "该周期的主题和相关故事",
+      handLabel: "启动重力枪", verbsLabel: "该周期的主题和相关故事",
       parallaxLabel: "奇点2：视差"
     },
     ja: {
@@ -185,7 +185,7 @@
       ostLabel: "公式サウンドトラック", play: "サウンドトラックを再生する", pause: "サウンドトラックを一時停止する",
       next: "次のトラック", volume: "サウンドトラックの音量",
       tracks: ["シンギュラリティ・メインテーマ", "ビクトリア・ナイトシティ"],
-      handLabel: "時の針を発動させる", verbsLabel: "サイクルのテーマと関連するストーリー",
+      handLabel: "重力砲を起動する", verbsLabel: "サイクルのテーマと関連するストーリー",
       parallaxLabel: "特異点 2: 視差"
     },
     ko: {
@@ -195,7 +195,7 @@
       ostLabel: "공식 사운드트랙", play: "사운드트랙 재생", pause: "사운드트랙 일시중지",
       next: "다음 트랙", volume: "사운드트랙 볼륨",
       tracks: ["특이점 · 메인 테마", "빅토리아 · 나이트 시티"],
-      handLabel: "시간의 손을 활성화하다", verbsLabel: "주기의 주제와 관련 이야기",
+      handLabel: "중력 총 활성화", verbsLabel: "주기의 주제와 관련 이야기",
       parallaxLabel: "특이점 2: 시차"
     }
   };
@@ -460,7 +460,7 @@
 
 
   // ═══════════════════════════════════════════════════════════════════════
-  // Parallax · the Hand of Time, release five.
+  // Parallax · the Gravity Gun of Time, release twelve.
   // Clicking the little hand only arms the glove. The site stays intact.
   // Pull any element out: it detaches, falls under gravity and lies at the
   // bottom. Grab a lying object again to pick it up, drag it and throw it.

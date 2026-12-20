@@ -1729,3 +1729,109 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
   .parallax-scanlines, .parallax-signal { animation: none !important; opacity: 0 !important; transform: none !important; }
   .parallax-photo-plane .parallax-ghost--cyan, .parallax-photo-plane .parallax-ghost--rose { opacity: 0 !important; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Release twelve · white Parallax, gravity gun, richer stories, Amazon, v12
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 07 · The whole title is pure white. No gradient, no colour tint. ────── */
+.parallax-title,
+.parallax-number { color: #fff !important; }
+.parallax-title .parallax-title-name {
+  color: #fff !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  -webkit-text-fill-color: #fff !important;
+  filter: drop-shadow(0 3px 16px rgba(5, 9, 18, .42));
+  text-shadow: 0 4px 28px rgba(0, 0, 0, .42);
+}
+
+/* ── The Zero-Point Energy Field Manipulator replaces the little glove. ──── */
+.parallax-section > .magic-hand {
+  width: 78px; height: auto; opacity: .68;
+  filter: saturate(.96) brightness(1.04) drop-shadow(0 0 10px rgba(88, 203, 255, .2));
+  animation: gravity-gun-idle 9.5s ease-in-out infinite;
+  transition: opacity .35s ease, filter .35s ease;
+}
+.parallax-section > .magic-hand > svg {
+  display: block; width: 78px; height: auto; overflow: visible;
+  filter: drop-shadow(0 0 7px rgba(103, 219, 255, .2)) drop-shadow(0 4px 8px rgba(0, 0, 0, .62));
+  transition: transform .35s cubic-bezier(.2, .75, .2, 1), filter .35s ease;
+}
+.parallax-section > .magic-hand:hover,
+.parallax-section > .magic-hand:focus-visible { opacity: 1; filter: saturate(1.1) brightness(1.08); outline: none; }
+.parallax-section > .magic-hand:hover > svg,
+.parallax-section > .magic-hand:focus-visible > svg {
+  transform: translateY(-3px) rotate(-2.5deg) scale(1.09);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .55)) drop-shadow(0 0 11px rgba(103, 220, 255, .64)) drop-shadow(0 0 15px rgba(255, 154, 75, .25));
+}
+.parallax-section > .magic-hand:focus-visible { outline: 1px solid rgba(139, 229, 255, .82); outline-offset: 5px; border-radius: 8px; }
+.hand-mode .parallax-section > .magic-hand { opacity: .78; filter: saturate(1); }
+@keyframes gravity-gun-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-1.2deg); }
+}
+
+/* In the extraction mode the gun itself is the cursor; the core sits on the pointer. */
+.magic-cursor { width: 156px; margin: -43px 0 0 -116px; }
+.magic-cursor svg {
+  width: 156px; height: auto; overflow: visible; transform-origin: 74% 50%;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .42)) drop-shadow(0 0 12px rgba(94, 211, 255, .54));
+  transition: transform .13s ease, filter .13s ease;
+}
+.magic-cursor.is-grabbing svg {
+  transform: scale(1.08) rotate(-3deg);
+  filter: drop-shadow(0 12px 15px rgba(0, 0, 0, .42)) drop-shadow(0 0 17px rgba(114, 227, 255, .8)) drop-shadow(0 0 20px rgba(255, 162, 84, .25));
+}
+
+/* ── Richer emotional spectrum in the kinetic ribbon. ───────────────────── */
+.ticker-track { animation-duration: 96s; }
+
+/* ── Book stores: four destinations, Amazon has its own warm accent. ─────── */
+.stores {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 760px; gap: 9px;
+}
+.store {
+  gap: 6px; padding: 15px 13px; letter-spacing: .018em;
+  font-size: clamp(.86rem, 1.08vw, 1.03rem);
+}
+.store--amazon {
+  border-color: rgba(255, 175, 96, .42);
+  background: linear-gradient(135deg, #29180d 0%, #1c100a 56%, #27150b 100%);
+  box-shadow: 0 8px 24px rgba(76, 28, 3, .24), inset 0 1px 0 rgba(255, 203, 146, .19);
+}
+.store--amazon:hover {
+  border-color: rgba(255, 190, 118, .68);
+  background: linear-gradient(135deg, #352011 0%, #26140c 56%, #321b0e 100%);
+}
+.store--amazon .store-arrow { color: #ffb45f; }
+
+/* ── Site release number next to the copyright notice. ───────────────────── */
+.site-footer-version {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 9px 3px; border: 1px solid rgba(255, 213, 144, .27); border-radius: 999px;
+  color: rgba(255, 229, 174, .82); background: rgba(255, 210, 123, .055);
+  font: 700 9px/1.2 var(--mono); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
+}
+.site-footer-version b { color: #ffe4a1; font-weight: 700; letter-spacing: .035em; }
+
+@media (max-width: 1180px) and (min-width: 721px) {
+  .stores { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 580px; }
+  .store { padding: 15px 17px; font-size: 1rem; }
+}
+@media (max-width: 720px) {
+  .stores { grid-template-columns: 1fr; max-width: 390px; gap: 9px; margin-top: 25px; }
+  .store { padding: 15px 17px; font-size: 1rem; }
+  .parallax-section > .magic-hand { width: 64px; height: auto; top: 33%; right: 13px; bottom: auto; opacity: .78; }
+  .parallax-section > .magic-hand > svg { width: 64px; }
+  .site-footer-version { padding: 4px 8px 3px; font-size: 8.5px; letter-spacing: .045em; }
+}
+@media (max-width: 380px) {
+  .parallax-section > .magic-hand { width: 58px; height: auto; top: 33%; right: 11px; bottom: auto; }
+  .parallax-section > .magic-hand > svg { width: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parallax-section > .magic-hand { animation: none !important; transform: none !important; }
+}
