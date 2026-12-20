@@ -1,0 +1,790 @@
+/* Singularity — official one-page experience. Original interactive systems, no dependencies. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LANGS = ["ru", "en", "pl", "uk", "be", "es", "de", "fr", "it", "pt", "nl", "tr", "id", "vi", "hi", "ar", "zh", "ja", "ko"];
+  var state = { lang: LANGS.indexOf(root.dataset.lang) >= 0 ? root.dataset.lang : 'ru', menuOpen: false, langOpen: false };
+  var COPY = {
+    ru: {
+      title: 'Сингулярность — официальный сайт',
+      menuOpen: 'Открыть меню', menuClose: 'Закрыть меню', menuLabel: 'Навигация по сайту',
+      langLabel: 'Выбор языка', progress: 'Прогресс чтения',
+      ostLabel: 'Зимний саундтрек', play: 'Включить саундтрек', pause: 'Поставить саундтрек на паузу',
+      next: 'Следующий трек', volume: 'Громкость саундтрека',
+      tracks: ['Сингулярность · главная тема', 'Виктория · ночной город'],
+      handLabel: 'Активировать руку времени', verbsLabel: 'Темы цикла и связанные истории',
+      parallaxLabel: 'Сингулярность 2: Параллакс'
+    },
+    en: {
+      title: 'Singularity — Official Website',
+      menuOpen: 'Open menu', menuClose: 'Close menu', menuLabel: 'Site navigation',
+      langLabel: 'Choose language', progress: 'Reading progress',
+      ostLabel: 'Winter soundtrack', play: 'Play soundtrack', pause: 'Pause soundtrack',
+      next: 'Next track', volume: 'Soundtrack volume',
+      tracks: ['Singularity · Main Theme', 'Victoria · Night City'],
+      handLabel: 'Activate the hand of time', verbsLabel: 'Themes of the cycle and related stories',
+      parallaxLabel: 'Singularity 2: Parallax'
+    },
+    pl: {
+      title: 'Singularność — oficjalna strona',
+      menuOpen: 'Otwórz menu', menuClose: 'Zamknij menu', menuLabel: 'Nawigacja po stronie',
+      langLabel: 'Wybór języka', progress: 'Postęp czytania',
+      ostLabel: 'Zimowa ścieżka dźwiękowa', play: 'Włącz ścieżkę dźwiękową', pause: 'Wstrzymaj ścieżkę dźwiękową',
+      next: 'Następny utwór', volume: 'Głośność ścieżki dźwiękowej',
+      tracks: ['Singularność · motyw główny', 'Wiktoria · nocne miasto'],
+      handLabel: 'Aktywuj rękę czasu', verbsLabel: 'Motywy cyklu i powiązane historie',
+      parallaxLabel: 'Singularność 2: Paralaksa'
+    },
+    uk: {
+      title: 'Сингулярність — офіційний сайт',
+      menuOpen: 'Відкрити меню', menuClose: 'Закрити меню', menuLabel: 'Навігація сайтом',
+      langLabel: 'Вибір мови', progress: 'Прогрес читання',
+      ostLabel: 'Зимовий саундтрек', play: 'Увімкнути саундтрек', pause: 'Поставити саундтрек на паузу',
+      next: 'Наступний трек', volume: 'Гучність саундтреку',
+      tracks: ['Сингулярність · головна тема', 'Вікторія · нічне місто'],
+      handLabel: 'Активувати руку часу', verbsLabel: 'Теми циклу та пов’язані історії',
+      parallaxLabel: 'Сингулярність 2: Паралакс'
+    },
+    be: {
+      title: 'Сінгулярнасць — афіцыйны сайт',
+      menuOpen: 'Адкрыць меню', menuClose: 'Закрыць меню', menuLabel: 'Навігацыя па сайце',
+      langLabel: 'Выбар мовы', progress: 'Прагрэс чытання',
+      ostLabel: 'Зімовы саўндтрэк', play: 'Уключыць саўндтрэк', pause: 'Паставіць саўндтрэк на паўзу',
+      next: 'Наступны трэк', volume: 'Гучнасць саўндтрэка',
+      tracks: ['Сінгулярнасць · галоўная тэма', 'Вікторыя · начны горад'],
+      handLabel: 'Актываваць руку часу', verbsLabel: 'Тэмы цыклу і звязаныя гісторыі',
+      parallaxLabel: 'Сінгулярнасць 2: Паралакс'
+    },
+    es: {
+      title: "Singularidad — Sitio web oficial",
+      menuOpen: "abrir menú", menuClose: "Cerrar menú", menuLabel: "Navegación del sitio",
+      langLabel: "Elige idioma", progress: "Progreso de lectura",
+      ostLabel: "banda sonora de invierno", play: "Reproducir banda sonora", pause: "Pausar banda sonora",
+      next: "Siguiente pista", volume: "Volumen de la banda sonora",
+      tracks: ["Singularidad · Tema principal", "Victoria · Ciudad Nocturna"],
+      handLabel: "Activa la mano del tiempo", verbsLabel: "Temas del ciclo e historias relacionadas.",
+      parallaxLabel: "Singularidad 2: Paralaje"
+    },
+    de: {
+      title: "Singularität – Offizielle Website",
+      menuOpen: "Menü öffnen", menuClose: "Menü schließen", menuLabel: "Site-Navigation",
+      langLabel: "Sprache wählen", progress: "Lesefortschritt",
+      ostLabel: "Wintersoundtrack", play: "Soundtrack abspielen", pause: "Soundtrack anhalten",
+      next: "Nächster Titel", volume: "Soundtrack-Lautstärke",
+      tracks: ["Singularität · Hauptthema", "Victoria · Nachtstadt"],
+      handLabel: "Aktivieren Sie den Zeiger der Zeit", verbsLabel: "Themen des Zyklus und verwandte Geschichten",
+      parallaxLabel: "Singularität 2: Parallaxe"
+    },
+    fr: {
+      title: "Singularité — Site officiel",
+      menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu", menuLabel: "Navigation sur les sites",
+      langLabel: "Choisir la langue", progress: "Progression de la lecture",
+      ostLabel: "Bande originale d'hiver", play: "Jouer la bande-son", pause: "Mettre la bande-son en pause",
+      next: "Piste suivante", volume: "Volume de la bande son",
+      tracks: ["Singularité · Thème principal", "Victoria · Ville de nuit"],
+      handLabel: "Activer l'aiguille du temps", verbsLabel: "Thèmes du cycle et histoires associées",
+      parallaxLabel: "Singularité 2 : Parallaxe"
+    },
+    it: {
+      title: "Singolarità — Sito ufficiale",
+      menuOpen: "Apri il menu", menuClose: "Chiudi menù", menuLabel: "Navigazione del sito",
+      langLabel: "Scegli la lingua", progress: "Progresso della lettura",
+      ostLabel: "Colonna sonora invernale", play: "Riproduci la colonna sonora", pause: "Metti in pausa la colonna sonora",
+      next: "Traccia successiva", volume: "Volume della colonna sonora",
+      tracks: ["Singolarità · Tema principale", "Victoria · Città Notturna"],
+      handLabel: "Attiva la lancetta del tempo", verbsLabel: "Temi del ciclo e storie correlate",
+      parallaxLabel: "Singolarità 2: Parallasse"
+    },
+    pt: {
+      title: "Singularidade — Site Oficial",
+      menuOpen: "Abrir menu", menuClose: "Fechar menu", menuLabel: "Navegação no site",
+      langLabel: "Escolha o idioma", progress: "Progresso da leitura",
+      ostLabel: "Trilha sonora de inverno", play: "Reproduzir trilha sonora", pause: "Pausar trilha sonora",
+      next: "Próxima faixa", volume: "Volume da trilha sonora",
+      tracks: ["Singularidade · Tema Principal", "Victoria · Cidade Noturna"],
+      handLabel: "Ative o ponteiro do tempo", verbsLabel: "Temas do ciclo e histórias relacionadas",
+      parallaxLabel: "Singularidade 2: Paralaxe"
+    },
+    nl: {
+      title: "Singulariteit — Officiële website",
+      menuOpen: "Menu openen", menuClose: "Menu sluiten", menuLabel: "Sitenavigatie",
+      langLabel: "Kies taal", progress: "Vooruitgang lezen",
+      ostLabel: "Winterse soundtrack", play: "Speel soundtrack af", pause: "Pauzeer de soundtrack",
+      next: "Volgende nummer", volume: "Soundtrackvolume",
+      tracks: ["Singulariteit · Hoofdthema", "Victoria · Nachtstad"],
+      handLabel: "Activeer de hand van de tijd", verbsLabel: "Thema's van de cyclus en aanverwante verhalen",
+      parallaxLabel: "Singulariteit 2: Parallax"
+    },
+    tr: {
+      title: "Tekillik — Resmi Web Sitesi",
+      menuOpen: "Menüyü aç", menuClose: "Menüyü kapat", menuLabel: "Sitede gezinme",
+      langLabel: "Dil seçin", progress: "Okuma ilerlemesi",
+      ostLabel: "Kış müziği", play: "Film müziğini çal", pause: "Film müziğini duraklat",
+      next: "Sonraki parça", volume: "Film müziği ses düzeyi",
+      tracks: ["Tekillik · Ana Tema", "Victoria · Gece Şehri"],
+      handLabel: "Zamanın İbresini Etkinleştirin", verbsLabel: "Döngünün temaları ve ilgili hikayeler",
+      parallaxLabel: "Tekillik 2: Paralaks"
+    },
+    id: {
+      title: "Singularitas — Situs Resmi",
+      menuOpen: "Buka menunya", menuClose: "Tutup menunya", menuLabel: "Navigasi situs",
+      langLabel: "Pilih bahasa", progress: "Kemajuan membaca",
+      ostLabel: "Soundtrack musim dingin", play: "Putar soundtrack", pause: "Jeda soundtrack",
+      next: "Lagu berikutnya", volume: "Volume trek suara",
+      tracks: ["Singularitas · Tema Utama", "Victoria · Kota Malam"],
+      handLabel: "Aktifkan jarum waktu", verbsLabel: "Tema siklus dan cerita terkait",
+      parallaxLabel: "Singularitas 2: Paralaks"
+    },
+    vi: {
+      title: "Điểm kỳ dị — Trang web chính thức",
+      menuOpen: "Mở trình đơn", menuClose: "Đóng trình đơn", menuLabel: "Điều hướng trang web",
+      langLabel: "Chọn ngôn ngữ", progress: "Tiến trình đọc",
+      ostLabel: "Nhạc phim mùa đông", play: "Phát nhạc phim", pause: "Tạm dừng nhạc phim",
+      next: "Bài hát tiếp theo", volume: "Âm lượng nhạc phim",
+      tracks: ["Điểm kỳ dị · Chủ đề chính", "Victoria · Thành phố về đêm"],
+      handLabel: "Kích hoạt bàn tay thời gian", verbsLabel: "Chủ đề của chu kỳ và những câu chuyện liên quan",
+      parallaxLabel: "Điểm kỳ dị 2: Thị sai"
+    },
+    hi: {
+      title: "विलक्षणता - आधिकारिक वेबसाइट",
+      menuOpen: "मेनू खोलें", menuClose: "मेनू बंद करें", menuLabel: "साइट नेविगेशन",
+      langLabel: "भाषा चुनें", progress: "पढ़ने की प्रगति",
+      ostLabel: "शीतकालीन साउंडट्रैक", play: "साउंडट्रैक चलायें", pause: "साउंडट्रैक रोकें",
+      next: "अगला ट्रैक", volume: "साउंडट्रैक वॉल्यूम",
+      tracks: ["विलक्षणता · मुख्य विषयवस्तु", "विक्टोरिया · नाइट सिटी"],
+      handLabel: "समय की सुई को सक्रिय करें", verbsLabel: "चक्र के विषय और संबंधित कहानियाँ",
+      parallaxLabel: "विलक्षणता 2: लंबन"
+    },
+    ar: {
+      title: "التفرد – الموقع الرسمي",
+      menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة", menuLabel: "التنقل في الموقع",
+      langLabel: "اختر اللغة", progress: "تقدم القراءة",
+      ostLabel: "الموسيقى التصويرية الشتوية", play: "تشغيل الموسيقى التصويرية", pause: "إيقاف الموسيقى التصويرية مؤقتًا",
+      next: "المسار التالي", volume: "حجم الموسيقى التصويرية",
+      tracks: ["التفرد · الموضوع الرئيسي", "فيكتوريا · نايت سيتي"],
+      handLabel: "تفعيل يد الوقت", verbsLabel: "موضوعات الدورة والقصص المرتبطة بها",
+      parallaxLabel: "التفرد 2: المنظر"
+    },
+    zh: {
+      title: "奇点 — 官方网站",
+      menuOpen: "打开菜单", menuClose: "关闭菜单", menuLabel: "站点导航",
+      langLabel: "选择语言", progress: "阅读进度",
+      ostLabel: "冬天原声带", play: "播放原声带", pause: "暂停配乐",
+      next: "下一曲目", volume: "配乐音量",
+      tracks: ["奇点·主旋律", "维多利亚·夜之城"],
+      handLabel: "激活时间之手", verbsLabel: "该周期的主题和相关故事",
+      parallaxLabel: "奇点2：视差"
+    },
+    ja: {
+      title: "シンギュラリティ — 公式ウェブサイト",
+      menuOpen: "メニューを開く", menuClose: "メニューを閉じる", menuLabel: "サイトナビゲーション",
+      langLabel: "言語を選択してください", progress: "読書の進捗状況",
+      ostLabel: "冬のサウンドトラック", play: "サウンドトラックを再生する", pause: "サウンドトラックを一時停止する",
+      next: "次のトラック", volume: "サウンドトラックの音量",
+      tracks: ["シンギュラリティ・メインテーマ", "ビクトリア・ナイトシティ"],
+      handLabel: "時の針を発動させる", verbsLabel: "サイクルのテーマと関連するストーリー",
+      parallaxLabel: "特異点 2: 視差"
+    },
+    ko: {
+      title: "특이점 — 공식 웹사이트",
+      menuOpen: "메뉴 열기", menuClose: "메뉴 닫기", menuLabel: "사이트 탐색",
+      langLabel: "언어를 선택하세요", progress: "읽기 진행 상황",
+      ostLabel: "겨울 사운드트랙", play: "사운드트랙 재생", pause: "사운드트랙 일시중지",
+      next: "다음 트랙", volume: "사운드트랙 볼륨",
+      tracks: ["특이점 · 메인 테마", "빅토리아 · 나이트 시티"],
+      handLabel: "시간의 손을 활성화하다", verbsLabel: "주기의 주제와 관련 이야기",
+      parallaxLabel: "특이점 2: 시차"
+    }
+  };
+  function copy() { return COPY[state.lang]; }
+
+  // ── Soft snow: a handful of GPU-only flakes, restored in reduced-motion mode.
+  var snow = $('.snowfall');
+  if (snow && !reduceMotion) {
+    var count = window.innerWidth < 721 ? 25 : 42;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) {
+      var flake = document.createElement('i');
+      flake.className = 'snowflake';
+      flake.style.setProperty('--x', (Math.random() * 104 - 2).toFixed(2) + 'vw');
+      flake.style.setProperty('--s', (1.4 + Math.random() * 4.2).toFixed(2) + 'px');
+      flake.style.setProperty('--o', (.22 + Math.random() * .58).toFixed(2));
+      flake.style.setProperty('--dur', (13 + Math.random() * 18).toFixed(1) + 's');
+      flake.style.setProperty('--delay', (-Math.random() * 28).toFixed(1) + 's');
+      flake.style.setProperty('--drift', (Math.random() * 210 - 105).toFixed(0) + 'px');
+      flake.style.setProperty('--spin', (Math.random() * 380 - 190).toFixed(0) + 'deg');
+      frag.appendChild(flake);
+    }
+    snow.appendChild(frag);
+  }
+
+  // ── Header: glass on scroll, progress line, active chapter.
+  var head = $('.site-head');
+  var navLinks = $$('[data-nav]');
+  var sections = $$('main section[id], main footer[id]');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset;
+      head.classList.toggle('is-scrolled', y > 28);
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      root.style.setProperty('--progress', Math.min(1, Math.max(0, y / max)).toFixed(4));
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = entry.target.id;
+        entry.target.classList.add('is-active');
+        navLinks.forEach(function (link) { link.classList.toggle('is-active', link.getAttribute('href') === '#' + id); });
+      });
+    }, { rootMargin: '-38% 0px -52% 0px', threshold: 0 });
+    sections.forEach(function (section) { navObserver.observe(section); });
+  }
+
+  // ── Reveal on scroll. All content stays visible without JS / in reduced motion.
+  var reveals = $$('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: .12 });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  // ── Mobile / tablet full-screen menu.
+  var menuToggle = $('.menu-toggle');
+  var mobileMenu = $('#site-mobile-menu');
+  function syncMenu() {
+    root.classList.toggle('menu-open', state.menuOpen);
+    document.body.classList.toggle('menu-locked', state.menuOpen);
+    if (menuToggle) {
+      menuToggle.setAttribute('aria-expanded', state.menuOpen ? 'true' : 'false');
+      menuToggle.setAttribute('aria-label', state.menuOpen ? copy().menuClose : copy().menuOpen);
+    }
+    if (mobileMenu) mobileMenu.setAttribute('aria-hidden', state.menuOpen ? 'false' : 'true');
+  }
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      state.langOpen = false; syncLangMenu();
+      state.menuOpen = !state.menuOpen; syncMenu();
+      if (state.menuOpen) { var first = $('.mobile-nav a'); if (first) window.setTimeout(function () { first.focus({ preventScroll: true }); }, 80); }
+    });
+  }
+  $$('.mobile-nav a').forEach(function (a) { a.addEventListener('click', function () { state.menuOpen = false; syncMenu(); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.langOpen) { e.stopPropagation(); closeLangMenu(true); return; } if (e.key === 'Escape' && state.menuOpen) { state.menuOpen = false; syncMenu(); if (menuToggle) menuToggle.focus({ preventScroll: true }); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1120 && state.menuOpen) { state.menuOpen = false; syncMenu(); } }, { passive: true });
+  syncMenu();
+
+  // ── Story films: load lazily when their chapter approaches, play while in view.
+  var trailers = $$('video[data-scene-video]');
+  function hydrate(video) {
+    if (video.getAttribute('src')) return;
+    var src = video.getAttribute('data-src');
+    if (src) { video.setAttribute('src', src); video.load(); }
+  }
+  function playScene(video) {
+    hydrate(video);
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var filmObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) playScene(v); else v.pause();
+      });
+    }, { rootMargin: '18% 0px 18% 0px', threshold: .08 });
+    trailers.forEach(function (v) { filmObserver.observe(v); });
+  } else {
+    trailers.forEach(function (v) { v.autoplay = false; hydrate(v); });
+  }
+
+  // ── Original soundtrack player: two full-quality themes, volume, next, chapter shortcut.
+  var dock = $('#ost-dock');
+  var audio = $('#ost-audio');
+  var ostToggle = $('#ost-toggle');
+  var ostNext = $('#ost-next');
+  var ostVolume = $('#ost-volume');
+  var ostPercent = $('#ost-percent');
+  var ostTitle = $('#ost-title');
+  var tracks = [
+    { id: 'main', src: 'assets/music.mp3', ru: 'Сингулярность · главная тема', en: 'Singularity · Main Theme', pl: 'Singularność · motyw główny', uk: 'Сингулярність · головна тема', be: 'Сінгулярнасць · галоўная тэма' },
+    { id: 'victoria', src: 'assets/victoria_intro_music.mp3', ru: 'Виктория · ночной город', en: 'Victoria · Night City', pl: 'Wiktoria · nocne miasto', uk: 'Вікторія · нічне місто', be: 'Вікторыя · начны горад' }
+  ];
+  var ostIndex = 0;
+  var storedVol = .7;
+  try { storedVol = parseFloat(localStorage.getItem('singularity.volume')); } catch (e) {}
+  if (!isFinite(storedVol)) storedVol = .7;
+  storedVol = Math.min(1, Math.max(0, storedVol));
+  audio.volume = storedVol;
+  function track() { return tracks[ostIndex]; }
+  function syncOST() {
+    var playing = !audio.paused && !audio.ended;
+    var t = track();
+    dock.classList.toggle('is-playing', playing);
+    dock.dataset.track = t.id;
+    dock.setAttribute('aria-label', copy().ostLabel);
+    ostToggle.setAttribute('aria-label', playing ? copy().pause : copy().play);
+    ostToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    ostNext.setAttribute('aria-label', copy().next);
+    ostNext.title = copy().next;
+    ostVolume.setAttribute('aria-label', copy().volume);
+    ostTitle.textContent = t[state.lang] || copy().tracks[ostIndex];
+    var percent = Math.round(audio.volume * 100) + '%';
+    ostPercent.textContent = percent;
+    ostVolume.style.setProperty('--fill', percent);
+    ostVolume.setAttribute('aria-valuetext', percent);
+    $$('[data-track]').forEach(function (btn) {
+      if (btn === dock) return;
+      btn.setAttribute('aria-pressed', (playing && t.id === btn.dataset.track) ? 'true' : 'false');
+    });
+  }
+  function loadTrack(index) {
+    ostIndex = (index + tracks.length) % tracks.length;
+    var t = track();
+    audio.pause();
+    audio.setAttribute('src', t.src);
+    audio.load();
+    syncOST();
+  }
+  function playOST() {
+    var t = track();
+    if (!audio.getAttribute('src')) { audio.setAttribute('src', t.src); audio.load(); }
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { syncOST(); });
+  }
+  if (ostToggle) {
+    ostToggle.addEventListener('click', function () {
+      if (audio.paused) playOST(); else audio.pause();
+    });
+    ostNext.addEventListener('click', function () { loadTrack(ostIndex + 1); playOST(); });
+    ostVolume.addEventListener('input', function () {
+      audio.volume = Math.min(1, Math.max(0, Number(ostVolume.value)));
+      try { localStorage.setItem('singularity.volume', String(audio.volume)); } catch (e) {}
+      syncOST();
+    });
+    ['play', 'playing', 'pause', 'ended', 'volumechange', 'error'].forEach(function (evt) { audio.addEventListener(evt, syncOST); });
+    $$('[data-track]').forEach(function (btn) {
+      if (btn === dock) return;
+      btn.addEventListener('click', function () {
+        var wanted = btn.dataset.track;
+        var idx = tracks.findIndex(function (t) { return t.id === wanted; });
+        if (idx < 0) return;
+        if (ostIndex === idx && !audio.paused) audio.pause();
+        else { if (ostIndex !== idx || !audio.getAttribute('src')) loadTrack(idx); playOST(); }
+      });
+    });
+  }
+
+  // ── Language: every text node is translated; a planet opens the glass list.
+  var langPicker = $('#lang-picker');
+  var langTrigger = $('#lang-trigger');
+  var langMenu = $('#language-menu');
+  var langOptions = $$('.lang-option');
+  function syncLangMenu() {
+    if (!langPicker || !langTrigger || !langMenu) return;
+    langPicker.classList.toggle('is-open', state.langOpen);
+    langTrigger.setAttribute('aria-expanded', state.langOpen ? 'true' : 'false');
+    langMenu.setAttribute('aria-hidden', state.langOpen ? 'false' : 'true');
+  }
+  function closeLangMenu(focusTrigger) {
+    if (!state.langOpen) return;
+    state.langOpen = false; syncLangMenu();
+    if (focusTrigger && langTrigger) langTrigger.focus({ preventScroll: true });
+  }
+  function applyLanguage(lang) {
+    state.lang = LANGS.indexOf(lang) >= 0 ? lang : 'ru';
+    root.dataset.lang = state.lang;
+    root.lang = state.lang;
+    root.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = copy().title;
+    langOptions.forEach(function (b) { var on = b.dataset.lang === state.lang; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    $$('[data-ph-ru]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + state.lang) || el.getAttribute('data-ph-en') || ''; });
+    if (menuToggle) menuToggle.setAttribute('aria-label', state.menuOpen ? copy().menuClose : copy().menuOpen);
+    if (mobileMenu) mobileMenu.setAttribute('aria-label', copy().menuLabel);
+    if (langTrigger) { langTrigger.setAttribute('aria-label', copy().langLabel); langTrigger.title = copy().langLabel; }
+    if (langMenu) langMenu.setAttribute('aria-label', copy().langLabel);
+    var pr = $('.reading-progress'); if (pr) pr.setAttribute('aria-label', copy().progress);
+    $$('.desk-nav, .mobile-nav').forEach(function (nav) { nav.setAttribute('aria-label', copy().menuLabel); });
+    var handBtn = $('#magic-hand'); if (handBtn) { handBtn.setAttribute('aria-label', copy().handLabel); handBtn.title = copy().handLabel; }
+    var verbs = $('.verbs'); if (verbs) verbs.setAttribute('aria-label', copy().verbsLabel);
+    var parallaxTitle = $('#parallax-title'); if (parallaxTitle) parallaxTitle.setAttribute('aria-label', copy().parallaxLabel);
+    try { localStorage.setItem('singularity.lang', state.lang); } catch (e) {}
+    syncOST();
+  }
+  if (langTrigger) {
+    langTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      state.langOpen = !state.langOpen;
+      if (state.langOpen && state.menuOpen) { state.menuOpen = false; syncMenu(); }
+      syncLangMenu();
+      if (state.langOpen) { var current = $('.lang-option.is-active'); if (current) current.focus({ preventScroll: true }); }
+    });
+  }
+  langOptions.forEach(function (option) {
+    option.addEventListener('click', function () {
+      applyLanguage(option.dataset.lang);
+      state.langOpen = false; syncLangMenu();
+      if (langTrigger) langTrigger.focus({ preventScroll: true });
+    });
+  });
+  document.addEventListener('click', function (e) { if (state.langOpen && langPicker && !langPicker.contains(e.target)) closeLangMenu(false); });
+  if (langPicker) {
+    langPicker.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && state.langOpen) { e.stopPropagation(); closeLangMenu(true); return; }
+      if (!state.langOpen || !langOptions.length) return;
+      var at = langOptions.indexOf(document.activeElement), next = -1;
+      if (e.key === 'ArrowDown') next = (at + 1) % langOptions.length;
+      else if (e.key === 'ArrowUp') next = (at - 1 + langOptions.length) % langOptions.length;
+      else if (e.key === 'Home') next = 0; else if (e.key === 'End') next = langOptions.length - 1;
+      if (next >= 0) { e.preventDefault(); langOptions[next].focus(); }
+    });
+  }
+  syncLangMenu();
+  applyLanguage(state.lang);
+
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // Parallax · the Hand of Time, release five.
+  // Clicking the little hand only arms the glove. The site stays intact.
+  // Pull any element out: it detaches, falls under gravity and lies at the
+  // bottom. Grab a lying object again to pick it up, drag it and throw it.
+  // ═══════════════════════════════════════════════════════════════════════
+  var chaos = false;
+  var chaosBodies = [];
+  var heldBody = null;
+  var chaosRaf = 0;
+  var chaosLast = 0;
+  var pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, vx: 0, vy: 0 };
+  var lastPointer = { x: pointer.x, y: pointer.y, t: 0 };
+  var cursorEl = $('#magic-cursor');
+  var handButton = $('#magic-hand');
+  var resetButton = $('#chaos-reset');
+  var physicsLayer = $('#physics-layer');
+  var GRAVITY = 1750;
+  // Objects may lean by at most two degrees in motion. They keep their shape,
+  // never tumble freely, and settle exactly at their original orientation.
+  var MAX_TILT = .035;
+  var CANDIDATES = 'h1,h2,h3,p,li,summary,label.field,button,input,textarea,a.btn,.scroll-cue,.store,.contact-card,.support-card,.verb,.platform,.platforms,.ticker,.book-photo-img,.terms-foot,.hero-count,.parallax-frame';
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function pointerMove(e) {
+    var now = performance.now();
+    var dt = Math.max(8, now - lastPointer.t);
+    if (lastPointer.t && dt < 130) {
+      pointer.vx = pointer.vx * .42 + ((e.clientX - lastPointer.x) / dt * 1000) * .58;
+      pointer.vy = pointer.vy * .42 + ((e.clientY - lastPointer.y) / dt * 1000) * .58;
+    } else if (!lastPointer.t || dt >= 130) { pointer.vx = 0; pointer.vy = 0; }
+    pointer.x = e.clientX; pointer.y = e.clientY;
+    lastPointer.x = e.clientX; lastPointer.y = e.clientY; lastPointer.t = now;
+    if (cursorEl) {
+      cursorEl.style.setProperty('--cx', e.clientX + 'px');
+      cursorEl.style.setProperty('--cy', e.clientY + 'px');
+    }
+  }
+  window.addEventListener('pointermove', pointerMove, { passive: true });
+  window.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') pointerMove(e);
+  }, { passive: true, capture: true });
+
+  function toneOf(el, cs) {
+    var section = el.closest('#universe, #book, #terms');
+    if (!section) return '';
+    var color = cs.color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!color) return '';
+    var lum = (.2126 * +color[1] + .7152 * +color[2] + .0722 * +color[3]) / 255;
+    var bg = cs.backgroundColor.match(/rgba?\([^)]*,\s*([\d.]+)\)/);
+    var transparent = cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent' || (bg && +bg[1] < .06);
+    if (lum < .48 && transparent && cs.backgroundImage === 'none') return 'tone-' + section.id;
+    return '';
+  }
+
+  function beginChaos() {
+    if (chaos) return;
+    chaos = true;
+    root.classList.add('hand-mode');
+    if (handButton) { handButton.setAttribute('aria-pressed', 'true'); handButton.setAttribute('aria-label', copy().handLabel); handButton.title = copy().handLabel; }
+    if (resetButton) resetButton.disabled = false;
+    chaosLast = performance.now();
+    chaosRaf = window.requestAnimationFrame(chaosTick);
+  }
+
+  function resetChaos(restoreFocus) {
+    if (!chaos) return;
+    chaos = false;
+    window.cancelAnimationFrame(chaosRaf);
+    chaosRaf = 0;
+    heldBody = null;
+    chaosBodies.forEach(function (b) {
+      if (b.el && b.el.parentNode) b.el.parentNode.removeChild(b.el);
+      var o = b.origin;
+      if (!o) return;
+      o.classList.remove('physics-origin');
+      if (b.originalTab === null) o.removeAttribute('tabindex'); else o.setAttribute('tabindex', b.originalTab);
+      if (b.originalAria === null) o.removeAttribute('aria-hidden'); else o.setAttribute('aria-hidden', b.originalAria);
+    });
+    chaosBodies = [];
+    if (cursorEl) cursorEl.classList.remove('is-grabbing');
+    root.classList.remove('hand-mode');
+    if (handButton) handButton.setAttribute('aria-pressed', 'false');
+    if (restoreFocus && handButton) handButton.focus({ preventScroll: true });
+  }
+
+  // Detach exactly one chosen element. Its original stays hidden in flow, so
+  // nothing on the site shifts by itself; the visitor decides what falls.
+  function extractElement(origin) {
+    if (!origin || !physicsLayer || !origin.closest('main')) return null;
+    var cs = getComputedStyle(origin);
+    var r = origin.getBoundingClientRect();
+    if (r.width < 3 || r.height < 3) return null;
+    var tone = toneOf(origin, cs);
+    var baseAngle = 0;
+    try {
+      var matrix = new DOMMatrixReadOnly(cs.transform === 'none' ? 'matrix(1,0,0,1,0,0)' : cs.transform);
+      baseAngle = Math.atan2(matrix.b, matrix.a);
+    } catch (e) {}
+    // Layout size, not the rotated bounding box, preserves the object's real
+    // proportions when its original design already has a small rotation.
+    var w = origin.offsetWidth || r.width, h = origin.offsetHeight || r.height;
+    var xStart = r.left + r.width * .5 - w * .5;
+    var yStart = r.top + r.height * .5 - h * .5;
+    var clone = origin.cloneNode(true);
+    var from = [origin].concat(Array.prototype.slice.call(origin.querySelectorAll('*')));
+    var to = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll('*')));
+    for (var i = 0; i < from.length; i++) {
+      var src = from[i], dst = to[i];
+      if (!dst) continue;
+      if (dst.id) dst.removeAttribute('id');
+      var computed = getComputedStyle(src);
+      for (var p = 0; p < computed.length; p++) {
+        var prop = computed[p];
+        dst.style.setProperty(prop, computed.getPropertyValue(prop), computed.getPropertyPriority(prop));
+      }
+      if (src.tagName === 'INPUT' || src.tagName === 'TEXTAREA') dst.value = src.value;
+    }
+    clone.removeAttribute('id');
+    clone.classList.add('physics-body');
+    if (tone) clone.classList.add(tone);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.style.setProperty('position', 'fixed', 'important');
+    clone.style.setProperty('left', '0px', 'important');
+    clone.style.setProperty('top', '0px', 'important');
+    clone.style.setProperty('right', 'auto', 'important');
+    clone.style.setProperty('bottom', 'auto', 'important');
+    clone.style.setProperty('width', w + 'px', 'important');
+    clone.style.setProperty('height', h + 'px', 'important');
+    clone.style.setProperty('margin', '0px', 'important');
+    clone.style.setProperty('z-index', String(1000 + Math.floor(Math.random() * 700)), 'important');
+    clone.style.setProperty('transform-origin', 'center center', 'important');
+    clone.style.setProperty('transition', 'none', 'important');
+    clone.style.setProperty('animation', 'none', 'important');
+    clone.style.setProperty('opacity', '1', 'important');
+    clone.style.setProperty('visibility', 'visible', 'important');
+    clone.style.setProperty('transform', 'translate3d(' + xStart.toFixed(2) + 'px,' + yStart.toFixed(2) + 'px,0) rotate(' + baseAngle.toFixed(4) + 'rad)', 'important');
+    physicsLayer.appendChild(clone);
+    var originalTab = origin.getAttribute('tabindex');
+    var originalAria = origin.getAttribute('aria-hidden');
+    origin.classList.add('physics-origin');
+    origin.setAttribute('aria-hidden', 'true');
+    if (originalTab !== null) origin.setAttribute('tabindex', '-1');
+    var body = { el: clone, origin: origin, x: xStart, y: yStart, w: w, h: h, vx: 0, vy: 0, a: baseAngle, a0: baseAngle, va: 0, mass: Math.max(10, Math.sqrt(w * h)), held: true, grabDX: 0, grabDY: 0, sleepUntil: 0, originalTab: originalTab, originalAria: originalAria };
+    chaosBodies.push(body);
+    return body;
+  }
+
+  function holdBody(b, e) {
+    b.sleepUntil = 0; b.held = true; b.va = 0;
+    b.grabDX = pointer.x - b.x; b.grabDY = pointer.y - b.y;
+    b.vx = 0; b.vy = 0;
+    b.el.classList.add('is-held');
+    heldBody = b;
+    if (cursorEl) cursorEl.classList.add('is-grabbing');
+  }
+
+  function separate(a, b) {
+    var dx = (a.x + a.w * .5) - (b.x + b.w * .5);
+    var dy = (a.y + a.h * .5) - (b.y + b.h * .5);
+    var overlapX = (a.w + b.w) * .5 - Math.abs(dx);
+    if (overlapX <= 0) return;
+    var overlapY = (a.h + b.h) * .5 - Math.abs(dy);
+    if (overlapY <= 0) return;
+    var invA = a.held ? 0 : 1 / a.mass, invB = b.held ? 0 : 1 / b.mass;
+    var totalInv = invA + invB;
+    if (!totalInv) return;
+    if (overlapX < overlapY) {
+      var nx = dx >= 0 ? 1 : -1;
+      var correction = Math.max(0, overlapX - .05) * .72 / totalInv;
+      a.x += nx * correction * invA; b.x -= nx * correction * invB;
+      var rvx = (a.vx - b.vx) * nx;
+      if (rvx < 0) {
+        var jx = -(1.28) * rvx / totalInv;
+        a.vx += nx * jx * invA; b.vx -= nx * jx * invB;
+        a.va += clamp(-rvx * .0008 * invB * 40, -1.8, 1.8);
+        b.va -= clamp(-rvx * .0008 * invA * 40, -1.8, 1.8);
+      }
+    } else {
+      var ny = dy >= 0 ? 1 : -1;
+      var cy = Math.max(0, overlapY - .05) * .72 / totalInv;
+      a.y += ny * cy * invA; b.y -= ny * cy * invB;
+      var rvy = (a.vy - b.vy) * ny;
+      if (rvy < 0) {
+        var jy = -(1.2) * rvy / totalInv;
+        a.vy += ny * jy * invA; b.vy -= ny * jy * invB;
+        a.vx *= .986; b.vx *= .986;
+        a.va += clamp((b.vx - a.vx) * .0008, -1.7, 1.7);
+        b.va -= clamp((b.vx - a.vx) * .0008, -1.7, 1.7);
+      }
+    }
+  }
+
+  // Extents of the rotated rectangle on screen: a resting tilted object must
+  // lie entirely above the floor, never sink through the bottom of the view.
+  function extents(b) {
+    var c = Math.abs(Math.cos(b.a)), s = Math.abs(Math.sin(b.a));
+    return { x: (b.w * c + b.h * s) * .5, y: (b.w * s + b.h * c) * .5 };
+  }
+
+  function simulateChaos(dt, now) {
+    var W = window.innerWidth, H = window.innerHeight;
+    var b, i, j;
+    for (i = 0; i < chaosBodies.length; i++) {
+      b = chaosBodies[i];
+      if (b.held) {
+        var e = extents(b);
+        var halfX = Math.min(e.x, W * .5 - 2), halfY = Math.min(e.y, H * .5 - 2);
+        var wantX = pointer.x + b.w * .5 - b.grabDX;
+        var wantY = pointer.y + b.h * .5 - b.grabDY;
+        var tx = clamp(wantX, halfX + 3, W - halfX - 3) - b.w * .5;
+        var ty = clamp(wantY, halfY + 3, H - halfY - 3) - b.h * .5;
+        var ease = Math.min(1, dt * 23);
+        var nx = b.x + (tx - b.x) * ease, ny = b.y + (ty - b.y) * ease;
+        var pvx = (nx - b.x) / Math.max(dt, .001), pvy = (ny - b.y) / Math.max(dt, .001);
+        b.vx = b.vx * .26 + pvx * .74; b.vy = b.vy * .26 + pvy * .74;
+        b.x = nx; b.y = ny;
+        // Dragging tilts a body only a little; the shape never behaves like a rag.
+        b.a = b.a0 + clamp((b.a - b.a0) * Math.pow(.88, dt * 60) + b.vx * dt * .00004, -MAX_TILT, MAX_TILT);
+        b.va = 0;
+        continue;
+      }
+      if (now < b.sleepUntil) continue;
+      b.vy += GRAVITY * dt;
+      b.vx *= Math.pow(.9968, dt * 60);
+      b.vy *= Math.pow(.9992, dt * 60);
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      b.vx = clamp(b.vx, -3100, 3100); b.vy = clamp(b.vy, -3300, 3300);
+      b.va *= Math.pow(.992, dt * 60); b.va = clamp(b.va, -.65, .65);
+      b.a += b.va * dt;
+      if (b.a > b.a0 + MAX_TILT) { b.a = b.a0 + MAX_TILT; b.va = Math.min(0, b.va) * .22; }
+      else if (b.a < b.a0 - MAX_TILT) { b.a = b.a0 - MAX_TILT; b.va = Math.max(0, b.va) * .22; }
+      var bounds = extents(b);
+      var cx = b.x + b.w * .5, cy = b.y + b.h * .5;
+      if (cx - bounds.x < 0) { b.x = bounds.x - b.w * .5; if (b.vx < 0) { b.vx = -b.vx * .5; b.va += b.vy * .00014; } }
+      if (cx + bounds.x > W) { b.x = W - bounds.x - b.w * .5; if (b.vx > 0) { b.vx = -b.vx * .5; b.va -= b.vy * .00014; } }
+      if (cy - bounds.y < 0) { b.y = bounds.y - b.h * .5; if (b.vy < 0) b.vy = -b.vy * .34; }
+      var fresh = extents(b);
+      var cyNow = b.y + b.h * .5;
+      if (cyNow + fresh.y > H) {
+        b.y = H - fresh.y - b.h * .5;
+        if (b.vy > 100) { b.va += clamp(b.vx * .00012, -.14, .14); b.vy = -b.vy * .43; b.vx *= .91; }
+        else b.vy = 0;
+        b.vx *= Math.pow(.79, dt * 60); b.va *= Math.pow(.72, dt * 60);
+        if (Math.abs(b.vx) < 4) b.vx = 0;
+        if (Math.abs(b.va) < .015) b.va = 0;
+        // On contact with the floor, the body levels itself smoothly back to
+        // its designed orientation. It never stays wedged at a crooked angle.
+        b.a = b.a0 + (b.a - b.a0) * Math.pow(.88, dt * 60);
+        if (Math.abs(b.a - b.a0) < .00035) b.a = b.a0;
+      }
+    }
+    for (var pass = 0; pass < 2; pass++) {
+      for (i = 0; i < chaosBodies.length - 1; i++) {
+        var a = chaosBodies[i];
+        if (a.sleepUntil > now) continue;
+        for (j = i + 1; j < chaosBodies.length; j++) {
+          var c = chaosBodies[j];
+          if (c.sleepUntil > now) continue;
+          if (Math.abs(a.x + a.w * .5 - c.x - c.w * .5) > (a.w + c.w) * .5) continue;
+          if (Math.abs(a.y + a.h * .5 - c.y - c.h * .5) > (a.h + c.h) * .5) continue;
+          separate(a, c);
+        }
+      }
+    }
+    for (i = 0; i < chaosBodies.length; i++) {
+      b = chaosBodies[i];
+      b.el.style.setProperty('transform', 'translate3d(' + b.x.toFixed(2) + 'px,' + b.y.toFixed(2) + 'px,0) rotate(' + b.a.toFixed(4) + 'rad)', 'important');
+    }
+  }
+
+  function chaosTick(now) {
+    if (!chaos) return;
+    var dt = Math.min(.032, Math.max(.001, (now - chaosLast) / 1000));
+    chaosLast = now;
+    if (dt > .018) { simulateChaos(dt / 2, now); simulateChaos(dt / 2, now); } else simulateChaos(dt, now);
+    chaosRaf = window.requestAnimationFrame(chaosTick);
+  }
+
+  if (handButton) {
+    handButton.addEventListener('click', function () { beginChaos(); });
+  }
+  if (resetButton) resetButton.addEventListener('click', function () { resetChaos(true); });
+  document.addEventListener('pointerdown', function (e) {
+    if (!chaos) return;
+    if (e.target.closest && e.target.closest('.chaos-ui, #ost-dock, .site-head, #magic-hand')) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.pointerType === 'touch') pointerMove(e);
+    var existing = e.target.closest ? e.target.closest('.physics-body') : null;
+    var body = null;
+    if (existing) {
+      for (var i = 0; i < chaosBodies.length; i++) if (chaosBodies[i].el === existing) body = chaosBodies[i];
+    } else {
+      var origin = e.target.closest ? e.target.closest(CANDIDATES) : null;
+      if (!origin || !origin.closest('main') || origin.closest('.chaos-ui, #ost-dock, .physics-origin')) return;
+      e.preventDefault(); e.stopPropagation();
+      body = extractElement(origin);
+    }
+    if (!body) return;
+    e.preventDefault(); e.stopPropagation();
+    holdBody(body, e);
+  }, true);
+  document.addEventListener('pointermove', function (e) {
+    if (!chaos || !heldBody || e.target.closest && e.target.closest('.chaos-ui, #ost-dock')) return;
+    e.preventDefault();
+  }, { capture: true, passive: false });
+  window.addEventListener('pointerup', function () {
+    if (!heldBody) return;
+    var b = heldBody; heldBody = null; b.held = false; b.el.classList.remove('is-held');
+    if (cursorEl) cursorEl.classList.remove('is-grabbing');
+    var fresh = performance.now() - lastPointer.t < 145;
+    var vx = fresh ? clamp(pointer.vx, -2900, 2900) : 0;
+    var vy = fresh ? clamp(pointer.vy, -2900, 2900) : 0;
+    b.vx = vx; b.vy = vy;
+    b.va = clamp(vx * .00025 + vy * .00012 + (Math.random() - .5) * .05, -.65, .65);
+  }, { passive: true });
+  window.addEventListener('pointercancel', function () {
+    if (!heldBody) return;
+    heldBody.held = false; heldBody.el.classList.remove('is-held'); heldBody = null;
+    if (cursorEl) cursorEl.classList.remove('is-grabbing');
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    if (!chaos) return;
+    if (e.target.closest && e.target.closest('.chaos-ui, #ost-dock, .site-head')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chaos) resetChaos(true); });
+  window.addEventListener('resize', function () { pointer.x = Math.min(pointer.x, window.innerWidth); pointer.y = Math.min(pointer.y, window.innerHeight); }, { passive: true });
+})();
