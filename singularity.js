@@ -555,6 +555,34 @@
   var MAX_TILT = .035;
   var CANDIDATES = 'h1,h2,h3,p,li,summary,label.field,button,input,textarea,a.btn,.scroll-cue,.store,.contact-card,.support-card,.verb,.platform,.platforms,.ticker,.book-photo-img,.terms-foot,.hero-count,.parallax-frame';
 
+  // ── Generous aim assist: a left click picks the nearest grabbable object
+  //    within ~96px of the cursor, even when the pointer misses its outline.
+  var GRAB_REACH = 96;
+  function rectGap(rect, x, y) {
+    var dx = Math.max(rect.left - x, 0, x - rect.right);
+    var dy = Math.max(rect.top - y, 0, y - rect.bottom);
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function nearestChaosTarget(x, y) {
+    var best = null, bestD = GRAB_REACH;
+    $$(CANDIDATES, $('main')).forEach(function (el) {
+      if (el.closest('.chaos-ui, #ost-dock, .site-head, .physics-origin, .physics-body, #magic-hand')) return;
+      if (el.getClientRects().length === 0) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < .08) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) return;
+      var d = rectGap(r, x, y);
+      if (d <= bestD) { bestD = d; best = { kind: 'origin', el: el, d: d }; }
+    });
+    // Already-extracted objects can be caught again with the same forgiving reach.
+    chaosBodies.forEach(function (b) {
+      var d = rectGap(b.el.getBoundingClientRect(), x, y);
+      if (d < bestD) { bestD = d; best = { kind: 'body', body: b, d: d }; }
+    });
+    return best;
+  }
+
   // ── Quiet gravity-gun foley (desktop easter egg only). Small local files,
   //    independently low volumes so each cue sits well under the music.
   var GUN_SFX = {
@@ -886,11 +914,20 @@
     var body = null;
     if (existing) {
       for (var i = 0; i < chaosBodies.length; i++) if (chaosBodies[i].el === existing) body = chaosBodies[i];
-    } else {
+    }
+    if (!body) {
       var origin = e.target.closest ? e.target.closest(CANDIDATES) : null;
-      if (!origin || !origin.closest('main') || origin.closest('.chaos-ui, #ost-dock, .physics-origin')) return;
-      e.preventDefault(); e.stopPropagation();
-      body = extractElement(origin);
+      if (origin && (!origin.closest('main') || origin.closest('.chaos-ui, #ost-dock, .physics-origin, #magic-hand'))) origin = null;
+      if (!origin) {
+        var near = nearestChaosTarget(e.clientX, e.clientY);
+        if (near && near.kind === 'body') body = near.body;
+        else if (near) origin = near.el;
+      }
+      if (!body) {
+        if (!origin) return;
+        e.preventDefault(); e.stopPropagation();
+        body = extractElement(origin);
+      }
     }
     if (!body) return;
     e.preventDefault(); e.stopPropagation();

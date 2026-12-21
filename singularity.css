@@ -2999,3 +2999,26 @@ html[dir="rtl"] .hero-anniversary { letter-spacing: .055em; }
 @media (prefers-reduced-motion: reduce) {
   .parallax-section > .magic-hand, .parallax-section > .magic-hand > img { transition: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.1.0 · Quiet orange line-art gravity-gun trigger, like a faint
+   HUD drawing. The detailed cursor art stays for the active mode.
+   ═══════════════════════════════════════════════════════════════════ */
+.parallax-section > .magic-hand {
+  width: 84px; opacity: .46;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6)) drop-shadow(0 0 5px rgba(255, 139, 55, .11));
+}
+.parallax-section > .magic-hand > img.magic-hand-icon {
+  width: 84px; height: auto;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5)) drop-shadow(0 0 5px rgba(255, 139, 55, .09));
+}
+.parallax-section > .magic-hand:hover,
+.parallax-section > .magic-hand:focus-visible {
+  opacity: .94;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .6)) drop-shadow(0 0 9px rgba(255, 145, 65, .25));
+}
+.parallax-section > .magic-hand:hover > img.magic-hand-icon,
+.parallax-section > .magic-hand:focus-visible > img.magic-hand-icon {
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .55)) drop-shadow(0 0 9px rgba(255, 147, 68, .4));
+}
+.hand-mode .parallax-section > .magic-hand { opacity: .64; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6)); }
