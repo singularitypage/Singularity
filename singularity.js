@@ -1021,3 +1021,109 @@
   }, { passive: true });
   if (motion.addEventListener) motion.addEventListener('change', buildRain);
 })();
+
+/* ── v13.3.0 · Version badge surprise ─────────────────────────────────
+   Ten clicks on the footer version in a rolling ten-second window summon
+   the supplied sofa portrait: a calm approach, two up/down bobs, the
+   supplied OGG at the arrived mark, then a slow fade. One lightweight
+   RGBA WebP and one tiny OGG are fetched only after the first badge click. */
+(function () {
+  'use strict';
+  var badge = document.querySelector('.site-footer-version');
+  var guest = document.querySelector('#version-guest');
+  if (!badge || !guest) return;
+  var actor = guest.querySelector('.version-guest__actor');
+  var figure = guest.querySelector('.version-guest__figure');
+  var WINDOW_MS = 10000, NEED_CLICKS = 10;
+  var APPROACH_MS = 3600, BOB_MS = 520, FADE_MS = 2900, VOLUME = .68;
+  var stamps = [], runId = 0, guestAudio = null, audioEpoch = 0;
+  var calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  function guestChannel() {
+    if (!guestAudio) {
+      guestAudio = new Audio('assets/version-easter/version-guest.ogg');
+      guestAudio.preload = 'auto';
+      guestAudio.volume = VOLUME;
+    }
+    return guestAudio;
+  }
+  // Unlock the tiny clip inside the tenth click's user gesture without
+  // making a sound early: play silently for an instant, pause at zero.
+  function primeGuestAudio() {
+    var a = guestChannel(), epoch = ++audioEpoch;
+    try {
+      a.pause(); a.currentTime = 0; a.volume = 0;
+      var p = a.play();
+      if (p && p.then) p.then(function () {
+        if (epoch !== audioEpoch) return;
+        a.pause(); a.currentTime = 0; a.volume = VOLUME;
+      }).catch(function () { a.volume = VOLUME; });
+      else { a.pause(); a.currentTime = 0; a.volume = VOLUME; }
+    } catch (e) { a.volume = VOLUME; }
+  }
+  function playGuestSound() {
+    var a = guestChannel(); ++audioEpoch;
+    try {
+      a.pause(); a.currentTime = 0; a.volume = VOLUME;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function cancelGuestAnimations() {
+    try { guest.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); }); } catch (e) {}
+  }
+  async function summonGuest() {
+    var run = ++runId;
+    cancelGuestAnimations();
+    guest.hidden = false;
+    guest.style.opacity = '';
+    actor.style.transform = 'translate3d(0,0,0)';
+    figure.style.opacity = '0';
+    var reduced = calm.matches;
+    var arrival = figure.animate(
+      reduced
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [
+            { transform: 'translate3d(0, 11vh, 0) scale(.16)', opacity: 0 },
+            { opacity: 1, offset: .1 },
+            { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+          ],
+      { duration: reduced ? 420 : APPROACH_MS, easing: reduced ? 'ease' : 'cubic-bezier(.37,0,.63,1)', fill: 'both' }
+    );
+    try { await arrival.finished; } catch (e) { return; }
+    if (run !== runId) return;
+    playGuestSound(); // he has arrived → supplied OGG
+    if (!reduced) {
+      var bob = actor.animate(
+        [{ transform: 'translate3d(0, 0, 0)' }, { transform: 'translate3d(0, -24px, 0)' }],
+        { duration: BOB_MS, iterations: 4, direction: 'alternate', easing: 'ease-in-out', fill: 'both' }
+      );
+      // four alternating halves = up → down → up → down
+      try { await bob.finished; } catch (e) { return; }
+      if (run !== runId) return;
+    }
+    var fade = guest.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: 'cubic-bezier(.37,0,.63,1)', fill: 'forwards' });
+    try { await fade.finished; } catch (e) { return; }
+    if (run !== runId) return;
+    guest.hidden = true;
+    cancelGuestAnimations();
+    actor.style.transform = '';
+    figure.style.opacity = '';
+    guest.style.opacity = '';
+  }
+  badge.addEventListener('click', function () {
+    var now = performance.now();
+    stamps = stamps.filter(function (t) { return now - t <= WINDOW_MS; });
+    // Warm the tiny OGG on the first click of a streak; the WebP stays lazy.
+    if (!stamps.length) { var warmed = guestChannel(); try { warmed.load(); } catch (e) {} }
+    stamps.push(now);
+    if (stamps.length >= NEED_CLICKS) {
+      stamps = [];
+      primeGuestAudio();
+      summonGuest();
+    }
+  });
+  badge.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); badge.click(); }
+  });
+})();
