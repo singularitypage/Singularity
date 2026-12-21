@@ -2260,3 +2260,193 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
   0%, 100% { filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .46)) drop-shadow(0 0 15px rgba(181, 103, 255, .11)); }
   50% { filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .46)) drop-shadow(0 0 25px rgba(206, 128, 255, .25)); }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.0.3 · The book leaves the orange block and steps into the
+   midnight-blue cover: warm windows, teal air, skyline behind it.
+   Platform chips Steam / Ren’Py share exactly the same box.
+   ═══════════════════════════════════════════════════════════════════ */
+.platforms .platform {
+  box-sizing: border-box;
+  width: 104px;
+  min-width: 104px;
+  height: 42px;
+  flex: 0 0 104px;
+  padding: 0 11px;
+  justify-content: center;
+  gap: 8px;
+}
+
+#book.book-section {
+  isolation: isolate;
+  color: #eef3f2;
+  background:
+    radial-gradient(ellipse 48% 48% at 79% 22%, rgba(255, 190, 110, .19) 0%, transparent 68%),
+    radial-gradient(ellipse 58% 54% at 67% 37%, rgba(37, 146, 161, .23) 0%, transparent 72%),
+    linear-gradient(155deg, #03101f 0%, #051a2f 34%, #082b43 63%, #041521 100%);
+}
+#book.book-section::before {
+  z-index: 1;
+  left: auto;
+  right: -15vw;
+  bottom: auto;
+  top: -19vw;
+  width: 48vw;
+  height: 48vw;
+  border-color: rgba(165, 231, 242, .105);
+  box-shadow:
+    0 0 0 44px rgba(119, 209, 224, .028),
+    0 0 0 93px rgba(255, 205, 125, .018),
+    0 0 110px rgba(56, 170, 191, .07);
+}
+.book-night {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.book-night img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: block;
+  width: max(100%, 1440px);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  opacity: .78;
+  filter: saturate(1.04) brightness(.9);
+}
+#book.book-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(2, 11, 23, .93) 0%, rgba(3, 14, 27, .84) 33%, rgba(4, 18, 32, .42) 58%, rgba(3, 14, 26, .1) 100%),
+    linear-gradient(180deg, rgba(2, 11, 22, .1) 0%, rgba(2, 11, 22, .03) 27%, rgba(2, 11, 22, .43) 55%, rgba(2, 10, 20, .9) 83%, #020b17 100%);
+}
+#book .book-grid {
+  z-index: 2;
+}
+#book .book-copy .section-code {
+  color: rgba(151, 224, 236, .82);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .4);
+}
+#book .book-title {
+  color: #fbf4df;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, .42), 0 0 42px rgba(255, 213, 139, .07);
+}
+#book .book-title .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ffd375;
+  text-shadow: none;
+}
+#book .book-lead {
+  color: rgba(226, 240, 244, .86);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .38);
+}
+#book .stores .store {
+  color: #fff3d9;
+  background: linear-gradient(140deg, rgba(8, 33, 52, .92) 0%, rgba(5, 20, 35, .93) 100%);
+  border-color: rgba(132, 216, 233, .25);
+  box-shadow: 0 10px 25px rgba(0, 5, 15, .35), inset 0 1px 0 rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+#book .stores .store:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(140deg, rgba(13, 49, 70, .97) 0%, rgba(8, 29, 48, .97) 100%);
+  border-color: rgba(255, 216, 143, .58);
+  box-shadow: 0 14px 30px rgba(0, 5, 15, .45), 0 0 23px rgba(255, 192, 102, .11), inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+#book .stores .store .store-arrow {
+  color: #ffd071;
+}
+#book .stores .store--amazon {
+  color: #211307;
+  background: linear-gradient(135deg, #fff0b9 0%, #ffd170 53%, #ffb15f 100%);
+  border-color: rgba(255, 244, 201, .8);
+  box-shadow: 0 10px 27px rgba(255, 148, 66, .26), 0 0 25px rgba(255, 190, 100, .14), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+#book .stores .store--amazon:hover {
+  background: linear-gradient(135deg, #fff7d5 0%, #ffdc8a 53%, #ffc17b 100%);
+  border-color: rgba(255, 250, 227, .95);
+  box-shadow: 0 14px 32px rgba(255, 163, 85, .35), 0 0 30px rgba(255, 201, 116, .21), inset 0 1px 0 rgba(255, 255, 255, .75);
+}
+#book .stores .store--amazon .store-arrow {
+  color: #5f310d;
+}
+#book .book-availability {
+  color: #ffe5ad;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .46);
+}
+#book .book-availability::before {
+  background: #ffd166;
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, .12), 0 0 14px rgba(255, 209, 102, .5);
+}
+#book .book-availability em {
+  background: linear-gradient(102deg, #fff2bd 0%, #ffd36b 46%, #ffae70 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 9px rgba(255, 172, 86, .3));
+}
+#book .book-photo-img {
+  border-color: rgba(255, 222, 158, .46);
+  box-shadow:
+    -9px 10px 0 rgba(2, 13, 25, .94),
+    -10px 11px 0 rgba(255, 210, 132, .46),
+    20px 31px 0 rgba(1, 11, 21, .46),
+    0 36px 68px rgba(0, 4, 12, .68),
+    0 0 58px rgba(63, 174, 190, .13);
+}
+#book .book-synopsis {
+  color: #e9f0ed;
+  border-top-color: rgba(132, 210, 224, .22);
+}
+#book .book-synopsis-kicker {
+  color: rgba(143, 221, 233, .84);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .35);
+}
+#book .book-synopsis-kicker::before {
+  color: #ffd16b;
+  text-shadow: 0 0 13px rgba(255, 200, 99, .43);
+}
+#book .book-synopsis-title {
+  color: #f6f0dc;
+  text-shadow: 0 3px 23px rgba(0, 0, 0, .43);
+}
+#book .book-synopsis-genres {
+  color: rgba(158, 213, 225, .73);
+}
+#book .book-synopsis-copy p {
+  color: rgba(216, 232, 239, .86);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .32);
+}
+#book .book-synopsis-copy p:first-child {
+  color: #f1f3e9;
+}
+@media (max-width: 1100px) {
+  .book-night img { width: max(100%, 1280px); }
+}
+@media (max-width: 720px) {
+  .platforms .platform { width: 104px; min-width: 104px; flex-basis: 104px; height: 42px; padding: 0 10px; }
+  .book-night img { width: 1120px; opacity: .66; filter: saturate(1.02) brightness(.84); }
+  #book.book-section::before { width: 82vw; height: 82vw; right: -34vw; top: -17vw; }
+  #book.book-section::after {
+    background:
+      linear-gradient(180deg, rgba(2, 11, 22, .27) 0%, rgba(2, 11, 22, .38) 30%, rgba(2, 11, 22, .7) 62%, rgba(2, 10, 20, .94) 84%, #020b17 100%),
+      linear-gradient(90deg, rgba(2, 11, 22, .5) 0%, transparent 55%, rgba(2, 11, 22, .22) 100%);
+  }
+  #book .book-title { text-shadow: 0 3px 24px rgba(0, 0, 0, .58), 0 0 34px rgba(255, 213, 139, .08); }
+  #book .book-title .outline { -webkit-text-stroke-width: 1px; }
+  #book .book-lead { text-shadow: 0 1px 12px rgba(0, 0, 0, .58); }
+  #book .stores .store--amazon { color: #211307; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-night img { animation: none !important; }
+}
