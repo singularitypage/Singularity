@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0;url=./#darya">
 <link rel="canonical" href="./#darya">
 <title>Сингулярность</title>
 <script>
-(function(){var l=new URLSearchParams(location.search).get("lang");if(["ru","en","pl","uk","be"].indexOf(l)>=0){try{localStorage.setItem("singularity.lang",l)}catch(e){}}location.replace('./#darya');})();
+(function(){
+  var l=new URLSearchParams(location.search).get("lang");
+  if(["ru","en","pl","uk","be"].indexOf(l)>=0){try{localStorage.setItem("singularity.lang",l)}catch(e){}}
+  var dest='./#darya';
+  try{if(localStorage.getItem('singularity.edition')==='classic'){dest='./classic/darya.html';var a=document.querySelector('body>a');if(a)a.href=dest;}}catch(e){}
+  location.replace(dest);
+})();
 </script>
 </head>
 <body><a href="./#darya">Сингулярность</a></body>

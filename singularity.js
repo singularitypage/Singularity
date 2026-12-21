@@ -1127,3 +1127,14 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); badge.click(); }
   });
 })();
+
+/* v13.4.0 · Archive door: remember that this browser chose the old site. */
+(function () {
+  'use strict';
+  var links = document.querySelectorAll('[data-classic-switch]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      try { localStorage.setItem('singularity.edition', 'classic'); } catch (e) {}
+    });
+  }
+})();
