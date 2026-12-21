@@ -199,6 +199,14 @@
       parallaxLabel: "특이점 2: 시차"
     }
   };
+  // Repeat-one control on the main dock, available in every site language.
+  var REPEAT_COPY = {
+    ru: 'Повторять один трек', en: 'Repeat one track', pl: 'Powtarzaj jeden utwór', uk: 'Повторювати один трек', be: 'Паўтараць адзін трэк',
+    es: 'Repetir una pista', de: 'Einen Titel wiederholen', fr: 'Répéter un titre', it: 'Ripeti un brano', pt: 'Repetir uma faixa',
+    nl: 'Eén nummer herhalen', tr: 'Bir parçayı tekrarla', id: 'Ulangi satu trek', vi: 'Lặp lại một bài hát', hi: 'एक ट्रैक दोहराएं',
+    ar: 'تكرار المقطع نفسه', zh: '单曲循环', ja: '1曲をリピート', ko: '한 곡 반복'
+  };
+  Object.keys(REPEAT_COPY).forEach(function (lang) { COPY[lang].repeatOne = REPEAT_COPY[lang]; });
   function copy() { return COPY[state.lang]; }
 
   // ── Soft snow: a handful of GPU-only flakes, restored in reduced-motion mode.
@@ -314,17 +322,34 @@
     trailers.forEach(function (v) { v.autoplay = false; hydrate(v); });
   }
 
-  // ── Original soundtrack player: two full-quality themes, volume, next, chapter shortcut.
+  // ── Main soundtrack dock: two full themes + all fourteen Parallax OST cues.
+  //    Every row in #playlist carries data-track and drives this same audio element.
   var dock = $('#ost-dock');
   var audio = $('#ost-audio');
   var ostToggle = $('#ost-toggle');
   var ostNext = $('#ost-next');
+  var ostRepeat = $('#ost-repeat');
+  var ostArtist = $('#ost-artist');
   var ostVolume = $('#ost-volume');
   var ostPercent = $('#ost-percent');
   var ostTitle = $('#ost-title');
   var tracks = [
     { id: 'main', src: 'assets/music.mp3', ru: 'Сингулярность · главная тема', en: 'Singularity · Main Theme', pl: 'Singularność · motyw główny', uk: 'Сингулярність · головна тема', be: 'Сінгулярнасць · галоўная тэма' },
-    { id: 'victoria', src: 'assets/victoria_intro_music.mp3', ru: 'Виктория · ночной город', en: 'Victoria · Night City', pl: 'Wiktoria · nocne miasto', uk: 'Вікторія · нічне місто', be: 'Вікторыя · начны горад' }
+    { id: 'victoria', src: 'assets/victoria_intro_music.mp3', ru: 'Виктория · ночной город', en: 'Victoria · Night City', pl: 'Wiktoria · nocne miasto', uk: 'Вікторія · нічне місто', be: 'Вікторыя · начны горад' },
+    { id: 'px-destroy', src: 'assets/parallax-ost/01-destroy.mp3', title: 'Destroy', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-heart', src: 'assets/parallax-ost/02-heart.mp3', title: 'Heart', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-neon-pulse', src: 'assets/parallax-ost/03-neon-pulse.mp3', title: 'Neon Pulse', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-play-hack-go', src: 'assets/parallax-ost/04-play-hack-go.mp3', title: 'Play Hack Go', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-superposition', src: 'assets/parallax-ost/05-superposition.mp3', title: 'Superposition', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-echo-war', src: 'assets/parallax-ost/06-echo-war.mp3', title: 'Echo War', artist: 'Arthur Shakirov & Semen Hananaev', series: 'parallax' },
+    { id: 'px-outro-1', src: 'assets/parallax-ost/07-outro-1.mp3', title: 'Outro 1', artist: 'Arthur Shakirov feat. Finna', series: 'parallax' },
+    { id: 'px-play', src: 'assets/parallax-ost/08-play.mp3', title: 'Play', artist: 'Arthur Shakirov feat. Selena Gomez', series: 'parallax' },
+    { id: 'px-emotional-parallax', src: 'assets/parallax-ost/09-emotional-parallax.mp3', title: 'Emotional Parallax', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-memory', src: 'assets/parallax-ost/10-memory.mp3', title: 'Memory', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-the-abyss', src: 'assets/parallax-ost/11-the-abyss.mp3', title: 'The Abyss', artist: 'Arthur Shakirov feat. The Weeknd', series: 'parallax' },
+    { id: 'px-paranoia', src: 'assets/parallax-ost/12-paranoia.mp3', title: 'Paranoia', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-pulse', src: 'assets/parallax-ost/13-pulse.mp3', title: 'Pulse', artist: 'Arthur Shakirov', series: 'parallax' },
+    { id: 'px-tanec', src: 'assets/parallax-ost/14-tanec-na-cypochkah.mp3', title: 'Танец на цыпочках', artist: 'Arthur Shakirov feat. Yulia Volkova & Nastya Polakova', series: 'parallax' }
   ];
   var ostIndex = 0;
   var storedVol = .7;
@@ -332,19 +357,31 @@
   if (!isFinite(storedVol)) storedVol = .7;
   storedVol = Math.min(1, Math.max(0, storedVol));
   audio.volume = storedVol;
+  // Repeat-one is on by default (preserving the old loop attribute) and sticky:
+  // it stays on, across reloads too, until the listener explicitly turns it off.
+  var repeatOne = true;
+  try { if (localStorage.getItem('singularity.repeatOne') === '0') repeatOne = false; } catch (e) {}
+  audio.loop = repeatOne;
   function track() { return tracks[ostIndex]; }
   function syncOST() {
     var playing = !audio.paused && !audio.ended;
     var t = track();
     dock.classList.toggle('is-playing', playing);
     dock.dataset.track = t.id;
+    dock.dataset.series = t.series || 'official';
     dock.setAttribute('aria-label', copy().ostLabel);
     ostToggle.setAttribute('aria-label', playing ? copy().pause : copy().play);
     ostToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
     ostNext.setAttribute('aria-label', copy().next);
     ostNext.title = copy().next;
     ostVolume.setAttribute('aria-label', copy().volume);
-    ostTitle.textContent = t[state.lang] || copy().tracks[ostIndex];
+    ostTitle.textContent = t.title || t[state.lang] || copy().tracks[ostIndex] || t.id;
+    if (ostArtist) ostArtist.textContent = t.series === 'parallax' ? t.artist : '';
+    if (ostRepeat) {
+      ostRepeat.setAttribute('aria-label', copy().repeatOne);
+      ostRepeat.title = copy().repeatOne;
+      ostRepeat.setAttribute('aria-pressed', repeatOne ? 'true' : 'false');
+    }
     var percent = Math.round(audio.volume * 100) + '%';
     ostPercent.textContent = percent;
     ostVolume.style.setProperty('--fill', percent);
@@ -368,18 +405,29 @@
     var p = audio.play();
     if (p && p.catch) p.catch(function () { syncOST(); });
   }
-  if (ostToggle) {
-    ostToggle.addEventListener('click', function () {
-      if (audio.paused) playOST(); else audio.pause();
-    });
-    ostNext.addEventListener('click', function () { loadTrack(ostIndex + 1); playOST(); });
-    ostVolume.addEventListener('input', function () {
-      audio.volume = Math.min(1, Math.max(0, Number(ostVolume.value)));
-      try { localStorage.setItem('singularity.volume', String(audio.volume)); } catch (e) {}
-      syncOST();
-    });
-    ['play', 'playing', 'pause', 'ended', 'volumechange', 'error'].forEach(function (evt) { audio.addEventListener(evt, syncOST); });
-    $$('[data-track]').forEach(function (btn) {
+    if (ostToggle) {
+      ostToggle.addEventListener('click', function () {
+        if (audio.paused) playOST(); else audio.pause();
+      });
+      ostNext.addEventListener('click', function () { loadTrack(ostIndex + 1); playOST(); });
+      if (ostRepeat) ostRepeat.addEventListener('click', function () {
+        repeatOne = !repeatOne;
+        audio.loop = repeatOne;
+        try { localStorage.setItem('singularity.repeatOne', repeatOne ? '1' : '0'); } catch (e) {}
+        syncOST();
+      });
+      ostVolume.addEventListener('input', function () {
+        audio.volume = Math.min(1, Math.max(0, Number(ostVolume.value)));
+        try { localStorage.setItem('singularity.volume', String(audio.volume)); } catch (e) {}
+        syncOST();
+      });
+      ['play', 'playing', 'pause', 'ended', 'volumechange', 'error'].forEach(function (evt) { audio.addEventListener(evt, syncOST); });
+      // With repeat-one off, reaching the end rolls on to the next track in the
+      // whole library. With it on, native audio.loop restarts the same one forever.
+      audio.addEventListener('ended', function () {
+        if (!repeatOne) { loadTrack(ostIndex + 1); playOST(); }
+      });
+      $$('[data-track]').forEach(function (btn) {
       if (btn === dock) return;
       btn.addEventListener('click', function () {
         var wanted = btn.dataset.track;
