@@ -2953,3 +2953,49 @@ html[dir="rtl"] .hero-anniversary { letter-spacing: .055em; }
   .effects-paused #victoria .chapter-tagline.code-tagline::after,
   .effects-paused .scroll-cue::before { animation-play-state: paused !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.0.8 · Supplied gravity-gun artwork, kept deliberately tiny.
+   Transparent WebP: 72px trigger in the corner, 112px floating cursor.
+   ═══════════════════════════════════════════════════════════════════ */
+.parallax-section > .magic-hand {
+  width: 72px; height: auto; opacity: .82;
+  filter: drop-shadow(0 4px 9px rgba(0, 0, 0, .58)) drop-shadow(0 0 8px rgba(255, 170, 82, .17));
+}
+.parallax-section > .magic-hand > img {
+  display: block; width: 72px; height: auto; max-width: none;
+  object-fit: contain; overflow: visible;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .55)) drop-shadow(0 0 7px rgba(255, 171, 82, .18));
+  transform-origin: 55% 56%;
+  transition: transform .35s cubic-bezier(.2, .75, .2, 1), filter .35s ease;
+}
+.parallax-section > .magic-hand:hover,
+.parallax-section > .magic-hand:focus-visible {
+  opacity: 1; filter: drop-shadow(0 5px 11px rgba(0, 0, 0, .55)) drop-shadow(0 0 11px rgba(255, 167, 76, .3));
+}
+.parallax-section > .magic-hand:hover > img,
+.parallax-section > .magic-hand:focus-visible > img,
+.parallax-section > .magic-hand:active > img {
+  transform: translateY(-3px) rotate(-2deg) scale(1.07);
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .55)) drop-shadow(0 0 10px rgba(255, 178, 92, .48));
+}
+.parallax-section > .magic-hand:active > img { transform: translateY(-1px) rotate(-1deg) scale(1.02); }
+
+.magic-cursor { width: 112px; height: auto; margin: -44px 0 0 -46px; }
+.magic-cursor img {
+  display: block; width: 112px; height: auto; max-width: none; overflow: visible;
+  transform-origin: 43% 54%;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)) drop-shadow(0 0 10px rgba(255, 165, 76, .23));
+  transition: transform .13s ease, filter .13s ease;
+}
+.magic-cursor.is-grabbing img {
+  transform: scale(1.08) rotate(-2.5deg);
+  filter: drop-shadow(0 10px 13px rgba(0, 0, 0, .48)) drop-shadow(0 0 14px rgba(255, 180, 95, .48));
+}
+@media (max-width: 720px) {
+  /* The previous release removed this desktop-only easter egg from phones. */
+  .parallax-section > .magic-hand, .magic-cursor { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parallax-section > .magic-hand, .parallax-section > .magic-hand > img { transition: none !important; }
+}

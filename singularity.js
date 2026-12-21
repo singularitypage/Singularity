@@ -555,6 +555,45 @@
   var MAX_TILT = .035;
   var CANDIDATES = 'h1,h2,h3,p,li,summary,label.field,button,input,textarea,a.btn,.scroll-cue,.store,.contact-card,.support-card,.verb,.platform,.platforms,.ticker,.book-photo-img,.terms-foot,.hero-count,.parallax-frame';
 
+  // ── Quiet gravity-gun foley (desktop easter egg only). Small local files,
+  //    independently low volumes so each cue sits well under the music.
+  var GUN_SFX = {
+    equip:   { src: 'assets/gravity-gun/ammo_pickup.mp3',            volume: .18 },
+    press:   { src: 'assets/gravity-gun/physcannon_drop.wav',        volume: .12 },
+    grab:    { src: 'assets/gravity-gun/physcannon_claws_close.wav', volume: .22 },
+    release: { src: 'assets/gravity-gun/physcannon_claws_open.wav',  volume: .14 }
+  };
+  var gunAudio = {};
+  function gunChannel(name) {
+    if (!gunAudio[name]) {
+      var a = new Audio(GUN_SFX[name].src);
+      a.preload = 'auto';
+      a.volume = GUN_SFX[name].volume;
+      gunAudio[name] = a;
+    }
+    return gunAudio[name];
+  }
+  function gunSound(name) {
+    if (window.innerWidth <= 720) return;
+    var def = GUN_SFX[name];
+    if (!def) return;
+    var a = gunChannel(name);
+    try { a.pause(); a.currentTime = 0; a.volume = def.volume; } catch (e) {}
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function stopGunSounds() {
+    Object.keys(gunAudio).forEach(function (name) {
+      try { gunAudio[name].pause(); gunAudio[name].currentTime = 0; } catch (e) {}
+    });
+  }
+  // Warm the four tiny channels while idle on desktop; phones never fetch them.
+  if (window.innerWidth > 720) {
+    var warmGun = function () { Object.keys(GUN_SFX).forEach(gunChannel); };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warmGun, { timeout: 1800 });
+    else window.setTimeout(warmGun, 900);
+  }
+
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function pointerMove(e) {
     var now = performance.now();
@@ -589,8 +628,10 @@
 
   function beginChaos() {
     if (chaos) return;
+    if (window.innerWidth <= 720) return;
     chaos = true;
     root.classList.add('hand-mode');
+    gunSound('equip');
     if (handButton) { handButton.setAttribute('aria-pressed', 'true'); handButton.setAttribute('aria-label', copy().handLabel); handButton.title = copy().handLabel; }
     if (resetButton) resetButton.disabled = false;
     chaosLast = performance.now();
@@ -615,6 +656,7 @@
     if (cursorEl) cursorEl.classList.remove('is-grabbing');
     root.classList.remove('hand-mode');
     if (handButton) handButton.setAttribute('aria-pressed', 'false');
+    stopGunSounds();
     if (restoreFocus && handButton) handButton.focus({ preventScroll: true });
   }
   // The gravity-gun easter egg is desktop-only. Below 721px it is removed from
@@ -838,6 +880,7 @@
     if (!chaos) return;
     if (e.target.closest && e.target.closest('.chaos-ui, #ost-dock, .site-head, #magic-hand')) return;
     if (e.button !== undefined && e.button !== 0) return;
+    if (e.pointerType !== 'touch') gunSound('press');
     if (e.pointerType === 'touch') pointerMove(e);
     var existing = e.target.closest ? e.target.closest('.physics-body') : null;
     var body = null;
@@ -852,6 +895,7 @@
     if (!body) return;
     e.preventDefault(); e.stopPropagation();
     holdBody(body, e);
+    gunSound('grab');
   }, true);
   document.addEventListener('pointermove', function (e) {
     if (!chaos || !heldBody || e.target.closest && e.target.closest('.chaos-ui, #ost-dock')) return;
@@ -861,6 +905,7 @@
     if (!heldBody) return;
     var b = heldBody; heldBody = null; b.held = false; b.el.classList.remove('is-held');
     if (cursorEl) cursorEl.classList.remove('is-grabbing');
+    gunSound('release');
     var fresh = performance.now() - lastPointer.t < 145;
     var vx = fresh ? clamp(pointer.vx, -2900, 2900) : 0;
     var vy = fresh ? clamp(pointer.vy, -2900, 2900) : 0;
@@ -871,6 +916,7 @@
     if (!heldBody) return;
     heldBody.held = false; heldBody.el.classList.remove('is-held'); heldBody = null;
     if (cursorEl) cursorEl.classList.remove('is-grabbing');
+    gunSound('release');
   }, { passive: true });
   document.addEventListener('click', function (e) {
     if (!chaos) return;
