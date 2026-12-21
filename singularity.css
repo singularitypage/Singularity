@@ -2230,3 +2230,33 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
   .verbs > .verb strong { font-size: clamp(1.04rem, 5.35vw, 2rem); }
   .verbs > .verb:nth-child(5) { padding: 23px 9px 20px 0; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.0.2 · Victoria's terminal is one colour — neon violet.
+   Text, prompt, cursor, border, scan-lines and glow share the same hue.
+   ═══════════════════════════════════════════════════════════════════ */
+#victoria .chapter-tagline.code-tagline {
+  --code-violet: #e2b0ff;
+  color: var(--code-violet);
+  border-color: rgba(204, 137, 255, .52);
+  border-left-color: var(--code-violet);
+  background:
+    linear-gradient(100deg, rgba(22, 8, 42, .95) 0%, rgba(31, 11, 52, .94) 56%, rgba(47, 13, 67, .92) 100%),
+    repeating-linear-gradient(0deg, rgba(216, 156, 255, .05) 0 1px, transparent 1px 4px);
+  box-shadow:
+    0 0 0 1px rgba(174, 102, 255, .17),
+    0 0 34px rgba(194, 113, 255, .17),
+    inset 0 1px 0 rgba(250, 231, 255, .11),
+    inset 0 0 28px rgba(202, 133, 255, .075);
+  text-shadow: 0 0 15px rgba(211, 138, 255, .7), 0 0 3px rgba(235, 197, 255, .65);
+  animation-name: codeBreathViolet;
+}
+#victoria .chapter-tagline.code-tagline::before,
+#victoria .chapter-tagline.code-tagline::after {
+  color: var(--code-violet);
+  text-shadow: 0 0 15px rgba(211, 138, 255, .78), 0 0 3px rgba(238, 204, 255, .7);
+}
+@keyframes codeBreathViolet {
+  0%, 100% { filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .46)) drop-shadow(0 0 15px rgba(181, 103, 255, .11)); }
+  50% { filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .46)) drop-shadow(0 0 25px rgba(206, 128, 255, .25)); }
+}
