@@ -2196,3 +2196,37 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
   .syngame-rain, .syngame-beam { display: none !important; }
   .voice-card, .voice-photo img, .voice-glint { transition: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.0.1 · Six voices. One world. Anya's word is LOVE and comes
+   immediately after Part One; the sixth portrait is Parallax.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Six linked words on desktop. The final Viktor accent stays intact. */
+.verbs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.verbs > .verb { padding-right: clamp(6px, 1.04vw, 16px); }
+.verbs > .verb strong { font-size: clamp(1rem, 1.83vw, 2rem); letter-spacing: -.03em; }
+.verb--anya strong { color: #71162e; text-shadow: 0 1px 0 rgba(255, 246, 218, .18); }
+.verb--anya .verb-target b { color: #71162e; }
+
+@media (max-width: 900px) {
+  /* Six voices as 2 × 3 at reading width; no lonely centred fifth item. */
+  .verbs { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top-width: 1.5px; }
+  .verbs > .verb {
+    grid-column: auto;
+    align-items: flex-start;
+    text-align: left;
+    padding: 18px 9px 20px 0;
+    border-right: 1px solid rgba(29, 14, 8, .24);
+    border-bottom: 1px solid rgba(29, 14, 8, .24);
+  }
+  .verbs > .verb:nth-child(even) { padding-left: 13px; padding-right: 0; border-right: 0; }
+  .verbs > .verb:nth-child(n + 5) { border-bottom: 0; padding-top: 23px; }
+  .verbs > .verb .verb-target { justify-content: flex-start; gap: 7px; }
+  .verbs > .verb strong { font-size: clamp(1.04rem, 5.35vw, 2rem); letter-spacing: -.025em; white-space: normal; }
+  .verb--viktor small::before { content: "✦ "; color: #8f2a1c; }
+}
+@media (max-width: 720px) {
+  .verbs > .verb strong { font-size: clamp(1.04rem, 5.35vw, 2rem); }
+  .verbs > .verb:nth-child(5) { padding: 23px 9px 20px 0; }
+}
