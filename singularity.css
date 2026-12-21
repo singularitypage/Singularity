@@ -2882,3 +2882,74 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
   .px-ost-title { font-size: clamp(2.02rem, 9.55vw, 2.3rem); }
   .px-ost-title-work { font-size: .56em; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.0.7 · Two years of stories, a truthful volume bar, and a much
+   lighter phone: fewer layers, fewer animations, no backdrops to blur.
+   ═══════════════════════════════════════════════════════════════════ */
+.hero-anniversary {
+  display: inline-flex; align-items: center; gap: 9px;
+  width: max-content; max-width: 100%; margin: clamp(17px, 2vw, 23px) 0 0; padding: 8px 14px 7px 11px;
+  color: #ffe7ae; border: 1px solid rgba(255, 219, 148, .4); border-radius: 999px;
+  background: linear-gradient(100deg, rgba(255, 204, 112, .145) 0%, rgba(8, 18, 32, .56) 54%, rgba(137, 231, 255, .065) 100%);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .095);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font: 700 clamp(9.5px, .78vw, 11px)/1.2 var(--mono); letter-spacing: .17em;
+  text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 12px rgba(0, 0, 0, .5);
+}
+.hero-anniversary::before {
+  content: "✦"; flex: none; color: #ffd47a; font-size: 12px; line-height: 1;
+  text-shadow: 0 0 13px rgba(255, 189, 92, .48);
+}
+.hero-anniversary::after {
+  content: ""; flex: none; width: 21px; height: 1px;
+  background: linear-gradient(90deg, #ffd586, rgba(255, 213, 134, 0));
+}
+.hero-anniversary + .hero-quote { margin-top: clamp(19px, 3vh, 32px); }
+html[dir="rtl"] .hero-anniversary { letter-spacing: .055em; }
+
+@media (max-width: 720px) {
+  .hero-anniversary { gap: 7px; margin-top: 16px; padding: 7px 11px 6px 9px; font-size: 9px; letter-spacing: .12em; }
+  .hero-anniversary::before { font-size: 10px; }
+  .hero-anniversary::after { width: 15px; }
+  html[dir="rtl"] .hero-anniversary { letter-spacing: 0; }
+
+  /* Phone performance mode: the story, artwork and sound stay; expensive
+     multi-layer filters, drifting scales and decorative particles do not. */
+  .snowfall { display: none !important; }
+  .hero-media { animation: none !important; }
+  .scroll-cue::before { animation: none !important; }
+  .scene-bg img, .chapter--viktor .victor-art, .parallax-bg, .book-photo-img {
+    animation: none !important; scale: 1 !important; will-change: auto !important;
+  }
+  .parallax-bg { transform: scale(1.018) !important; }
+  .book-photo-img { transform: none !important; }
+  .parallax-ghost, .parallax-tear, .parallax-lens, .parallax-rings, .parallax-signal,
+  .px-ost-ghost, .px-ost-tear, .syngame-beam { display: none !important; }
+  .parallax-scanlines { animation: none !important; opacity: .18 !important; }
+  .px-ost-backdrop .parallax-scanlines { opacity: .2 !important; }
+  .px-ost-bg { animation: none !important; will-change: auto !important; }
+  .px-ost-wave i { animation: none !important; opacity: .6 !important; }
+  .px-ost-live { animation: none !important; opacity: .78 !important; }
+  .px-ost-title-main { animation: none !important; }
+  #victoria .chapter-tagline.code-tagline { animation: none !important; }
+  #victoria .chapter-tagline.code-tagline::after { animation: none !important; opacity: .82 !important; }
+  .syngame-rain { opacity: .62 !important; }
+  .syngame-hud .syngame-pulse { animation: none !important; }
+
+  /* Remove costly live blur surfaces on phones (their surfaces are already
+     dark enough for crisp contrast without backdrop sampling). */
+  .ost-dock, .px-ost-deck, .px-ost-chip, .hero-anniversary, .hero-eyebrow,
+  .btn--dark-glass, .btn-ghost, .voice-code, .form-card, .lang-menu, .chaos-tip {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  .site-head.is-scrolled { background: rgba(4, 9, 19, .95); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .form-card { background: rgba(4, 15, 26, .9); }
+
+  /* The gravity-gun easter egg does not exist on the phone layout. */
+  #magic-hand, .magic-hand, .magic-cursor, .chaos-ui { display: none !important; }
+  .effects-paused .ticker-track,
+  .effects-paused .syngame-rain i,
+  .effects-paused #victoria .chapter-tagline.code-tagline::after,
+  .effects-paused .scroll-cue::before { animation-play-state: paused !important; }
+}

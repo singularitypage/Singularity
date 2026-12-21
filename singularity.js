@@ -209,10 +209,10 @@
   Object.keys(REPEAT_COPY).forEach(function (lang) { COPY[lang].repeatOne = REPEAT_COPY[lang]; });
   function copy() { return COPY[state.lang]; }
 
-  // ── Soft snow: a handful of GPU-only flakes, restored in reduced-motion mode.
+  // ── Soft snow on desktop only. Phones skip the 25 composited flakes entirely.
   var snow = $('.snowfall');
   if (snow && !reduceMotion) {
-    var count = window.innerWidth < 721 ? 25 : 42;
+    var count = window.innerWidth < 721 ? 0 : 42;
     var frag = document.createDocumentFragment();
     for (var i = 0; i < count; i++) {
       var flake = document.createElement('i');
@@ -227,6 +227,17 @@
       frag.appendChild(flake);
     }
     snow.appendChild(frag);
+  }
+
+  // Mobile efficiency: CSS-only effects outside the viewport are paused, then
+  // resumed when their chapter approaches. The rule lives inside the ≤720px
+  // media query, so the desktop composition is untouched.
+  var liteTargets = $$('#top, #victoria, #syngame').concat($$('.ticker'));
+  if (liteTargets.length && 'IntersectionObserver' in window) {
+    var liteObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { entry.target.classList.toggle('effects-paused', !entry.isIntersecting); });
+    }, { rootMargin: '0px', threshold: 0 });
+    liteTargets.forEach(function (el) { liteObserver.observe(el); });
   }
 
   // ── Header: glass on scroll, progress line, active chapter.
@@ -316,7 +327,9 @@
         var v = entry.target;
         if (entry.isIntersecting) playScene(v); else v.pause();
       });
-    }, { rootMargin: '18% 0px 18% 0px', threshold: .08 });
+    // Phones hydrate only films that are almost on screen; desktop keeps a
+    // wider anticipation margin for smoother scene entrances.
+    }, { rootMargin: window.innerWidth < 721 ? '9% 0px 9% 0px' : '18% 0px 18% 0px', threshold: .08 });
     trailers.forEach(function (v) { filmObserver.observe(v); });
   } else {
     trailers.forEach(function (v) { v.autoplay = false; hydrate(v); });
@@ -357,6 +370,18 @@
   if (!isFinite(storedVol)) storedVol = .7;
   storedVol = Math.min(1, Math.max(0, storedVol));
   audio.volume = storedVol;
+  // Keep the native thumb and the painted fill on the same stored value at first
+  // paint. Previously only audio.volume was restored while the input stayed at
+  // its markup value, so an untouched slider could show a gap at the thumb.
+  if (ostVolume) ostVolume.value = String(storedVol);
+  function syncVolumeFill() {
+    if (!ostVolume) return;
+    var ratio = Math.min(1, Math.max(0, Number(ostVolume.value) || 0));
+    var width = ostVolume.clientWidth || 66;
+    var thumb = 12; // matches the 12px WebKit thumb defined in CSS
+    var centre = thumb / 2 + ratio * Math.max(1, width - thumb);
+    ostVolume.style.setProperty('--fill', (centre / width * 100).toFixed(3) + '%');
+  }
   // Repeat-one is on by default (preserving the old loop attribute) and sticky:
   // it stays on, across reloads too, until the listener explicitly turns it off.
   var repeatOne = true;
@@ -384,7 +409,7 @@
     }
     var percent = Math.round(audio.volume * 100) + '%';
     ostPercent.textContent = percent;
-    ostVolume.style.setProperty('--fill', percent);
+    syncVolumeFill();
     ostVolume.setAttribute('aria-valuetext', percent);
     $$('[data-track]').forEach(function (btn) {
       if (btn === dock) return;
@@ -592,6 +617,22 @@
     if (handButton) handButton.setAttribute('aria-pressed', 'false');
     if (restoreFocus && handButton) handButton.focus({ preventScroll: true });
   }
+  // The gravity-gun easter egg is desktop-only. Below 721px it is removed from
+  // the tab order and pointer interaction; rotating down while armed disarms it.
+  function syncHandAvailability() {
+    if (!handButton) return;
+    var phone = window.innerWidth <= 720;
+    if (phone) {
+      handButton.disabled = true;
+      handButton.tabIndex = -1;
+      handButton.setAttribute('aria-hidden', 'true');
+      if (chaos) resetChaos(false);
+    } else {
+      handButton.disabled = false;
+      handButton.removeAttribute('tabindex');
+      handButton.removeAttribute('aria-hidden');
+    }
+  }
 
   // Detach exactly one chosen element. Its original stays hidden in flow, so
   // nothing on the site shifts by itself; the visitor decides what falls.
@@ -787,7 +828,10 @@
   }
 
   if (handButton) {
-    handButton.addEventListener('click', function () { beginChaos(); });
+    handButton.addEventListener('click', function () {
+      if (window.innerWidth <= 720) return;
+      beginChaos();
+    });
   }
   if (resetButton) resetButton.addEventListener('click', function () { resetChaos(true); });
   document.addEventListener('pointerdown', function (e) {
@@ -834,7 +878,11 @@
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chaos) resetChaos(true); });
-  window.addEventListener('resize', function () { pointer.x = Math.min(pointer.x, window.innerWidth); pointer.y = Math.min(pointer.y, window.innerHeight); }, { passive: true });
+  syncHandAvailability();
+  window.addEventListener('resize', function () {
+    pointer.x = Math.min(pointer.x, window.innerWidth); pointer.y = Math.min(pointer.y, window.innerHeight);
+    syncHandAvailability(); syncVolumeFill();
+  }, { passive: true });
 })();
 
 /* ── v13 · “Beyond the Edge” — small living streams of code ─────────
@@ -876,7 +924,8 @@
     builtFor = width;
     rain.replaceChildren();
     if (motion.matches) return;
-    var total = width < 720 ? 8 : width < 1100 ? 12 : 18;
+    // Phones get four lighter lanes; tablets twelve; desktop keeps eighteen.
+    var total = width < 720 ? 4 : width < 1100 ? 12 : 18;
     var half = Math.floor(total / 2);
     for (var i = 0; i < half; i++) rain.appendChild(makeColumn(i, true, half));
     for (var j = 0; j < total - half; j++) rain.appendChild(makeColumn(j, false, total - half));
