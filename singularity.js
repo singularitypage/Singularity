@@ -788,3 +788,56 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chaos) resetChaos(true); });
   window.addEventListener('resize', function () { pointer.x = Math.min(pointer.x, window.innerWidth); pointer.y = Math.min(pointer.y, window.innerHeight); }, { passive: true });
 })();
+
+/* ── v13 · “Beyond the Edge” — small living streams of code ─────────
+   Only side lanes are populated, so the title and the film remain the
+   focus. Everything is local, decorative and paused for reduced motion. */
+(function () {
+  'use strict';
+  var rain = document.querySelector('[data-syngame-rain]');
+  if (!rain || !window.matchMedia) return;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var pool = '01{}[]<>/\\=+*#;$%_01011010ABCDEF';
+  var builtFor = -1;
+  var resizeTimer = 0;
+
+  function makeColumn(index, leftLane, laneCount) {
+    var column = document.createElement('i');
+    var duration = 15 + Math.random() * 17;
+    var delay = -(Math.random() * duration);
+    var alpha = (0.10 + Math.random() * 0.19).toFixed(3);
+    var laneLength = Math.max(1, laneCount - 1);
+    var x = leftLane
+      ? 1.2 + (index / laneLength) * 21.4
+      : 76.2 + (index / laneLength) * 21.6;
+    var length = 150 + Math.floor(Math.random() * 80);
+    var text = '';
+    for (var n = 0; n < length; n++) text += pool.charAt(Math.floor(Math.random() * pool.length));
+    column.style.setProperty('--x', x.toFixed(2) + '%');
+    column.style.setProperty('--dur', duration.toFixed(1) + 's');
+    column.style.setProperty('--delay', delay.toFixed(1) + 's');
+    column.style.setProperty('--o', alpha);
+    column.style.setProperty('--fs', (window.innerWidth < 720 ? 7.5 : window.innerWidth < 1100 ? 8.5 : 10) + 'px');
+    column.textContent = text;
+    return column;
+  }
+
+  function buildRain() {
+    var width = window.innerWidth;
+    if (width === builtFor) return;
+    builtFor = width;
+    rain.replaceChildren();
+    if (motion.matches) return;
+    var total = width < 720 ? 8 : width < 1100 ? 12 : 18;
+    var half = Math.floor(total / 2);
+    for (var i = 0; i < half; i++) rain.appendChild(makeColumn(i, true, half));
+    for (var j = 0; j < total - half; j++) rain.appendChild(makeColumn(j, false, total - half));
+  }
+
+  buildRain();
+  window.addEventListener('resize', function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(buildRain, 160);
+  }, { passive: true });
+  if (motion.addEventListener) motion.addEventListener('change', buildRain);
+})();

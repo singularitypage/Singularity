@@ -1835,3 +1835,364 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
 @media (prefers-reduced-motion: reduce) {
   .parallax-section > .magic-hand { animation: none !important; transform: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.0.0 · Trailer actions, coded Victoria line, the voices gallery
+   and the hidden code layer of “Beyond the Edge”.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Author byline — a little larger and easier to read */
+.hero-author {
+  margin-top: 20px;
+  color: #ffe2a4;
+  font-size: clamp(13px, 1.03vw, 15px);
+  line-height: 1.45;
+  letter-spacing: .145em;
+  text-shadow: 0 1px 15px rgba(0, 0, 0, .65), 0 0 22px rgba(255, 190, 94, .12);
+}
+.hero-actions .hero-trailer {
+  border-color: rgba(166, 227, 255, .52);
+  background: rgba(4, 14, 28, .68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 26px rgba(0, 0, 0, .2);
+}
+
+/* Parallax trailer */
+.parallax-actions {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(24px, 2.8vw, 34px);
+}
+.parallax-actions .parallax-trailer {
+  border-color: rgba(173, 224, 255, .62);
+  background: linear-gradient(135deg, rgba(8, 23, 39, .86), rgba(14, 16, 42, .8));
+  box-shadow: 0 9px 28px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .13);
+}
+.parallax-actions .parallax-trailer:hover {
+  border-color: rgba(223, 243, 255, .96);
+  background: linear-gradient(135deg, rgba(14, 42, 68, .94), rgba(28, 23, 70, .9));
+  box-shadow: 0 10px 34px rgba(86, 180, 255, .2), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+/* Victoria — the line becomes a line of living terminal code */
+#victoria .chapter-tagline.code-tagline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+  max-width: min(100%, 820px);
+  margin-top: clamp(23px, 2.5vw, 32px);
+  padding: 13px 20px 14px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(108, 255, 218, .42);
+  border-left: 3px solid #7dffe0;
+  border-radius: 4px 15px 4px 15px;
+  color: #a5ffdf;
+  background:
+    linear-gradient(100deg, rgba(3, 19, 25, .94) 0%, rgba(7, 15, 39, .93) 58%, rgba(26, 9, 43, .91) 100%),
+    repeating-linear-gradient(0deg, rgba(126, 255, 223, .055) 0 1px, transparent 1px 4px);
+  box-shadow:
+    0 0 0 1px rgba(255, 92, 220, .1),
+    0 0 32px rgba(58, 242, 215, .13),
+    inset 0 1px 0 rgba(224, 255, 247, .09),
+    inset 0 0 26px rgba(102, 255, 221, .05);
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(1.04rem, 1.66vw, 1.56rem);
+  line-height: 1.38;
+  letter-spacing: .018em;
+  text-wrap: pretty;
+  text-shadow: 0 0 14px rgba(103, 255, 217, .55), 0 0 2px rgba(170, 255, 234, .55);
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .46));
+  animation: codeBreath 5.2s ease-in-out infinite;
+}
+#victoria .chapter-tagline.code-tagline::before {
+  content: ">_";
+  flex: none;
+  align-self: flex-start;
+  margin-top: .06em;
+  color: #ff79df;
+  font-weight: 700;
+  letter-spacing: -.12em;
+  text-shadow: 0 0 13px rgba(255, 92, 214, .82), 0 0 3px rgba(255, 180, 242, .92);
+}
+#victoria .chapter-tagline.code-tagline::after {
+  content: "█";
+  flex: none;
+  margin-left: 1px;
+  color: #8dffe4;
+  font-size: .9em;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(106, 255, 224, .88);
+  animation: codeCursor 1.08s steps(1, end) infinite;
+}
+@keyframes codeCursor { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
+@keyframes codeBreath {
+  0%, 100% { filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .46)) drop-shadow(0 0 15px rgba(72, 244, 214, .08)); }
+  50% { filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .46)) drop-shadow(0 0 24px rgba(86, 255, 224, .18)); }
+}
+
+/* “Пять голосов. Один мир” — six faces, one bronze palette */
+.voices-lineup {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 1.02vw, 15px);
+  margin-top: clamp(30px, 3.3vw, 44px);
+}
+.voice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: #ffe7bf;
+  text-decoration: none;
+  background: linear-gradient(160deg, #241611 0%, #160e0d 58%, #120b0c 100%);
+  border: 1px solid rgba(52, 25, 13, .62);
+  border-radius: 15px 15px 12px 12px;
+  box-shadow: 0 18px 38px rgba(49, 17, 0, .23), 0 2px 4px rgba(37, 12, 0, .28), inset 0 1px 0 rgba(255, 230, 187, .09);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .3s ease;
+}
+.voice-card:hover, .voice-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(255, 219, 153, .82);
+  box-shadow: 0 25px 48px rgba(48, 16, 0, .36), 0 0 0 1px rgba(255, 224, 164, .16), 0 0 30px rgba(255, 190, 104, .15);
+}
+.voice-card:focus-visible { outline: 2px solid #2b1209; outline-offset: 4px; }
+.voice-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #1a120f;
+}
+.voice-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.94) contrast(1.018);
+  transition: transform 1.4s cubic-bezier(.2, .6, .2, 1), filter .45s ease;
+}
+.voice-card:hover .voice-photo img, .voice-card:focus-visible .voice-photo img {
+  transform: scale(1.055);
+  filter: saturate(1) contrast(1.035) brightness(1.035);
+}
+.voice-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(12, 8, 8, .23) 0%, transparent 25%, transparent 60%, rgba(17, 10, 9, .42) 100%),
+    linear-gradient(90deg, rgba(255, 191, 119, .055), transparent 36%, transparent 65%, rgba(141, 179, 215, .04));
+  box-shadow: inset 0 0 0 1px rgba(255, 223, 177, .055), inset 0 -24px 34px rgba(10, 6, 6, .24);
+}
+.voice-code {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  left: 9px;
+  padding: 4px 6px 3px;
+  border-radius: 5px;
+  color: rgba(255, 226, 177, .8);
+  background: rgba(17, 10, 10, .62);
+  border: 1px solid rgba(255, 214, 150, .19);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  font: 600 clamp(6px, .49vw, 7.5px)/1 var(--mono);
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.voice-glint {
+  position: absolute;
+  z-index: 3;
+  top: -45%;
+  left: -85%;
+  width: 45%;
+  height: 190%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 235, 203, .19), transparent);
+  transform: rotate(17deg);
+  transition: left .8s cubic-bezier(.2, .6, .2, 1);
+}
+.voice-card:hover .voice-glint, .voice-card:focus-visible .voice-glint { left: 145%; }
+.voice-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 12px 13px;
+  border-top: 1px solid rgba(255, 214, 155, .105);
+  background: linear-gradient(180deg, rgba(28, 17, 14, .55), rgba(14, 10, 11, .3));
+}
+.voice-meta strong {
+  display: block;
+  color: #ffe8c0;
+  font: 700 clamp(.92rem, 1.29vw, 1.32rem)/1.08 var(--display);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .55);
+}
+.voice-meta small {
+  color: rgba(244, 187, 119, .57);
+  font: 600 clamp(6.4px, .53vw, 8px)/1.25 var(--mono);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+/* Beyond the Edge — quiet code streams living around the film */
+#syngame .syngame-code {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--mono);
+}
+#syngame .syngame-rain {
+  position: absolute;
+  inset: 0;
+  opacity: .88;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 25%, transparent 34%, transparent 66%, #000 75%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 25%, transparent 34%, transparent 66%, #000 75%, #000 91%, transparent 100%);
+}
+.syngame-rain i {
+  position: absolute;
+  top: -108%;
+  left: var(--x);
+  width: 1ch;
+  color: rgba(112, 211, 255, var(--o, .2));
+  font: 500 var(--fs, 10px)/1.53 var(--mono);
+  font-style: normal;
+  letter-spacing: 0;
+  text-align: center;
+  word-break: break-all;
+  text-shadow: 0 0 7px rgba(78, 197, 255, .68);
+  animation: syngameRain var(--dur, 19s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+@keyframes syngameRain { from { transform: translateY(-6%); } to { transform: translateY(42%); } }
+.syngame-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22%;
+  height: 22%;
+  background: linear-gradient(180deg, transparent 0%, rgba(88, 196, 255, .035) 38%, rgba(151, 232, 255, .105) 50%, rgba(88, 196, 255, .035) 62%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: syngameBeam 10.5s linear infinite;
+}
+@keyframes syngameBeam { from { transform: translateY(0); } to { transform: translateY(550%); } }
+.syngame-hud {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(143, 211, 242, .47);
+  font: 500 clamp(7px, .64vw, 9px)/1.3 var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(63, 181, 255, .34);
+  white-space: nowrap;
+}
+.syngame-hud--tl { top: clamp(91px, 11vh, 108px); left: clamp(24px, 3.3vw, 48px); }
+.syngame-hud--tr { top: clamp(91px, 11vh, 108px); right: clamp(24px, 3.3vw, 48px); }
+.syngame-hud--bl { bottom: 78px; left: clamp(24px, 3.3vw, 48px); color: rgba(143, 211, 242, .27); text-transform: none; letter-spacing: .035em; }
+.syngame-hud--br { bottom: 78px; right: clamp(24px, 3.3vw, 48px); color: rgba(143, 211, 242, .3); }
+.syngame-hud b { color: rgba(173, 234, 255, .76); font-weight: 600; letter-spacing: .07em; }
+.syngame-hud em { color: rgba(255, 118, 215, .65); font-style: normal; }
+.syngame-hud span { color: rgba(169, 228, 251, .57); }
+.syngame-hud .syngame-prompt { color: #80ffe0; text-shadow: 0 0 10px rgba(98, 255, 216, .54); }
+.syngame-hud .syngame-cmd { color: rgba(179, 221, 248, .56); }
+.syngame-hud--bl span { color: rgba(150, 255, 222, .6); }
+.syngame-pulse {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6fffe0;
+  box-shadow: 0 0 9px rgba(106, 255, 221, .85);
+  animation: syngamePulse 2.1s ease-in-out infinite;
+}
+@keyframes syngamePulse { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+
+@media (max-width: 1120px) {
+  .voice-meta strong { letter-spacing: .01em; }
+}
+@media (max-width: 900px) {
+  .voices-lineup {
+    display: flex;
+    gap: 9px;
+    margin-right: -4px;
+    padding: 5px 4px 15px 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: rgba(58, 27, 14, .62) rgba(57, 22, 8, .12);
+    scrollbar-width: thin;
+  }
+  .voice-card {
+    flex: 0 0 clamp(142px, 40vw, 178px);
+    scroll-snap-align: start;
+  }
+  .voice-meta strong { font-size: 1.01rem; }
+  .voice-meta small { font-size: 7px; }
+  .voice-code { font-size: 7px; }
+  .parallax-actions { justify-content: center; }
+  .syngame-hud--tr, .syngame-hud--bl { display: none; }
+  .syngame-hud--tl { left: 22px; }
+  .syngame-hud--br { right: 22px; }
+}
+@media (max-width: 720px) {
+  .hero-author { margin-top: 16px; font-size: 12px; letter-spacing: .115em; }
+  .hero-actions { gap: 9px; }
+  .hero-actions .btn { min-height: 44px; }
+  .hero-actions .hero-trailer { flex: 1 1 auto; }
+  #victoria .chapter-tagline.code-tagline {
+    gap: 8px;
+    max-width: 100%;
+    margin-top: 20px;
+    padding: 11px 13px 12px 13px;
+    border-radius: 4px 12px 4px 12px;
+    font-size: clamp(.89rem, 3.57vw, 1.08rem);
+    line-height: 1.45;
+    letter-spacing: .005em;
+  }
+  .parallax-actions { margin-top: 24px; gap: 9px; }
+  .parallax-actions .btn { min-height: 44px; }
+  .voices-lineup { margin-top: 27px; }
+  .voice-meta { padding: 10px 10px 11px; gap: 3px; }
+  .voice-meta strong { font-size: .97rem; }
+  .voice-code { top: 8px; left: 8px; }
+  .syngame-hud { font-size: 7px; gap: 5px; letter-spacing: .075em; }
+  .syngame-hud--tl { top: 84px; left: 22px; }
+  .syngame-hud--br { display: none; }
+  .syngame-rain { opacity: .68; }
+}
+@media (max-width: 380px) {
+  .voice-card { flex-basis: 142px; }
+  .voice-meta strong { font-size: .92rem; }
+  #victoria .chapter-tagline.code-tagline { font-size: .85rem; padding: 10px 11px; gap: 6px; }
+  .syngame-hud--tl { left: 22px; max-width: calc(100% - 44px); overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #victoria .chapter-tagline.code-tagline,
+  #victoria .chapter-tagline.code-tagline::after,
+  .syngame-hud .syngame-pulse { animation: none !important; }
+  #victoria .chapter-tagline.code-tagline::after { opacity: 1; }
+  .syngame-rain, .syngame-beam { display: none !important; }
+  .voice-card, .voice-photo img, .voice-glint { transition: none !important; }
+}
