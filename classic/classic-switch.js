@@ -7,14 +7,5 @@
     var target = event.target;
     if (!target || !target.closest || !target.closest("[data-classic-return]")) return;
     try { localStorage.setItem(KEY, "modern"); } catch (e) {}
-    // A normal left click gets the cinematic exit. Modified clicks still
-    // open the modern site normally in a new tab/window.
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    try {
-      if (window.SingularityReboot && window.SingularityReboot.start(target.closest("[data-classic-return]").href)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-    } catch (e) {}
   }, true);
 })();
