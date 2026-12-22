@@ -1,78 +1,61 @@
-/* Единый возврат из архивной версии. Оформлен в неоновой палитре 2026 года,
-   но не меняет ни одной стороны исходного старого сайта. */
-.classic-return {
-  position: fixed !important;
-  left: clamp(14px, 2.4vw, 28px) !important;
-  bottom: clamp(14px, 2.4vw, 26px) !important;
-  z-index: 2147483000 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 8px 17px 8px 9px !important;
-  border: 1px solid rgba(0, 240, 255, .62) !important;
-  border-radius: 999px !important;
-  color: #dffaff !important;
-  background:
-    linear-gradient(135deg, rgba(0, 240, 255, .14), rgba(24, 48, 73, .22) 48%, rgba(102, 55, 167, .16)),
-    rgba(3, 10, 18, .93) !important;
-  box-shadow:
-    0 10px 34px rgba(0, 0, 0, .55),
-    0 0 24px rgba(0, 240, 255, .16),
-    inset 0 1px 0 rgba(255, 255, 255, .15) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
-  backdrop-filter: blur(14px) saturate(1.2) !important;
-  font: 700 10.5px/1.2 "Courier New", Courier, monospace !important;
-  letter-spacing: .035em !important;
-  text-transform: uppercase !important;
-  text-decoration: none !important;
-  text-shadow: 0 0 12px rgba(0, 240, 255, .24) !important;
-  white-space: nowrap !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none;
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background-color .25s ease !important;
+/* Возврат к современному сайту — обычная вкладка старого меню.
+   Никакой плавающей кнопки: только старый чёрно-бирюзовый стиль вкладок. */
+.top-tabs {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
-.classic-return:hover,
-.classic-return:focus-visible {
-  color: #fff !important;
-  border-color: #78f7ff !important;
-  background:
-    linear-gradient(135deg, rgba(0, 240, 255, .22), rgba(24, 48, 73, .28) 48%, rgba(118, 64, 188, .23)),
-    rgba(4, 13, 24, .97) !important;
-  box-shadow:
-    0 13px 38px rgba(0, 0, 0, .6),
-    0 0 32px rgba(0, 240, 255, .28),
-    inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+.top-tabs::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+.top-tabs .tab {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 60px !important;
+  padding: 5px clamp(6px, 1.1vw, 16px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.12 !important;
+  font-size: clamp(11px, .95vw, 14px) !important;
+  font-weight: 700 !important;
+  font-family: Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  box-sizing: border-box !important;
+}
+.top-tabs a.classic-return-tab {
+  color: #00f0ff !important;
   text-decoration: none !important;
-  transform: translateY(-2px);
+  text-shadow: 0 0 12px rgba(0, 240, 255, .28) !important;
+  border-left: 1px solid rgba(0, 240, 255, .22) !important;
+  border-right: 1px solid rgba(0, 240, 255, .22) !important;
+  cursor: pointer !important;
+  transition: color .2s ease, background-color .2s ease !important;
+}
+.top-tabs a.classic-return-tab:hover,
+.top-tabs a.classic-return-tab:focus-visible {
+  color: #fff !important;
+  background: rgba(0, 240, 255, .075) !important;
+  border-bottom: 3px solid #00bfff !important;
   outline: none !important;
 }
-.classic-return:focus-visible { outline: 2px solid #d9fdff !important; outline-offset: 4px !important; }
-.classic-return__icon {
-  display: grid !important;
-  place-items: center !important;
-  flex: 0 0 29px !important;
-  width: 29px !important;
-  height: 29px !important;
-  border-radius: 50% !important;
-  color: #00131a !important;
-  background: radial-gradient(circle at 34% 28%, #eaffff 0%, #62f6ff 42%, #00cfe6 100%) !important;
-  box-shadow: 0 0 17px rgba(0, 240, 255, .45), inset 0 1px 1px rgba(255, 255, 255, .85) !important;
-  font: 900 18px/1 "Segoe UI Symbol", "Arial Unicode MS", sans-serif !important;
-  text-shadow: none !important;
-  transition: transform .3s cubic-bezier(.2, .8, .2, 1) !important;
-}
-.classic-return:hover .classic-return__icon,
-.classic-return:focus-visible .classic-return__icon { transform: translateX(-3px) rotate(-10deg); }
-.classic-return__text { display: inline-block !important; padding: 1px 0 !important; }
-@media (max-width: 520px) {
-  .classic-return { gap: 8px !important; padding: 7px 13px 7px 8px !important; font-size: 9px !important; }
-  .classic-return__icon { flex-basis: 26px !important; width: 26px !important; height: 26px !important; font-size: 16px !important; }
+.top-tabs a.classic-return-tab:focus-visible { box-shadow: inset 0 0 0 2px rgba(0, 240, 255, .7) !important; }
+@media (max-width: 960px) {
+  .top-tabs .tab {
+    flex: 0 0 auto !important;
+    height: 54px !important;
+    padding: 0 14px !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    line-height: 1.1 !important;
+  }
+  .top-tabs .tab.classic-return-tab { padding: 0 13px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .classic-return, .classic-return__icon { transition: none !important; }
-  .classic-return:hover { transform: none; }
+  .top-tabs a.classic-return-tab { transition: none !important; }
 }
