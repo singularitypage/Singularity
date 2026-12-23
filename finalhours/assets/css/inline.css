@@ -687,3 +687,19 @@ html, body { background: #040c17; }
 }
 #finalhours .fh-hero { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { #finalhours .fh-archive { height: auto !important; } }
+
+/* v13.6.1 · Final Hours poster: a little deeper slow push/pull, layered over
+   the existing scroll travel of its parent. Transform only; disabled for
+   visitors who ask for reduced motion. */
+@keyframes fh-poster-breathe {
+  0%, 100% { transform: scale(1.008); }
+  50% { transform: scale(1.084); }
+}
+.fh-hero__bg img {
+  animation: fh-poster-breathe 30s cubic-bezier(.37, 0, .63, 1) infinite;
+  transform-origin: center 48%;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fh-hero__bg img { animation: none !important; transform: none !important; will-change: auto !important; }
+}

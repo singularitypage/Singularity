@@ -99,7 +99,7 @@ main { display: block; }
 /* 00 — Cinematic hero */
 .hero { min-height: 100svh; display: flex; align-items: center; padding: clamp(130px, 15vh, 170px) clamp(24px, 7vw, 118px) 112px; background: #030812; }
 .hero-media { position: absolute; inset: 0; z-index: -4; width: 100%; height: 100%; object-fit: cover; object-position: center center; filter: brightness(.65) saturate(.96) contrast(1.06); transform: scale(1.025); animation: hero-drift 22s ease-in-out infinite alternate; }
-@keyframes hero-drift { from { transform: scale(1.025) translate3d(0,0,0); } to { transform: scale(1.07) translate3d(-.8%, -1.2%, 0); } }
+@keyframes hero-drift { from { transform: scale(1.025) translate3d(0,0,0); } to { transform: scale(1.084) translate3d(-.8%, -1.2%, 0); } }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -3; background: linear-gradient(90deg, rgba(2,7,16,.91) 0%, rgba(2,8,17,.65) 41%, rgba(2,8,17,.18) 76%, rgba(2,8,17,.34) 100%), linear-gradient(180deg, rgba(2,8,16,.68) 0%, transparent 25%, rgba(2,8,16,.18) 62%, #040812 100%); }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(ellipse at 82% 21%, rgba(255,190,98,.24), transparent 31%), radial-gradient(ellipse at 11% 87%, rgba(71,226,255,.13), transparent 32%); }
 .hero-copy { position: relative; z-index: 3; width: 100%; max-width: 1300px; }
@@ -1071,24 +1071,23 @@ html.hand-mode body, html.hand-mode *, html.hand-mode *::before, html.hand-mode 
   .victor-title-name { font-size: clamp(4.65rem, 11.8vw, 8.6rem); }
 }
 
-/* Portrait screens: show the complete two-face artwork as a wide banner,
-   then continue the chapter copy underneath. Never crop either face. */
+/* Portrait phones: the supplied two-face artwork becomes a deliberate vertical
+   diptych (assets/singularity_viktor_mobile.webp), so both portraits stay in
+   frame while the entire chapter — not a banner above it — uses the image as
+   its full-screen background. The text continues to sit on a cinematic veil. */
 @media (max-aspect-ratio: 3/2), (max-width: 760px) {
-  .chapter--viktor { display: block; min-height: 0; height: auto; padding: 58px 0 clamp(42px, 7vw, 60px); overflow: hidden; }
+  .chapter--viktor { display: flex; align-items: flex-end; min-height: 100svh; height: auto; padding: clamp(360px, 49svh, 480px) 0 clamp(42px, 7vw, 60px); overflow: hidden; }
   .chapter--viktor::after { display: none; }
-  .victor-scene-bg {
-    position: relative; inset: auto; z-index: 0; width: 100%; height: auto; aspect-ratio: 1672 / 941; overflow: hidden; background: #05060b;
-  }
-  .chapter--viktor .victor-art {
-    display: block; position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center;
-    transform: scale(1.002); animation: none; filter: saturate(.86) contrast(1.055) brightness(.88);
-  }
+  .victor-art-picture { display: contents; }
+  .victor-scene-bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; aspect-ratio: auto; overflow: hidden; background: #05060b; }
+  .chapter--viktor .victor-art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.012); filter: saturate(.9) contrast(1.04) brightness(.97); }
   .chapter--viktor .victor-ghost { display: none; }
   .victor-scene-bg::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; pointer-events: none;
-    background: linear-gradient(to bottom, transparent, rgba(5, 6, 11, .38) 52%, #05060b 100%);
+    content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 6, 11, .12) 0%, rgba(5, 6, 11, .02) 7%, transparent 17%, rgba(5, 6, 11, 0) 28%, rgba(5, 6, 11, .04) 35%, rgba(5, 6, 11, .11) 40%, rgba(5, 6, 11, .24) 43%, rgba(5, 6, 11, .36) 46%, rgba(5, 6, 11, .46) 50%, rgba(5, 6, 11, .52) 55%, rgba(5, 6, 11, .56) 62%, rgba(5, 6, 11, .6) 70%, rgba(5, 6, 11, .66) 80%, rgba(5, 6, 11, .78) 90%, rgba(5, 6, 11, .92) 96%, #05060b 100%);
   }
   .victor-veil { display: none; }
+  .chapter--viktor .victor-tagline, .chapter--viktor .victor-copy p { text-shadow: 0 1px 12px rgba(2, 3, 7, .82), 0 0 2px rgba(2, 3, 7, .52); }
   .chapter--viktor .victor-content { max-width: 790px; padding: clamp(15px, 3vw, 28px) 22px 0; margin: 0 auto; }
   .victor-layout { display: block; }
   .victor-kicker { margin-bottom: 15px; font-size: 9px; letter-spacing: .11em; gap: 10px; }
@@ -1365,14 +1364,14 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
 
 /* ── Every scene illustration slowly advances, then retreats. ───────────── */
 @keyframes v11-breathe {
-  0%, 100% { transform: scale(1.006); }
-  50% { transform: scale(1.068); }
+  0%, 100% { transform: scale(1.008); }
+  50% { transform: scale(1.09); }
 }
 @keyframes v11-book-breathe {
-  0%, 100% { scale: 1; }
-  50% { scale: 1.052; }
+  0%, 100% { scale: 1.006; }
+  50% { scale: 1.069; }
 }
-.scene-bg img {
+.scene-bg img, .scene-bg video {
   animation: v11-breathe 26s cubic-bezier(.37, 0, .63, 1) infinite;
   transform-origin: center center;
   will-change: transform;
@@ -1720,10 +1719,11 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
   .brand-name { display: inline-block; font-size: 9.4px; letter-spacing: .02em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scene-bg img, .chapter--viktor .victor-art, .parallax-bg, .book-photo-img {
+  .scene-bg img, .scene-bg video, .chapter--viktor .victor-art, .parallax-bg, .book-photo-img, .hero-media {
     animation: none !important; scale: 1 !important;
   }
-  .scene-bg img, .chapter--viktor .victor-art, .parallax-bg { transform: scale(1.012) !important; }
+  .scene-bg img, .scene-bg video, .chapter--viktor .victor-art, .parallax-bg { transform: scale(1.012) !important; }
+  .hero-media { transform: scale(1.025) !important; }
   .book-photo-img { transform: none !important; }
   .parallax-photo-plane .parallax-tear, .parallax-photo-plane .parallax-ghost--violet,
   .parallax-scanlines, .parallax-signal { animation: none !important; opacity: 0 !important; transform: none !important; }
@@ -2757,9 +2757,9 @@ html[dir="rtl"] .terms-title, html[dir="rtl"] .contacts-title { text-wrap: balan
 .px-ost-bg { animation-name: px-ost-drift-film; }
 @keyframes px-ost-drift-film {
   0% { transform: scale(1.035) translate3d(0, 0, 0); filter: saturate(.6) contrast(1.10) brightness(.8); }
-  48% { transform: scale(1.045) translate3d(-.32%, -.16%, 0); }
-  54% { transform: scale(1.041) translate3d(.18%, -.22%, 0) skewX(.08deg); }
-  100% { transform: scale(1.025) translate3d(.28%, -.3%, 0); filter: saturate(.68) contrast(1.11) brightness(.83); }
+  48% { transform: scale(1.068) translate3d(-.32%, -.16%, 0); }
+  54% { transform: scale(1.064) translate3d(.18%, -.22%, 0) skewX(.08deg); }
+  100% { transform: scale(1.026) translate3d(.28%, -.3%, 0); filter: saturate(.68) contrast(1.11) brightness(.83); }
 }
 .px-ost-ghost--cyan { filter: sepia(.55) saturate(1.8) hue-rotate(154deg) brightness(.99) contrast(1.08); }
 .px-ost-ghost--rose { filter: sepia(.55) saturate(1.7) hue-rotate(-59deg) brightness(.96) contrast(1.07); }
@@ -2915,20 +2915,16 @@ html[dir="rtl"] .hero-anniversary { letter-spacing: .055em; }
   html[dir="rtl"] .hero-anniversary { letter-spacing: 0; }
 
   /* Phone performance mode: the story, artwork and sound stay; expensive
-     multi-layer filters, drifting scales and decorative particles do not. */
+     multi-layer filters and decorative particles do not. Artwork keeps only
+     its slow transform zoom (no filters, blend modes or extra layers). */
   .snowfall { display: none !important; }
-  .hero-media { animation: none !important; }
   .scroll-cue::before { animation: none !important; }
-  .scene-bg img, .chapter--viktor .victor-art, .parallax-bg, .book-photo-img {
-    animation: none !important; scale: 1 !important; will-change: auto !important;
-  }
-  .parallax-bg { transform: scale(1.018) !important; }
   .book-photo-img { transform: none !important; }
   .parallax-ghost, .parallax-tear, .parallax-lens, .parallax-rings, .parallax-signal,
   .px-ost-ghost, .px-ost-tear, .syngame-beam { display: none !important; }
   .parallax-scanlines { animation: none !important; opacity: .18 !important; }
   .px-ost-backdrop .parallax-scanlines { opacity: .2 !important; }
-  .px-ost-bg { animation: none !important; will-change: auto !important; }
+  .px-ost-bg { will-change: transform !important; }
   .px-ost-wave i { animation: none !important; opacity: .6 !important; }
   .px-ost-live { animation: none !important; opacity: .78 !important; }
   .px-ost-title-main { animation: none !important; }
