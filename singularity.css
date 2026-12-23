@@ -3275,3 +3275,8 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; transform-origin: top left; }
 /* Footer catalog: the making-of book beside the cycle. */
 .site-footer a.footer-work--finalhours { color: #ffe0b5; }
 .site-footer a.footer-work--finalhours:hover { color: #fff; }
+
+/* v13.7.3 — soundtrack dock: smooth morph between the expanded player and the compact capsule. */
+.ost-dock { transition: border-color .3s ease, box-shadow .3s ease, background-color .3s ease, border-radius .42s cubic-bezier(.22,1,.36,1); }
+.ost-dock.is-morphing { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .ost-dock, .ost-row { transition: none !important; } }

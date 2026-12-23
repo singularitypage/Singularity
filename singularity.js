@@ -375,6 +375,7 @@
   var ostCollapse = $('#ost-collapse');
   var ostSeeking = false;
   var ostCollapsed = false;
+  var ostMorphBusy = false;
   try { ostCollapsed = localStorage.getItem('singularity.ostCollapsed') === '1'; } catch (e) {}
   var tracks = [
     { id: 'main', src: 'assets/music.mp3', ru: 'Сингулярность · главная тема', en: 'Singularity · Main Theme', pl: 'Singularność · motyw główny', uk: 'Сингулярність · головна тема', be: 'Сінгулярнасць · галоўная тэма' },
@@ -439,10 +440,64 @@
   }
   function syncCollapseUI() {
     if (!ostCollapse) return;
-    dock.classList.toggle('is-collapsed', ostCollapsed);
+    if (!ostMorphBusy) dock.classList.toggle('is-collapsed', ostCollapsed);
     ostCollapse.setAttribute('aria-expanded', String(!ostCollapsed));
     var label = copy()[ostCollapsed ? 'expand' : 'collapse'];
     if (label) { ostCollapse.setAttribute('aria-label', label); ostCollapse.title = label; }
+  }
+  function ostMorphParts() {
+    return $$('.ost-row > .ost-info, .ost-row > .ost-eq, .ost-row > .ost-volume, .ost-row > .ost-percent, .ost-row > .ost-repeat, .ost-row > .ost-next, .ost-progress', dock).filter(function (el) { return el.getClientRects().length > 0; });
+  }
+  function toggleOSTCollapsed() {
+    if (ostMorphBusy) return;
+    ostCollapsed = !ostCollapsed;
+    try { localStorage.setItem('singularity.ostCollapsed', ostCollapsed ? '1' : '0'); } catch (e) {}
+    if (reduceMotion || !dock.animate) { syncCollapseUI(); return; }
+    ostMorphBusy = true;
+    dock.setAttribute('aria-busy', 'true');
+    syncCollapseUI();
+    var oldRect = dock.getBoundingClientRect(), collapsing = ostCollapsed, fades = [], timer = 0;
+    function finishMorph() {
+      if (!ostMorphBusy) return;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      fades.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      ostMorphBusy = false;
+      dock.classList.remove('is-morphing');
+      dock.removeAttribute('aria-busy');
+      syncCollapseUI();
+    }
+    function morphDock(newRect, duration) {
+      var m = dock.animate([
+        { width: oldRect.width + 'px', height: oldRect.height + 'px' },
+        { width: newRect.width + 'px', height: newRect.height + 'px' }
+      ], { duration: duration, easing: 'cubic-bezier(.22,1,.36,1)' });
+      m.addEventListener('finish', finishMorph);
+      m.addEventListener('cancel', finishMorph);
+    }
+    if (collapsing) {
+      ostMorphParts().forEach(function (el) {
+        fades.push(el.animate([
+          { opacity: 1, transform: 'translateX(0)' },
+          { opacity: 0, transform: 'translateX(-12px)' }
+        ], { duration: 140, easing: 'cubic-bezier(.4,0,.9,1)', fill: 'forwards' }));
+      });
+      timer = setTimeout(function () {
+        timer = 0;
+        dock.classList.add('is-collapsed', 'is-morphing');
+        morphDock(dock.getBoundingClientRect(), 380);
+      }, 140);
+    } else {
+      dock.classList.remove('is-collapsed');
+      dock.classList.add('is-morphing');
+      var newRect = dock.getBoundingClientRect();
+      ostMorphParts().forEach(function (el, i) {
+        fades.push(el.animate([
+          { opacity: 0, transform: 'translateX(-12px)' },
+          { opacity: 1, transform: 'translateX(0)' }
+        ], { duration: 240, delay: 90 + i * 12, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+      });
+      morphDock(newRect, 420);
+    }
   }
   function syncOST() {
     var playing = !audio.paused && !audio.ended;
@@ -505,11 +560,7 @@
         try { localStorage.setItem('singularity.volume', String(audio.volume)); } catch (e) {}
         syncOST();
       });
-      if (ostCollapse) ostCollapse.addEventListener('click', function () {
-        ostCollapsed = !ostCollapsed;
-        try { localStorage.setItem('singularity.ostCollapsed', ostCollapsed ? '1' : '0'); } catch (e) {}
-        syncCollapseUI();
-      });
+      if (ostCollapse) ostCollapse.addEventListener('click', toggleOSTCollapsed);
       if (ostSeek) {
         ostSeek.addEventListener('pointerdown', function () { ostSeeking = true; });
         ostSeek.addEventListener('input', function () {
