@@ -3226,3 +3226,7 @@ html[dir="rtl"] .hero-anniversary { letter-spacing: .055em; }
 }
 /* Arabic flips the header to RTL: the menu must grow from the trigger into the page, not off-screen. */
 html[dir="rtl"] .lang-menu { right: auto; left: 0; transform-origin: top left; }
+
+/* v13.6.4 — desktop too: pause every CSS animation in off-view chapters (IntersectionObserver adds .effects-paused). */
+.effects-paused, .effects-paused *, .effects-paused *::before, .effects-paused *::after { animation-play-state: paused !important; }
+#reading-progress span, .reading-progress span { will-change: transform; }

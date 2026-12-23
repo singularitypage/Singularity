@@ -29,6 +29,9 @@
   var activeSheet = -1;
   var scrollRaf = 0;
   var appliedLang = "";
+  var heroPrimed = false;
+  var heroCache = {};
+  var artSection = $("#fh-art");
 
   root.classList.add("js");
 
@@ -36,6 +39,12 @@
     if (heroStep === stage) return;
     heroStep = stage;
     heroSteps.forEach(function (item) { item.classList.toggle("is-active", Number(item.getAttribute("data-hero-step")) === stage); });
+  }
+
+  function setHeroVar(name, value) {
+    if (heroCache[name] === value) return;
+    heroCache[name] = value;
+    hero.style.setProperty(name, value);
   }
 
   function renderTicker(lang) {
@@ -185,50 +194,76 @@
 
   function updateScroll() {
     var vh = window.innerHeight || doc.clientHeight;
+    var rootRect = root.getBoundingClientRect();
+    if (rootRect.bottom < -100 || rootRect.top > vh + 100) return;
     if (hero) {
-      if (reduceMQ.matches) {
-        hero.classList.remove("is-entered");
-        hero.style.setProperty("--hp", "0"); hero.style.setProperty("--boy", "1"); hero.style.setProperty("--girl", "1");
-        hero.style.setProperty("--cap-in", "1"); hero.style.setProperty("--cue-out", "1");
-        setHeroStage(2);
-      } else {
-        var pinSpan = Math.max(1, hero.offsetHeight - vh);
-        var hp = clamp(-hero.getBoundingClientRect().top / pinSpan);
-        var cueOut = smoothstep(.02, .13, hp);
-        hero.style.setProperty("--hp", hp.toFixed(4));
-        hero.style.setProperty("--boy", smoothstep(.30, .60, hp).toFixed(4));
-        hero.style.setProperty("--girl", smoothstep(.50, .80, hp).toFixed(4));
-        hero.style.setProperty("--cue-out", cueOut.toFixed(4));
-        hero.style.setProperty("--cap-in", smoothstep(.78, .96, hp).toFixed(4));
-        hero.classList.toggle("is-entered", hp >= .14);
-        if (heroCue) heroCue.style.pointerEvents = cueOut > .85 ? "none" : "";
-        setHeroStage(hp < .30 ? 0 : hp < .50 ? 1 : 2);
+      var heroRect = hero.getBoundingClientRect();
+      var heroNear = heroRect.bottom > -80 && heroRect.top < vh + 80;
+      if (heroNear || !heroPrimed) {
+        heroPrimed = true;
+        if (reduceMQ.matches) {
+          hero.classList.remove("is-entered");
+          setHeroVar("--hp", "0"); setHeroVar("--boy", "1"); setHeroVar("--girl", "1");
+          setHeroVar("--cap-in", "1"); setHeroVar("--cue-out", "1");
+          setHeroStage(2);
+        } else {
+          var pinSpan = Math.max(1, hero.offsetHeight - vh);
+          var hp = clamp(-heroRect.top / pinSpan);
+          var cueOut = smoothstep(.02, .13, hp);
+          setHeroVar("--hp", hp.toFixed(4));
+          setHeroVar("--boy", smoothstep(.30, .60, hp).toFixed(4));
+          setHeroVar("--girl", smoothstep(.50, .80, hp).toFixed(4));
+          setHeroVar("--cue-out", cueOut.toFixed(4));
+          setHeroVar("--cap-in", smoothstep(.78, .96, hp).toFixed(4));
+          hero.classList.toggle("is-entered", hp >= .14);
+          if (heroCue) heroCue.style.pointerEvents = cueOut > .85 ? "none" : "";
+          setHeroStage(hp < .30 ? 0 : hp < .50 ? 1 : 2);
+        }
       }
     }
     if (archive && archiveTrack && archiveViewport) {
-      var pinned = pinMQ.matches && !reduceMQ.matches;
-      if (pinned) {
-        var span = Math.max(1, archive.offsetHeight - vh);
-        var raw = clamp(-archive.getBoundingClientRect().top / span);
-        var ap = clamp((raw - .035) / .90);
-        var maxShift = Math.max(0, archiveTrack.scrollWidth - archiveViewport.clientWidth);
-        archiveTrack.style.transform = "translate3d(" + (-maxShift * ap).toFixed(2) + "px,0,0)";
-        var idx = Math.min(archiveSheets.length - 1, Math.max(0, Math.round(ap * (archiveSheets.length - 1))));
-        if (idx !== activeSheet) {
-          activeSheet = idx;
-          archiveSheets.forEach(function (s, i) { s.classList.toggle("is-current", i === idx); });
-          if (archiveCurrent) archiveCurrent.textContent = String(idx + 1).padStart(2, "0");
-          archiveTicks.forEach(function (tick, i) { tick.classList.toggle("is-active", i === idx); });
+      var archiveRect = archive.getBoundingClientRect();
+      if (archiveRect.bottom > 0 && archiveRect.top < vh) {
+        var pinned = pinMQ.matches && !reduceMQ.matches;
+        if (pinned) {
+          var span = Math.max(1, archive.offsetHeight - vh);
+          var raw = clamp(-archiveRect.top / span);
+          var ap = clamp((raw - .035) / .90);
+          var maxShift = Math.max(0, archiveTrack.scrollWidth - archiveViewport.clientWidth);
+          archiveTrack.style.transform = "translate3d(" + (-maxShift * ap).toFixed(2) + "px,0,0)";
+          var idx = Math.min(archiveSheets.length - 1, Math.max(0, Math.round(ap * (archiveSheets.length - 1))));
+          if (idx !== activeSheet) {
+            activeSheet = idx;
+            archiveSheets.forEach(function (s, i) { s.classList.toggle("is-current", i === idx); });
+            if (archiveCurrent) archiveCurrent.textContent = String(idx + 1).padStart(2, "0");
+            archiveTicks.forEach(function (tick, i) { tick.classList.toggle("is-active", i === idx); });
+          }
+        } else if (activeSheet !== -2) {
+          activeSheet = -2;
+          archiveTrack.style.transform = "";
+          archiveSheets.forEach(function (s) { s.classList.remove("is-current"); });
+          if (archiveCurrent) archiveCurrent.textContent = "01";
+          archiveTicks.forEach(function (tick, i) { tick.classList.toggle("is-active", i === 0); });
         }
-      } else if (activeSheet !== -2) {
-        activeSheet = -2;
-        archiveTrack.style.transform = "";
-        archiveSheets.forEach(function (s) { s.classList.remove("is-current"); });
-        if (archiveCurrent) archiveCurrent.textContent = "01";
-        archiveTicks.forEach(function (tick, i) { tick.classList.toggle("is-active", i === 0); });
       }
     }
     updateArtParallax(vh);
+  }
+
+  function updateArtParallax(vh) {
+    if (!artCards.length) return;
+    if (artSection) {
+      var ar = artSection.getBoundingClientRect();
+      if (ar.bottom < -100 || ar.top > vh + 100) return;
+    }
+    if (reduceMQ.matches) { artCards.forEach(function (el) { if (el.style.getPropertyValue("--py")) el.style.removeProperty("--py"); }); return; }
+    for (var i = 0; i < artCards.length; i++) {
+      var rect = artCards[i].getBoundingClientRect();
+      if (rect.bottom < -80 || rect.top > vh + 80) continue;
+      var center = rect.top + rect.height * .5;
+      var n = clamp((vh * .5 - center) / vh, -1.2, 1.2);
+      artCards[i].style.setProperty("--py", (n * 12).toFixed(1) + "px");
+    }
   }
 
   function setupHeroSpotlight() {

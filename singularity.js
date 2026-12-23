@@ -212,7 +212,7 @@
   // ── Soft snow on desktop only. Phones skip the 25 composited flakes entirely.
   var snow = $('.snowfall');
   if (snow && !reduceMotion) {
-    var count = window.innerWidth < 721 ? 0 : 42;
+    var count = window.innerWidth < 721 ? 0 : (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 ? 16 : 26);
     var frag = document.createDocumentFragment();
     for (var i = 0; i < count; i++) {
       var flake = document.createElement('i');
@@ -232,7 +232,7 @@
   // Mobile efficiency: CSS-only effects outside the viewport are paused, then
   // resumed when their chapter approaches. The rule lives inside the ≤720px
   // media query, so the desktop composition is untouched.
-  var liteTargets = $$('#top, #victoria, #syngame').concat($$('.ticker'));
+  var liteTargets = $$('main > section:not(#finalhours), main > .ticker, main > footer').concat($$('#finalhours > *'));
   if (liteTargets.length && 'IntersectionObserver' in window) {
     var liteObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) { entry.target.classList.toggle('effects-paused', !entry.isIntersecting); });
@@ -244,6 +244,7 @@
   var head = $('.site-head');
   var navLinks = $$('[data-nav]');
   var sections = $$('main > section[id], main > footer[id]');
+  var progressFill = $('.reading-progress span');
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -253,7 +254,7 @@
       var y = window.scrollY || window.pageYOffset;
       head.classList.toggle('is-scrolled', y > 28);
       var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      root.style.setProperty('--progress', Math.min(1, Math.max(0, y / max)).toFixed(4));
+      if (progressFill) progressFill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
