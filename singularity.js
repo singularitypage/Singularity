@@ -207,6 +207,28 @@
     ar: 'تكرار المقطع نفسه', zh: '单曲循环', ja: '1曲をリピート', ko: '한 곡 반복'
   };
   Object.keys(REPEAT_COPY).forEach(function (lang) { COPY[lang].repeatOne = REPEAT_COPY[lang]; });
+  var OST_EXTRA_COPY = {
+    ru:{seek:'Перемотка трека', collapse:'Свернуть плеер', expand:'Развернуть плеер'},
+    en:{seek:'Seek track', collapse:'Collapse player', expand:'Expand player'},
+    pl:{seek:'Przewijanie utworu', collapse:'Zwiń odtwarzacz', expand:'Rozwiń odtwarzacz'},
+    uk:{seek:'Перемотування треку', collapse:'Згорнути програвач', expand:'Розгорнути програвач'},
+    be:{seek:'Перамотка трэка', collapse:'Згарнуць прайгравальнік', expand:'Разгарнуць прайгравальнік'},
+    es:{seek:'Avanzar pista', collapse:'Contraer reproductor', expand:'Expandir reproductor'},
+    de:{seek:'Titel spulen', collapse:'Player einklappen', expand:'Player ausklappen'},
+    fr:{seek:'Avancer dans le titre', collapse:'Réduire le lecteur', expand:'Développer le lecteur'},
+    it:{seek:'Scorri il brano', collapse:'Comprimi lettore', expand:'Espandi lettore'},
+    pt:{seek:'Avançar faixa', collapse:'Recolher player', expand:'Expandir player'},
+    nl:{seek:'Nummer doorspoelen', collapse:'Speler inklappen', expand:'Speler uitklappen'},
+    tr:{seek:'Parçada ilerle', collapse:'Oynatıcıyı daralt', expand:'Oynatıcıyı genişlet'},
+    id:{seek:'Geser trek', collapse:'Ciutkan pemutar', expand:'Bentangkan pemutar'},
+    vi:{seek:'Tua bài hát', collapse:'Thu gọn trình phát', expand:'Mở rộng trình phát'},
+    hi:{seek:'ट्रैक में आगे बढ़ें', collapse:'प्लेयर संकुचित करें', expand:'प्लेयर विस्तारित करें'},
+    ar:{seek:'التنقل في المقطع', collapse:'طي المشغّل', expand:'توسيع المشغّل'},
+    zh:{seek:'定位曲目', collapse:'收起播放器', expand:'展开播放器'},
+    ja:{seek:'曲をシーク', collapse:'プレーヤーを折りたたむ', expand:'プレーヤーを展開'},
+    ko:{seek:'트랙 탐색', collapse:'플레이어 접기', expand:'플레이어 펼치기'}
+  };
+  Object.keys(OST_EXTRA_COPY).forEach(function (lang) { if (COPY[lang]) { COPY[lang].seek = OST_EXTRA_COPY[lang].seek; COPY[lang].collapse = OST_EXTRA_COPY[lang].collapse; COPY[lang].expand = OST_EXTRA_COPY[lang].expand; } });
   function copy() { return COPY[state.lang]; }
 
   // ── Soft snow on desktop only. Phones skip the 25 composited flakes entirely.
@@ -347,6 +369,13 @@
   var ostVolume = $('#ost-volume');
   var ostPercent = $('#ost-percent');
   var ostTitle = $('#ost-title');
+  var ostSeek = $('#ost-seek');
+  var ostCurrent = $('#ost-current');
+  var ostDuration = $('#ost-duration');
+  var ostCollapse = $('#ost-collapse');
+  var ostSeeking = false;
+  var ostCollapsed = false;
+  try { ostCollapsed = localStorage.getItem('singularity.ostCollapsed') === '1'; } catch (e) {}
   var tracks = [
     { id: 'main', src: 'assets/music.mp3', ru: 'Сингулярность · главная тема', en: 'Singularity · Main Theme', pl: 'Singularność · motyw główny', uk: 'Сингулярність · головна тема', be: 'Сінгулярнасць · галоўная тэма' },
     { id: 'victoria', src: 'assets/victoria_intro_music.mp3', ru: 'Виктория · ночной город', en: 'Victoria · Night City', pl: 'Wiktoria · nocne miasto', uk: 'Вікторія · нічне місто', be: 'Вікторыя · начны горад' },
@@ -389,6 +418,32 @@
   try { if (localStorage.getItem('singularity.repeatOne') === '0') repeatOne = false; } catch (e) {}
   audio.loop = repeatOne;
   function track() { return tracks[ostIndex]; }
+  function formatOSTTime(value) {
+    if (!isFinite(value) || value < 0) value = 0;
+    var total = Math.floor(value), m = Math.floor(total / 60), s = total % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function syncSeek() {
+    if (!ostSeek) return;
+    var d = audio.duration, ok = isFinite(d) && d > 0;
+    var cur = isFinite(audio.currentTime) ? Math.max(0, audio.currentTime) : 0;
+    if (ok && cur > d) cur = d;
+    var ratio = ok ? Math.min(1, Math.max(0, cur / d)) : 0;
+    if (!ostSeeking) ostSeek.value = String(Math.round(ratio * 1000));
+    var pct = (ratio * 100).toFixed(2) + '%';
+    ostSeek.style.setProperty('--seek', pct);
+    dock.style.setProperty('--seek', pct);
+    if (ostCurrent) ostCurrent.textContent = formatOSTTime(cur);
+    if (ostDuration) ostDuration.textContent = formatOSTTime(ok ? d : 0);
+    ostSeek.setAttribute('aria-valuetext', formatOSTTime(cur) + ' / ' + formatOSTTime(ok ? d : 0));
+  }
+  function syncCollapseUI() {
+    if (!ostCollapse) return;
+    dock.classList.toggle('is-collapsed', ostCollapsed);
+    ostCollapse.setAttribute('aria-expanded', String(!ostCollapsed));
+    var label = copy()[ostCollapsed ? 'expand' : 'collapse'];
+    if (label) { ostCollapse.setAttribute('aria-label', label); ostCollapse.title = label; }
+  }
   function syncOST() {
     var playing = !audio.paused && !audio.ended;
     var t = track();
@@ -412,6 +467,9 @@
     ostPercent.textContent = percent;
     syncVolumeFill();
     ostVolume.setAttribute('aria-valuetext', percent);
+    if (ostSeek) ostSeek.setAttribute('aria-label', copy().seek || 'Seek');
+    syncSeek();
+    syncCollapseUI();
     $$('[data-track]').forEach(function (btn) {
       if (btn === dock) return;
       btn.setAttribute('aria-pressed', (playing && t.id === btn.dataset.track) ? 'true' : 'false');
@@ -447,6 +505,30 @@
         try { localStorage.setItem('singularity.volume', String(audio.volume)); } catch (e) {}
         syncOST();
       });
+      if (ostCollapse) ostCollapse.addEventListener('click', function () {
+        ostCollapsed = !ostCollapsed;
+        try { localStorage.setItem('singularity.ostCollapsed', ostCollapsed ? '1' : '0'); } catch (e) {}
+        syncCollapseUI();
+      });
+      if (ostSeek) {
+        ostSeek.addEventListener('pointerdown', function () { ostSeeking = true; });
+        ostSeek.addEventListener('input', function () {
+          var d = audio.duration;
+          if (!isFinite(d) || d <= 0) return;
+          audio.currentTime = (Number(ostSeek.value) / 1000) * d;
+          syncSeek();
+        });
+        var endSeeking = function () { if (!ostSeeking) return; ostSeeking = false; syncSeek(); };
+        ostSeek.addEventListener('change', endSeeking);
+        window.addEventListener('pointerup', endSeeking, { passive: true });
+        window.addEventListener('pointercancel', endSeeking, { passive: true });
+        ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked', 'emptied'].forEach(function (evt) {
+          audio.addEventListener(evt, function () { if (evt !== 'timeupdate' || !ostSeeking) syncSeek(); });
+        });
+      }
+      syncOST();
+      syncCollapseUI();
+      syncSeek();
       ['play', 'playing', 'pause', 'ended', 'volumechange', 'error'].forEach(function (evt) { audio.addEventListener(evt, syncOST); });
       // With repeat-one off, reaching the end rolls on to the next track in the
       // whole library. With it on, native audio.loop restarts the same one forever.
