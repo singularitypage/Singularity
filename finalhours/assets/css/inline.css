@@ -547,9 +547,9 @@ main { display: block; }
 /* Final Hours of Singularity v3 — hero scroll choreography and extra effects. Loaded after site.css. */
 
 /* 1. The main background moves down first; characters arrive after it */
-.fh-hero { height: 300svh; }
-.fh-hero__bg { inset: -16% 0 -22%; transform: translate3d(0, calc((.22 - var(--hp)) * 20svh), 0) scale(1.05); will-change: transform; }
-.fh-hero__beam { transform: translateY(calc((.22 - var(--hp)) * 20svh)); }
+.fh-hero { height: 330svh; }
+.fh-hero__bg { inset: -16% 0 -26%; transform: translate3d(0, calc((.38 - var(--hp)) * 32svh), 0) scale(1.05); will-change: transform; }
+.fh-hero__beam { transform: translateY(calc((.38 - var(--hp)) * 32svh)); }
 .fh-hero__bg img { object-position: center 48%; }
 .fh-hero__beam::after { content: ""; position: absolute; left: 50%; top: -10%; width: 9px; height: 108px; margin-left: -4.5px; border-radius: 50%; background: linear-gradient(to bottom, transparent, rgba(243,252,255,.96) 48%, transparent); filter: blur(4px); box-shadow: 0 0 18px rgba(124,236,255,.6); animation: fh-beam-run 4.1s linear infinite; pointer-events: none; }
 @keyframes fh-beam-run { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 82% { opacity: .8; } 100% { transform: translateY(70svh); opacity: 0; } }
@@ -589,8 +589,8 @@ h2[data-reveal] > span:nth-child(2) { transition-delay: calc(var(--delay, 0s) + 
 h2[data-reveal].is-visible > span { opacity: 1; transform: translate3d(0, 0, 0); }
 
 @media (max-width: 1100px) { .fh-hero__chapters { display: none; } }
-@media (max-width: 760px) { .fh-hero { height: 280svh; } }
-@media (max-width: 560px) { .fh-hero { height: 270svh; } }
+@media (max-width: 760px) { .fh-hero { height: 300svh; } }
+@media (max-width: 560px) { .fh-hero { height: 290svh; } }
 @media (prefers-reduced-motion: reduce) { .fh-hero__spotlight { display: none; } .fh-title__main::after { display: none; } h2[data-reveal] > span { opacity: 1 !important; transform: none !important; } .fh-art img { transform: none !important; } .fh-art:hover img { transform: scale(1.045) !important; } }
 
 /* Final Hours of Singularity — palette sampled from the main background: deep sky, silver cloud, steel, fire. */
@@ -755,4 +755,12 @@ html, body { background: #040c17; }
   .fh-world-cast__name { left: 10px; bottom: 9px; font-size: 7.5px; letter-spacing: .14em; }
   .fh-world-cast__member:nth-child(n+3) .fh-world-cast__name { top: 10px; bottom: auto; }
 }
+}
+
+/* v13.6.5 — targeted hero smoothness: filters and sheen forced full-layer repaints while the characters rose. */
+@scope (#finalhours) {
+  .fh-figure { filter: none !important; will-change: transform, opacity; }
+  .fh-figure img { filter: none !important; }
+  .fh-hero__aura { filter: none !important; will-change: opacity, transform; }
+  .fh-title__main::after { display: none !important; }
 }

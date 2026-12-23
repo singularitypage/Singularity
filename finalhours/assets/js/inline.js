@@ -25,6 +25,15 @@
   var archiveCurrent = $("#fh-archive-current");
   var archiveTicks = $$(".fh-archive__ticks li");
   var archiveSheets = archiveTrack ? $$(".fh-sheet", archiveTrack) : [];
+  var archiveSpan = 1;
+  var archiveMaxShift = 0;
+  var archiveLastShift = -1;
+  function measureArchive() {
+    if (!archive || !archiveTrack || !archiveViewport) return;
+    archiveSpan = Math.max(1, archive.offsetHeight - (window.innerHeight || doc.clientHeight));
+    archiveMaxShift = Math.max(0, archiveTrack.scrollWidth - archiveViewport.clientWidth);
+    archiveLastShift = -1;
+  }
   var tickerTrack = $("#fh-ticker-track");
   var activeSheet = -1;
   var scrollRaf = 0;
@@ -147,7 +156,7 @@
       W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      particles = []; var count = W < 600 ? 14 : 30;
+      particles = []; var count = W < 600 ? 8 : 14;
       for (var i = 0; i < count; i++) { var p = {}; spawn(p, true); particles.push(p); }
       if (reduceMQ.matches) ctx.clearRect(0, 0, W, H);
     }
@@ -155,6 +164,7 @@
       raf = 0;
       if (reduceMQ.matches || !visible) return;
       if (!last) last = t;
+      if (t - last < 32) { raf = window.requestAnimationFrame(frame); return; }
       var dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t;
       ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
       for (var i = 0; i < particles.length; i++) {
@@ -226,11 +236,13 @@
       if (archiveRect.bottom > 0 && archiveRect.top < vh) {
         var pinned = pinMQ.matches && !reduceMQ.matches;
         if (pinned) {
-          var span = Math.max(1, archive.offsetHeight - vh);
-          var raw = clamp(-archiveRect.top / span);
+          var raw = clamp(-archiveRect.top / archiveSpan);
           var ap = clamp((raw - .035) / .90);
-          var maxShift = Math.max(0, archiveTrack.scrollWidth - archiveViewport.clientWidth);
-          archiveTrack.style.transform = "translate3d(" + (-maxShift * ap).toFixed(2) + "px,0,0)";
+          var shift = -archiveMaxShift * ap;
+          if (Math.abs(shift - archiveLastShift) > .05) {
+            archiveLastShift = shift;
+            archiveTrack.style.transform = "translate3d(" + shift.toFixed(2) + "px,0,0)";
+          }
           var idx = Math.min(archiveSheets.length - 1, Math.max(0, Math.round(ap * (archiveSheets.length - 1))));
           if (idx !== activeSheet) {
             activeSheet = idx;
@@ -241,6 +253,7 @@
         } else if (activeSheet !== -2) {
           activeSheet = -2;
           archiveTrack.style.transform = "";
+          archiveLastShift = -1;
           archiveSheets.forEach(function (s) { s.classList.remove("is-current"); });
           if (archiveCurrent) archiveCurrent.textContent = "01";
           archiveTicks.forEach(function (tick, i) { tick.classList.toggle("is-active", i === 0); });
@@ -298,6 +311,7 @@
   }
 
   applyLanguage();
+  measureArchive();
   setupReveals();
   setupTilt();
   setupEmbers();
@@ -306,7 +320,9 @@
   if ("MutationObserver" in window) new MutationObserver(applyLanguage).observe(doc, { attributes: true, attributeFilter: ["data-lang"] });
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", requestScrollUpdate, { passive: true });
-  window.addEventListener("load", function () { requestScrollUpdate(); });
+  window.addEventListener("load", function () { measureArchive(); requestScrollUpdate(); });
+  window.addEventListener("resize", measureArchive, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureArchive);
   if (pinMQ.addEventListener) pinMQ.addEventListener("change", requestScrollUpdate); else if (pinMQ.addListener) pinMQ.addListener(requestScrollUpdate);
   if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", requestScrollUpdate); else if (reduceMQ.addListener) reduceMQ.addListener(requestScrollUpdate);
   requestScrollUpdate();
