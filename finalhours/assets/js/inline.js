@@ -214,7 +214,7 @@
         heroPrimed = true;
         if (reduceMQ.matches) {
           hero.classList.remove("is-entered");
-          setHeroVar("--hp", "0"); setHeroVar("--boy", "1"); setHeroVar("--girl", "1");
+          setHeroVar("--hp", "0"); setHeroVar("--bd", "0"); setHeroVar("--boy", "1"); setHeroVar("--girl", "1");
           setHeroVar("--cap-in", "1"); setHeroVar("--cue-out", "1");
           setHeroStage(2);
         } else {
@@ -222,6 +222,7 @@
           var hp = clamp(-heroRect.top / pinSpan);
           var cueOut = smoothstep(.02, .13, hp);
           setHeroVar("--hp", hp.toFixed(4));
+          setHeroVar("--bd", smoothstep(.02, .82, hp).toFixed(4));
           setHeroVar("--boy", smoothstep(.30, .60, hp).toFixed(4));
           setHeroVar("--girl", smoothstep(.50, .80, hp).toFixed(4));
           setHeroVar("--cue-out", cueOut.toFixed(4));

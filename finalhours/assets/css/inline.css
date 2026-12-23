@@ -115,7 +115,7 @@ main { display: block; }
 .mobile-menu-foot p { margin: 0; color: #8da4b8; font: 500 9px/1.7 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 
 /* 00 · Hero */
-.fh-hero { --hp: 0; --boy: 1; --girl: 1; --intro-out: 0; --cue-out: 0; --cap-in: 1; position: relative; height: 265svh; background: #020711; }
+.fh-hero { --hp: 0; --bd: 0; --boy: 1; --girl: 1; --intro-out: 0; --cue-out: 0; --cap-in: 1; position: relative; height: 265svh; background: #020711; }
 .fh-hero { --boy: 0; --girl: 0; --cap-in: 0; }
 .fh-hero__pin { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; }
 .fh-hero__bg { position: absolute; inset: -8% 0; z-index: -5; will-change: transform; transform: translate3d(0, calc((var(--hp) - .18) * 10svh), 0) scale(1.06); transform-origin: 50% 50%; }
@@ -146,7 +146,7 @@ main { display: block; }
 .fh-figure img { display: block; width: auto; max-width: none; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 20px 22px rgba(0,0,0,.55)); }
 .fh-figure--boy img { height: clamp(420px, 62svh, 760px); }
 .fh-figure--girl img { height: clamp(385px, 56.8svh, 700px); }
-.fh-figures__floor { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 32%; pointer-events: none; background: linear-gradient(to top, rgba(3,7,15,.96) 0%, rgba(3,7,15,.7) 26%, rgba(3,7,15,.16) 68%, transparent 100%); opacity: calc(.45 + var(--boy) * .27 + var(--girl) * .28); }
+.fh-figures__floor { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 32%; pointer-events: none; background: linear-gradient(to top, rgba(3,7,15,.78) 0%, rgba(3,7,15,.4) 26%, rgba(3,7,15,.07) 68%, transparent 100%); opacity: calc(.45 + var(--boy) * .27 + var(--girl) * .28); }
 .fh-hero__punchline { position: absolute; z-index: 6; left: var(--fh-pad); bottom: 34px; max-width: 250px; margin: 0; color: #f2eee4; font-family: var(--serif); font-size: clamp(.96rem, 1.35vw, 1.18rem); font-style: italic; font-weight: 600; line-height: 1.35; text-shadow: 0 2px 15px rgba(0,0,0,.85); opacity: var(--cap-in); transform: translateY(calc((1 - var(--cap-in)) * 12px)); }
 .fh-hero__punchline::before { content: "✦"; display: block; margin-bottom: 8px; color: var(--gold); font: 400 14px/1 var(--display); }
 .fh-scroll-cue { position: absolute; z-index: 6; right: var(--fh-pad); bottom: 34px; display: inline-flex; align-items: center; gap: 11px; color: rgba(231,241,252,.75); text-decoration: none; font: 500 9px/1 var(--mono); letter-spacing: .17em; text-transform: uppercase; opacity: calc(1 - var(--cue-out)); }
@@ -547,10 +547,10 @@ main { display: block; }
 /* Final Hours of Singularity v3 — hero scroll choreography and extra effects. Loaded after site.css. */
 
 /* 1. The main background moves down first; characters arrive after it */
-.fh-hero { height: 330svh; }
-.fh-hero__bg { inset: -16% 0 -26%; transform: translate3d(0, calc((.38 - var(--hp)) * 32svh), 0) scale(1.05); will-change: transform; }
-.fh-hero__beam { transform: translateY(calc((.38 - var(--hp)) * 32svh)); }
-.fh-hero__bg img { object-position: center 48%; }
+.fh-hero { height: 360svh; }
+.fh-hero__bg { inset: -20% 0 -40%; transform: translate3d(0, calc((.31 - var(--bd)) * 58svh), 0) scale(1.05); will-change: transform; }
+.fh-hero__beam { height: 80%; transform: translateY(calc((.31 - var(--bd)) * 58svh)); }
+.fh-hero__bg img { object-position: center 52%; }
 .fh-hero__beam::after { content: ""; position: absolute; left: 50%; top: -10%; width: 9px; height: 108px; margin-left: -4.5px; border-radius: 50%; background: linear-gradient(to bottom, transparent, rgba(243,252,255,.96) 48%, transparent); filter: blur(4px); box-shadow: 0 0 18px rgba(124,236,255,.6); animation: fh-beam-run 4.1s linear infinite; pointer-events: none; }
 @keyframes fh-beam-run { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 82% { opacity: .8; } 100% { transform: translateY(70svh); opacity: 0; } }
 .fh-hero__spotlight { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 40%), rgba(255,224,147,.2) 0%, rgba(124,236,255,.1) 38%, transparent 72%); mix-blend-mode: screen; }
@@ -589,8 +589,8 @@ h2[data-reveal] > span:nth-child(2) { transition-delay: calc(var(--delay, 0s) + 
 h2[data-reveal].is-visible > span { opacity: 1; transform: translate3d(0, 0, 0); }
 
 @media (max-width: 1100px) { .fh-hero__chapters { display: none; } }
-@media (max-width: 760px) { .fh-hero { height: 300svh; } }
-@media (max-width: 560px) { .fh-hero { height: 290svh; } }
+@media (max-width: 760px) { .fh-hero { height: 330svh; } }
+@media (max-width: 560px) { .fh-hero { height: 320svh; } }
 @media (prefers-reduced-motion: reduce) { .fh-hero__spotlight { display: none; } .fh-title__main::after { display: none; } h2[data-reveal] > span { opacity: 1 !important; transform: none !important; } .fh-art img { transform: none !important; } .fh-art:hover img { transform: scale(1.045) !important; } }
 
 /* Final Hours of Singularity — palette sampled from the main background: deep sky, silver cloud, steel, fire. */
