@@ -3271,3 +3271,7 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; transform-origin: top left; }
   .ost-percent { display: none; }
   .ost-dock.is-collapsed .ost-row { gap: 4px; }
 }
+
+/* Footer catalog: the making-of book beside the cycle. */
+.site-footer a.footer-work--finalhours { color: #ffe0b5; }
+.site-footer a.footer-work--finalhours:hover { color: #fff; }

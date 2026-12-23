@@ -73,11 +73,12 @@
   }
 
   function applyLanguage() {
-    var next = doc.dataset.lang === "ru" ? "ru" : "en";
+    var next = doc.dataset.lang;
+    if (!I18N[next]) next = "en";
     if (next === appliedLang) return;
     appliedLang = next;
     root.lang = next;
-    root.dir = "ltr";
+    root.dir = next === "ar" ? "rtl" : "ltr";
     var dict = I18N[next] || I18N.ru || {};
     $$("[data-i18n]", root).forEach(function (el) {
       var key = el.getAttribute("data-i18n"), value = dict[key];

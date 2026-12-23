@@ -392,7 +392,7 @@
     { id: 'px-the-abyss', src: 'assets/parallax-ost/11-the-abyss.mp3', title: 'The Abyss', artist: 'Arthur Shakirov feat. The Weeknd', series: 'parallax' },
     { id: 'px-paranoia', src: 'assets/parallax-ost/12-paranoia.mp3', title: 'Paranoia', artist: 'Arthur Shakirov', series: 'parallax' },
     { id: 'px-pulse', src: 'assets/parallax-ost/13-pulse.mp3', title: 'Pulse', artist: 'Arthur Shakirov', series: 'parallax' },
-    { id: 'px-tanec', src: 'assets/parallax-ost/14-tanec-na-cypochkah.mp3', title: 'Танец на цыпочках', artist: 'Arthur Shakirov feat. Yulia Volkova & Nastya Polakova', series: 'parallax' }
+    { id: 'px-tanec', src: 'assets/parallax-ost/14-tanec-na-cypochkah.mp3', title: 'Dance on Tiptoe', titles: {"ru":"Танец на цыпочках","en":"Dance on Tiptoe","pl":"Taniec na palcach","uk":"Танець навшпиньках","be":"Танец на дыбачках","es":"Bailar de puntillas","de":"Tanzen Sie auf Zehenspitzen","fr":"Danse sur la pointe des pieds","it":"Danza in punta di piedi","pt":"Dançar na ponta dos pés","nl":"Dans op je tenen","tr":"Parmak uçlarında dans et","id":"Menari berjinjit","vi":"Khiêu vũ nhón chân","hi":"टिपटो पर नृत्य","ar":"الرقص على رؤوس الأصابع","zh":"踮起脚尖跳舞","ja":"つま先立ちでダンス","ko":"발끝으로 춤을 추다"}, artist: 'Arthur Shakirov feat. Yulia Volkova & Nastya Polakova', series: 'parallax' }
   ];
   var ostIndex = 0;
   var storedVol = .7;
@@ -456,7 +456,7 @@
     ostNext.setAttribute('aria-label', copy().next);
     ostNext.title = copy().next;
     ostVolume.setAttribute('aria-label', copy().volume);
-    ostTitle.textContent = t.title || t[state.lang] || copy().tracks[ostIndex] || t.id;
+    ostTitle.textContent = t.titles ? (t.titles[state.lang] || t.titles.en) : (t.title || t[state.lang] || copy().tracks[ostIndex] || t.id);
     if (ostArtist) ostArtist.textContent = t.series === 'parallax' ? t.artist : '';
     if (ostRepeat) {
       ostRepeat.setAttribute('aria-label', copy().repeatOne);
