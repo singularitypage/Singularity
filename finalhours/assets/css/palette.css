@@ -1,0 +1,102 @@
+/* Final Hours of Singularity — palette sampled from the main background: deep sky, silver cloud, steel, fire. */
+:root {
+  --night: #040c17;
+  --ink: #061321;
+  --frost: #eef6fb;
+  --muted: #a6bfd2;
+  --gold: #ffb35f;
+  --gold-bright: #ffe2bc;
+  --ice: #76d3fb;
+  --ember: #ff8f45;
+  --magenta: #7ecdf5;
+  --blue: #62b8e6;
+  --line: rgba(175, 214, 240, .16);
+}
+html, body { background: #040c17; }
+.reading-progress { background: rgba(175,214,240,.06); }
+.reading-progress span { background: linear-gradient(90deg, #ffb35f, #ff8c43 45%, #75cdf4); box-shadow: 0 0 12px rgba(255,150,80,.42); }
+::selection { background: #ffb35f; color: #101820; }
+:focus-visible { outline-color: #76d3fb; }
+.btn-gold { color: #201205; background: linear-gradient(135deg, #ffe0b1 0%, #ffb45f 42%, #ff8b3f 100%); border-color: rgba(255,229,193,.82); box-shadow: 0 8px 30px rgba(255,140,65,.28), inset 0 1px 0 rgba(255,255,255,.52); }
+.btn-gold:hover { box-shadow: 0 12px 38px rgba(255,140,65,.38), inset 0 1px 0 rgba(255,255,255,.6); }
+.btn-ghost { border-color: rgba(134,203,235,.42); }
+.btn-ghost:hover { border-color: rgba(154,222,255,.86); background: rgba(8,29,47,.76); box-shadow: 0 8px 30px rgba(72,162,205,.18); }
+.btn-star { color: #ffbd75; }
+
+/* Header */
+.site-head.is-scrolled, .menu-open .site-head { background: rgba(4,15,27,.86); border-color: rgba(166,212,240,.12); }
+.head-site:hover { border-color: rgba(255,192,134,.6); background: rgba(255,150,84,.08); }
+.lang-trigger:hover, .lang-picker.is-open .lang-trigger { border-color: rgba(255,202,152,.68); background: rgba(9,29,45,.82); }
+.lang-option.is-active { background: rgba(255,163,95,.12); }
+.lang-option b { color: #ffcd9d; }
+.mobile-menu { background: radial-gradient(ellipse at 86% 17%, rgba(255,140,74,.16), transparent 34%), radial-gradient(ellipse at 10% 85%, rgba(92,175,227,.15), transparent 37%), rgba(3,11,20,.98); }
+
+/* Orange light ribbon */
+.fh-ticker { background: linear-gradient(100deg, #ffd08d, #ffac60 42%, #ff8a47 75%, #ffc27a); border-top-color: rgba(255,242,215,.65); border-bottom-color: rgba(87,43,16,.3); }
+
+/* 01 — Manifesto becomes the silver-cloud sky of the image */
+.fh-manifesto { color: #071b2e; background: radial-gradient(circle at 82% 12%, rgba(255,255,255,.72), transparent 34%), linear-gradient(128deg, #e4eff6 0%, #bfd9e8 42%, #7eafd0 100%); }
+.fh-manifesto::before { background-image: radial-gradient(rgba(6,27,46,.22) .65px, transparent .75px); opacity: .4; mix-blend-mode: multiply; }
+.fh-manifesto__mark { color: rgba(255,142,69,.17); }
+.fh-manifesto .section-code { color: #0c456c; opacity: 1; }
+.fh-manifesto__title { color: #071b2e; }
+.fh-manifesto__title .outline { -webkit-text-stroke-color: #071b2e; }
+.fh-manifesto__lead { color: rgba(7,27,46,.82); }
+.fh-verbs { border-top: 2px solid rgba(7,27,46,.62); }
+.fh-verb { border-right-color: rgba(7,27,46,.22); }
+.fh-verb small { color: #0d4f7c; }
+.fh-verb strong { color: #071b2e; }
+.fh-verb:hover strong { color: #b64b1c; }
+.fh-verb > span { color: rgba(7,27,46,.72); }
+.fh-manifesto__foot { color: rgba(7,27,46,.65); }
+.fh-manifesto__foot > span:first-child { color: #d25c22; }
+
+/* 02 — Book spread in deep water-blue and sunset amber */
+.fh-book { background: radial-gradient(ellipse 52% 60% at 80% 40%, rgba(66,150,205,.3), transparent 66%), linear-gradient(180deg, #04101d 0%, #0a263f 48%, #04101c 100%); }
+.fh-book__glow { background: radial-gradient(circle, rgba(113,213,250,.16), rgba(255,160,92,.06) 42%, transparent 68%); }
+.fh-book__title .outline { -webkit-text-stroke-color: rgba(255,182,101,.92); }
+.fh-book__lead { color: #e6f3fb; }
+.fh-book__body { color: rgba(216,235,247,.82); }
+.fh-book__list { border-top-color: rgba(186,222,244,.16); }
+.fh-book__list h3 { color: #eaf5fb; }
+.fh-book__list p { color: rgba(170,204,226,.78); }
+.fh-book__num { color: #ffb766; }
+
+/* 03 — Archive on cold cloud-grey instead of warm paper */
+.fh-archive { background: radial-gradient(ellipse 60% 42% at 82% 7%, #f3f8fb 0%, transparent 58%), linear-gradient(135deg, #e8f0f5 0%, #c6dbe8 100%); color: #071b2e; }
+.fh-archive__grain { background-image: linear-gradient(rgba(7,27,46,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(7,27,46,.052) 1px, transparent 1px); }
+.fh-archive__huge { color: rgba(7,27,46,.055); }
+.fh-archive .section-code { color: #0c456c; }
+.fh-archive__title { color: #071b2e; }
+.fh-archive__title .outline { -webkit-text-stroke-color: #175a86; }
+.fh-archive__lead { color: rgba(7,27,46,.74); }
+.fh-archive__meter { color: #b65320; }
+.fh-archive__meter span { color: rgba(7,27,46,.52); }
+.fh-archive__ticks li { background: rgba(7,27,46,.16); }
+.fh-archive__ticks li.is-active { background: #e27a38; }
+.fh-archive__hint { color: rgba(7,27,46,.58); }
+.fh-sheet__content blockquote { border-left-color: rgba(255,172,109,.82); }
+
+/* 04 — Gallery: midnight water-blue, cold smoke, live ember */
+.fh-gallery { background: radial-gradient(ellipse at 8% 18%, rgba(67,150,202,.2), transparent 44%), radial-gradient(ellipse at 93% 6%, rgba(255,140,72,.12), transparent 34%), linear-gradient(180deg, #04101c 0%, #071e32 55%, #030d18 100%); }
+.fh-art { border-color: rgba(153,203,232,.15); }
+.fh-art::after { background: linear-gradient(180deg, rgba(3,11,20,.02) 27%, rgba(3,11,20,.18) 55%, rgba(3,11,20,.92) 100%); }
+.fh-art-quote { background: radial-gradient(circle at 84% 14%, rgba(255,242,205,.55), transparent 35%), linear-gradient(145deg, #ffcc82 0%, #ff9f55 50%, #ef7640 100%); border-color: rgba(255,236,206,.5); box-shadow: 0 14px 32px rgba(255,125,60,.17); }
+
+/* 05 — Universe */
+.fh-world { background: radial-gradient(ellipse at 94% 30%, rgba(255,138,71,.14), transparent 35%), radial-gradient(ellipse at 8% 70%, rgba(70,160,215,.12), transparent 38%), linear-gradient(180deg, #04101c, #071a2b 50%, #030c17); }
+.fh-world::before { background: radial-gradient(ellipse at 12% 74%, rgba(83,179,230,.1), transparent 38%); }
+
+/* 06 — Release: the same sky and fire, lower on the horizon */
+.fh-release { background: radial-gradient(ellipse 42% 54% at 50% 34%, rgba(65,158,216,.26), transparent 66%), radial-gradient(ellipse at 84% 16%, rgba(255,134,68,.18), transparent 35%), linear-gradient(180deg, #04101c 0%, #092a46 48%, #03101c 100%); }
+.fh-release__glow { background: radial-gradient(circle, rgba(121,216,250,.16) 0%, rgba(255,163,96,.07) 38%, transparent 68%); }
+.fh-release__year { background: linear-gradient(180deg, #f7fcff 0%, #ffd295 32%, #ff8e48 64%, #77d5fb 100%); -webkit-background-clip: text; background-clip: text; }
+.fh-release__platforms li { border-color: rgba(170,216,244,.16); background: rgba(6,22,36,.46); }
+.fh-release__platforms li:hover { border-color: rgba(255,183,116,.48); color: #fff5e9; }
+
+/* Footer */
+.site-footer { background: radial-gradient(ellipse 30% 78% at 9% 43%, rgba(255,156,89,.07), transparent 74%), linear-gradient(180deg, #04101b 0%, #05121f 57%, #030a12 100%); }
+.site-footer-sigil { color: #e6f1f8; text-shadow: 0 0 30px rgba(115,199,241,.17), 0 3px 16px rgba(0,0,0,.52); }
+.site-footer-aside-brand { background: #e1edf4; border-color: rgba(239,248,255,.72); }
+.site-footer-version { border-color: rgba(255,171,103,.34); color: #ffd0a0; }
+.footer-work:hover { color: #ffd1a6; }

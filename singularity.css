@@ -3213,3 +3213,20 @@ html[dir="rtl"] .hero-anniversary { letter-spacing: .055em; }
 @media (prefers-reduced-motion: reduce) {
   .era-switch, .era-switch__icon { transition: none !important; }
 }
+
+/* v13.5.0 — Final Hours tab + RTL language menu fix. */
+.desk-nav a.nav-final-hours { color: var(--gold-bright); }
+.desk-nav a.nav-final-hours::after { background: linear-gradient(90deg, #ffd36b, #84d8ff); }
+.desk-nav a.nav-final-hours.is-active, .desk-nav a.nav-final-hours:hover { color: #fff; }
+.mobile-nav a.nav-final-hours { color: var(--gold-bright); }
+.mobile-nav a.nav-final-hours:hover { color: #fff; }
+@media (min-width: 1321px) and (max-width: 1600px) {
+  .desk-nav { gap: clamp(10px, 1vw, 15px); }
+  .desk-nav a { font-size: 11px; letter-spacing: .075em; }
+}
+@media (min-width: 1121px) and (max-width: 1320px) {
+  .desk-nav { gap: clamp(7px, .95vw, 13px); }
+  .desk-nav a { font-size: 10px; letter-spacing: .055em; }
+}
+/* Arabic flips the header to RTL: the menu must grow from the trigger into the page, not off-screen. */
+html[dir="rtl"] .lang-menu { right: auto; left: 0; transform-origin: top left; }

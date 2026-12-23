@@ -1,0 +1,29 @@
+/* Native singularityofficial.ru tabs on the Final Hours page (plus room for the extra tab). */
+.head-site { display: none !important; }
+.desk-nav { gap: clamp(11px, 1.15vw, 22px); }
+.desk-nav a { font-size: 11px; letter-spacing: .08em; }
+.desk-nav a.nav-final-hours { color: var(--gold-bright); }
+.desk-nav a.nav-final-hours::after { background: linear-gradient(90deg, #ffd36b, #84d8ff); }
+.desk-nav a.nav-final-hours.is-active, .desk-nav a.nav-final-hours:hover { color: #fff; }
+.mobile-nav a.nav-final-hours { color: var(--gold-bright); }
+@media (min-width: 1121px) and (max-width: 1320px) {
+  .desk-nav { gap: clamp(7px, .95vw, 13px); }
+  .desk-nav a { font-size: 10px; letter-spacing: .055em; }
+}
+@media (max-width: 1250px) {
+  .desk-nav { gap: clamp(7px, 1vw, 13px); }
+  .desk-nav a { font-size: 10px; letter-spacing: .055em; }
+}
+@media (min-width: 1321px) and (max-width: 1600px) {
+  .desk-nav { gap: clamp(9px, .92vw, 15px); }
+  .desk-nav a { font-size: 10.5px; letter-spacing: .065em; }
+}
+@media (prefers-reduced-motion: reduce) { .desk-nav a, .mobile-nav a { transition: none; } }
+
+/* The native 12-item mobile menu is taller than the old five-item one: open from the top, never clipped above. */
+.mobile-menu { justify-content: flex-start; }
+@media (max-width: 720px) {
+  .mobile-nav { gap: 2px; }
+  .mobile-nav a { font-size: clamp(1.72rem, 7.55vw, 3rem); }
+  .mobile-menu-foot { padding-top: 22px; }
+}

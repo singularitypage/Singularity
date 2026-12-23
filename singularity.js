@@ -497,6 +497,7 @@
     var handBtn = $('#magic-hand'); if (handBtn) { handBtn.setAttribute('aria-label', copy().handLabel); handBtn.title = copy().handLabel; }
     var verbs = $('.verbs'); if (verbs) verbs.setAttribute('aria-label', copy().verbsLabel);
     var parallaxTitle = $('#parallax-title'); if (parallaxTitle) parallaxTitle.setAttribute('aria-label', copy().parallaxLabel);
+    $$('[data-final-tab]').forEach(function (a) { a.href = 'finalhours/?' + (state.lang === 'ru' ? 'lang=ru' : 'lang=en'); });
     try { localStorage.setItem('singularity.lang', state.lang); } catch (e) {}
     syncOST();
   }
