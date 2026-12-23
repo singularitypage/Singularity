@@ -1,3 +1,12 @@
+## v13.6.2 — 23 декабря 2026
+
+Счётчик посещаемости сайта по уникальным IP-адресам.
+
+- Внизу футера, после строки copyright/version, появился блок `#visit-counter`: минималистичная тёмная стеклянная панель с орбитальной иконкой, пульсирующей точкой, крупным общим числом уникальных IP-адресов и голубым показателем «сегодня». 19 языков, RTL, адаптив390/320px, плавный count-up, reduced-motion, скрытие при недоступном API.
+- Развёрнут отдельный сервис на VPS: `/opt/singularity-counter/server.py`, пользователь `singularity-counter`, SQLite `/var/lib/singularity-counter/visits.sqlite3`, systemd `singularity-counter.service` на loopback127.0.0.1:8790. Секретный HMAC-ключ в `/etc/singularity-counter.env`600, вне репозитория.
+- Nginx: `POST https://singularityofficial.ru/api/visits` → `{"ok":true,"unique":N,"today":M}`, rate-limit12r/m, burst8, `access_log off`; backend доступен только через этот маршрут. Считается один IP один раз навсегда + уникальные IP за московские сутки; хранятся только HMAC-хеши, без cookie/сырых адресов. Статическое зеркало GitHub Pages счётчик не показывает и API не вызывает.
+- Проверено: backend6 тестов OK; production API200 и идемпотентность; desktop1440, tablet768/900, mobile390/320, немецкий и арабский RTL без оверфлоу; анимация счёта и reduced-motion. Версия **v13.6.2**, counter assets `?v=1`.
+
 ## v13.6.1 — 23 декабря 2026
 
 Полноэкранный мобильный фон «Виктора» и чуть более выразительное дыхание фонов произведений.

@@ -21,6 +21,7 @@
   </script>
   <link rel="stylesheet" href="singularity.css?v=26">
   <link rel="stylesheet" href="finalhours/assets/css/inline.css?v=2">
+   <link rel="stylesheet" href="visitor-counter.css?v=1">
   <script>
     (function () {
       var d = document.documentElement, saved = '';
@@ -1109,8 +1110,34 @@
           <span>© 2026 Singularity · <span data-t="ru">Артур Шакиров</span><span data-t="en">Artur Shakirov</span><span data-t="ko">아르투르 샤키로프</span><span data-t="ja">アルトゥール・シャキロフ</span><span data-t="zh">阿图尔·沙基洛夫</span><span data-t="ar">أرتور شاكيروف</span><span data-t="hi">अर्तुर शाकिरोव</span><span data-t="vi">Artur Shakirov</span><span data-t="id">Arthur Shakirov</span><span data-t="tr">Artur Şakirov</span><span data-t="nl">Artur Sjakirov</span><span data-t="pt">Arthur Shakirov</span><span data-t="it">Artù Shakirov</span><span data-t="fr">Artur Chakirov</span><span data-t="de">Artur Shakirov</span><span data-t="es">Artur Shakirov</span><span data-t="pl">Artur Shakirov</span><span data-t="uk">Артур Шакіров</span><span data-t="be">Артур Шакіраў</span></span>
           <span class="site-footer-sep" aria-hidden="true">·</span>
           <span class="site-footer-rights"><span data-t="ru">Все права защищены.</span><span data-t="en">All rights reserved.</span><span data-t="ko">모든 권리 보유.</span><span data-t="ja">無断転載を禁じます。</span><span data-t="zh">版权所有。</span><span data-t="ar">جميع الحقوق محفوظة.</span><span data-t="hi">सर्वाधिकार सुरक्षित।</span><span data-t="vi">Mọi quyền được bảo lưu.</span><span data-t="id">Semua hak dilindungi undang-undang.</span><span data-t="tr">Her hakkı saklıdır.</span><span data-t="nl">Alle rechten voorbehouden.</span><span data-t="pt">Todos os direitos reservados.</span><span data-t="it">Tutti i diritti riservati.</span><span data-t="fr">Tous droits réservés.</span><span data-t="de">Alle Rechte vorbehalten.</span><span data-t="es">Reservados todos los derechos.</span><span data-t="pl">Wszelkie prawa zastrzeżone.</span><span data-t="uk">Усі права захищені.</span><span data-t="be">Усе правы абаронены.</span></span>
-        <span class="site-footer-sep" aria-hidden="true">·</span><span class="site-footer-version" data-site-version="13.6.1" role="button" tabindex="0" title="Версия сайта"><span data-t="ru">Версия сайта</span> <span data-t="en">Site version</span> <span data-t="pl">Wersja strony</span> <span data-t="uk">Версія сайту</span> <span data-t="be">Версія сайта</span> <span data-t="es">Versión del sitio</span> <span data-t="de">Website-Version</span> <span data-t="fr">Version du site</span> <span data-t="it">Versione del sito</span> <span data-t="pt">Versão do site</span> <span data-t="nl">Siteversie</span> <span data-t="tr">Site sürümü</span> <span data-t="id">Versi situs</span> <span data-t="vi">Phiên bản trang web</span> <span data-t="hi">साइट संस्करण</span> <span data-t="ar">نسخة الموقع</span> <span data-t="zh">站点版本</span> <span data-t="ja">サイトのバージョン</span> <span data-t="ko">사이트 버전</span> <b>v13.6.1</b></span></div>
+        <span class="site-footer-sep" aria-hidden="true">·</span><span class="site-footer-version" data-site-version="13.6.2" role="button" tabindex="0" title="Версия сайта"><span data-t="ru">Версия сайта</span> <span data-t="en">Site version</span> <span data-t="pl">Wersja strony</span> <span data-t="uk">Версія сайту</span> <span data-t="be">Версія сайта</span> <span data-t="es">Versión del sitio</span> <span data-t="de">Website-Version</span> <span data-t="fr">Version du site</span> <span data-t="it">Versione del sito</span> <span data-t="pt">Versão do site</span> <span data-t="nl">Siteversie</span> <span data-t="tr">Site sürümü</span> <span data-t="id">Versi situs</span> <span data-t="vi">Phiên bản trang web</span> <span data-t="hi">साइट संस्करण</span> <span data-t="ar">نسخة الموقع</span> <span data-t="zh">站点版本</span> <span data-t="ja">サイトのバージョン</span> <span data-t="ko">사이트 버전</span> <b>v13.6.2</b></span></div>
       </div>
+      <!-- Visitor beacon: unique hashed IPs, no cookies. The API is same-origin production-only. -->
+      <section class="visit-counter" id="visit-counter" aria-labelledby="visit-counter-title" hidden>
+        <span class="visit-counter__beacon" aria-hidden="true">
+          <svg viewBox="0 0 52 52" focusable="false">
+            <circle class="vc-halo" cx="26" cy="26" r="24"></circle>
+            <ellipse class="vc-orbit" cx="26" cy="26" rx="23" ry="8.5" transform="rotate(-32 26 26)"></ellipse>
+            <ellipse class="vc-orbit vc-orbit--ice" cx="26" cy="26" rx="23" ry="8.5" transform="rotate(38 26 26)"></ellipse>
+            <circle class="vc-core" cx="26" cy="26" r="4.5"></circle>
+          </svg>
+        </span>
+        <div class="visit-counter__heading">
+          <p class="visit-counter__eyebrow" id="visit-counter-title"><span class="visit-counter__live" aria-hidden="true"></span><span class="visit-counter__label"><span data-t="ru">Счётчик посещений</span><span data-t="en">Visitor counter</span><span data-t="pl">Licznik odwiedzin</span><span data-t="uk">Лічильник відвідувань</span><span data-t="be">Лічыльнік наведванняў</span><span data-t="es">Contador de visitas</span><span data-t="de">Besucherzähler</span><span data-t="fr">Compteur de visites</span><span data-t="it">Contatore visite</span><span data-t="pt">Contador de visitas</span><span data-t="nl">Bezoekteller</span><span data-t="tr">Ziyaretçi sayacı</span><span data-t="id">Penghitung pengunjung</span><span data-t="vi">Bộ đếm lượt truy cập</span><span data-t="hi">आगंतुक काउंटर</span><span data-t="ar">عدّاد الزيارات</span><span data-t="zh">访客计数器</span><span data-t="ja">訪問者カウンター</span><span data-t="ko">방문자 카운터</span></span></p>
+          <p class="visit-counter__note"><span data-t="ru">Уникальные посетители · без cookie</span><span data-t="en">Unique visitors · no cookies</span><span data-t="pl">Unikalni odwiedzający · bez plików cookie</span><span data-t="uk">Унікальні відвідувачі · без cookie</span><span data-t="be">Унікальныя наведвальнікі · без cookie</span><span data-t="es">Visitantes únicos · sin cookies</span><span data-t="de">Eindeutige Besucher · ohne Cookies</span><span data-t="fr">Visiteurs uniques · sans cookies</span><span data-t="it">Visitatori unici · senza cookie</span><span data-t="pt">Visitantes únicos · sem cookies</span><span data-t="nl">Unieke bezoekers · zonder cookies</span><span data-t="tr">Tekil ziyaretçiler · çerezsiz</span><span data-t="id">Pengunjung unik · tanpa cookie</span><span data-t="vi">Khách truy cập duy nhất · không cookie</span><span data-t="hi">अद्वितीय आगंतुक · बिना कुकीज़</span><span data-t="ar">زوار فريدون · بدون ملفات تعريف الارتباط</span><span data-t="zh">独立访客 · 无 Cookie</span><span data-t="ja">ユニークビジター · Cookieなし</span><span data-t="ko">고유 방문자 · 쿠키 없음</span></p>
+        </div>
+        <div class="visit-counter__readout">
+          <div class="visit-counter__metric visit-counter__metric--total">
+            <strong class="visit-counter__value" data-visits-total>—</strong>
+            <span class="visit-counter__unit"><span data-t="ru">уникальных IP-адресов</span><span data-t="en">unique IP addresses</span><span data-t="pl">unikalnych adresów IP</span><span data-t="uk">унікальних IP-адрес</span><span data-t="be">унікальных IP-адрасоў</span><span data-t="es">IP únicas</span><span data-t="de">eindeutige IP-Adressen</span><span data-t="fr">adresses IP uniques</span><span data-t="it">indirizzi IP unici</span><span data-t="pt">IPs únicos</span><span data-t="nl">unieke IP-adressen</span><span data-t="tr">tekil IP adresleri</span><span data-t="id">alamat IP unik</span><span data-t="vi">địa chỉ IP duy nhất</span><span data-t="hi">अद्वितीय IP पते</span><span data-t="ar">عناوين IP فريدة</span><span data-t="zh">独立 IP 地址</span><span data-t="ja">ユニークIPアドレス</span><span data-t="ko">고유 IP 주소</span></span>
+          </div>
+          <span class="visit-counter__divider" aria-hidden="true"></span>
+          <div class="visit-counter__metric visit-counter__metric--today">
+            <strong class="visit-counter__value" data-visits-today>—</strong>
+            <span class="visit-counter__unit"><span data-t="ru">сегодня</span><span data-t="en">today</span><span data-t="pl">dzisiaj</span><span data-t="uk">сьогодні</span><span data-t="be">сёння</span><span data-t="es">hoy</span><span data-t="de">heute</span><span data-t="fr">aujourd’hui</span><span data-t="it">oggi</span><span data-t="pt">hoje</span><span data-t="nl">vandaag</span><span data-t="tr">bugün</span><span data-t="id">hari ini</span><span data-t="vi">hôm nay</span><span data-t="hi">आज</span><span data-t="ar">اليوم</span><span data-t="zh">今天</span><span data-t="ja">今日</span><span data-t="ko">오늘</span></span>
+          </div>
+        </div>
+      </section>
     </footer>
   </main>
 
@@ -1143,5 +1170,6 @@
   </div>
   <script src="finalhours/assets/js/i18n.js" defer></script>
   <script src="finalhours/assets/js/inline.js" defer></script>
+  <script src="visitor-counter.js?v=1" defer></script>
 </body>
 </html>
