@@ -548,8 +548,8 @@ main { display: block; }
 
 /* 1. The main background moves down first; characters arrive after it */
 .fh-hero { height: 360svh; }
-.fh-hero__bg { inset: -20% 0 -40%; transform: translate3d(0, calc((.31 - var(--bd)) * 58svh), 0) scale(1.05); will-change: transform; }
-.fh-hero__beam { height: 80%; transform: translateY(calc((.31 - var(--bd)) * 58svh)); }
+.fh-hero__bg { inset: -20% 0 -40%; transform: translate3d(0, calc(18svh - var(--bd) * 38svh), 0) scale(1.05); will-change: transform; }
+.fh-hero__beam { height: 80%; transform: translateY(calc(18svh - var(--bd) * 38svh)); }
 .fh-hero__bg img { object-position: center 52%; }
 .fh-hero__beam::after { content: ""; position: absolute; left: 50%; top: -10%; width: 9px; height: 108px; margin-left: -4.5px; border-radius: 50%; background: linear-gradient(to bottom, transparent, rgba(243,252,255,.96) 48%, transparent); filter: blur(4px); box-shadow: 0 0 18px rgba(124,236,255,.6); animation: fh-beam-run 4.1s linear infinite; pointer-events: none; }
 @keyframes fh-beam-run { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 82% { opacity: .8; } 100% { transform: translateY(70svh); opacity: 0; } }
