@@ -19,7 +19,8 @@
       if (preference === "classic") location.replace(new URL("classic/", location.href).href);
     })();
   </script>
-  <link rel="stylesheet" href="singularity.css?v=24">
+  <link rel="stylesheet" href="singularity.css?v=25">
+  <link rel="stylesheet" href="finalhours/assets/css/inline.css?v=1">
   <script>
     (function () {
       var d = document.documentElement, saved = '';
@@ -30,7 +31,7 @@
       d.dataset.lang = lang; d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr'; d.classList.add('js');
     })();
   </script>
-  <script src="singularity.js?v=17" defer></script>
+  <script src="singularity.js?v=18" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main"><span data-t="ru">Перейти к содержанию</span><span data-t="en">Skip to content</span><span data-t="ko">콘텐츠로 건너뛰기</span><span data-t="ja">コンテンツにスキップ</span><span data-t="zh">跳至内容</span><span data-t="ar">انتقل إلى المحتوى</span><span data-t="hi">सामग्री पर जाएं</span><span data-t="vi">Chuyển đến nội dung</span><span data-t="id">Lewati ke konten</span><span data-t="tr">İçeriğe atla</span><span data-t="nl">Ga naar de inhoud</span><span data-t="pt">Pular para o conteúdo</span><span data-t="it">Vai al contenuto</span><span data-t="fr">Passer au contenu</span><span data-t="de">Zum Inhalt springen</span><span data-t="es">Saltar al contenido</span><span data-t="pl">Przejdź do treści</span><span data-t="uk">Перейти до вмісту</span><span data-t="be">Перайсці да змесціва</span></a>
@@ -42,7 +43,6 @@
       <span class="brand-name"><span data-t="ru">Сингулярность</span><span data-t="en">Singularity</span><span data-t="ko">특이점</span><span data-t="ja">特異点</span><span data-t="zh">奇点</span><span data-t="ar">التفرد</span><span data-t="hi">विलक्षणता</span><span data-t="vi">Điểm kỳ dị</span><span data-t="id">Singularitas</span><span data-t="tr">Tekillik</span><span data-t="nl">Singulariteit</span><span data-t="pt">Singularidade</span><span data-t="it">Singolarità</span><span data-t="fr">Singularité</span><span data-t="de">Singularität</span><span data-t="es">Singularidad</span><span data-t="pl">Singularność</span><span data-t="uk">Сингулярність</span><span data-t="be">Сінгулярнасць</span></span>
     </a>
     <nav class="desk-nav" aria-label="Навигация по сайту">
-      <a class="nav-final-hours" href="finalhours/?lang=ru" data-final-tab><span>Final Hours</span></a>
       <a href="#universe" data-nav><span data-t="ru">Вселенная</span><span data-t="en">Universe</span><span data-t="ko">우주</span><span data-t="ja">宇宙</span><span data-t="zh">宇宙</span><span data-t="ar">الكون</span><span data-t="hi">ब्रह्मांड</span><span data-t="vi">vũ trụ</span><span data-t="id">Semesta</span><span data-t="tr">Evren</span><span data-t="nl">Universum</span><span data-t="pt">Universo</span><span data-t="it">Universo</span><span data-t="fr">Univers</span><span data-t="de">Universum</span><span data-t="es">Universo</span><span data-t="pl">Wszechświat</span><span data-t="uk">Всесвіт</span><span data-t="be">Сусвет</span></a>
       <a href="#anya" data-nav><span data-t="ru">Аня</span><span data-t="en">Anya</span><span data-t="ko">안야</span><span data-t="ja">アーニャ</span><span data-t="zh">安雅</span><span data-t="ar">أنيا</span><span data-t="hi">आन्या</span><span data-t="vi">Anya</span><span data-t="id">Anya</span><span data-t="tr">Anya</span><span data-t="nl">Anya</span><span data-t="pt">Anya</span><span data-t="it">Anya</span><span data-t="fr">Anya</span><span data-t="de">Anya</span><span data-t="es">Anya</span><span data-t="pl">Ania</span><span data-t="uk">Аня</span><span data-t="be">Аня</span></a>
       <a href="#darya" data-nav><span data-t="ru">Дарья</span><span data-t="en">Darya</span><span data-t="ko">다리야</span><span data-t="ja">ダリヤ</span><span data-t="zh">达里亚</span><span data-t="ar">داريا</span><span data-t="hi">दरया</span><span data-t="vi">Darya</span><span data-t="id">Daria</span><span data-t="tr">Derya</span><span data-t="nl">Darja</span><span data-t="pt">Dária</span><span data-t="it">Daria</span><span data-t="fr">Daria</span><span data-t="de">Darya</span><span data-t="es">Daria</span><span data-t="pl">Daria</span><span data-t="uk">Дар'я</span><span data-t="be">Дар'я</span></a>
@@ -50,6 +50,7 @@
       <a class="nav-viktor" href="#viktor" data-nav><span data-t="ru">Виктор</span><span data-t="en">Victor</span><span data-t="ko">승리자</span><span data-t="ja">ビクター</span><span data-t="zh">胜利者</span><span data-t="ar">فيكتور</span><span data-t="hi">विजेता</span><span data-t="vi">chiến thắng</span><span data-t="id">Pemenang</span><span data-t="tr">galip</span><span data-t="nl">Victor</span><span data-t="pt">Vencedor</span><span data-t="it">Vincitore</span><span data-t="fr">Vainqueur</span><span data-t="de">Sieger</span><span data-t="es">Vencedor</span><span data-t="pl">Wiktor</span><span data-t="uk">Віктор</span><span data-t="be">Віктар</span></a>
       <a href="#syngame" data-nav><span data-t="ru">За гранью</span><span data-t="en">Beyond</span><span data-t="ko">그 너머에</span><span data-t="ja">超えて</span><span data-t="zh">超过</span><span data-t="ar">وَرَاءَ</span><span data-t="hi">आगे</span><span data-t="vi">Vượt ra</span><span data-t="id">Di luar</span><span data-t="tr">Öte</span><span data-t="nl">Voorbij</span><span data-t="pt">Além</span><span data-t="it">Al di là</span><span data-t="fr">Au-delà</span><span data-t="de">Darüber hinaus</span><span data-t="es">Más allá de</span><span data-t="pl">Poza krawędzią</span><span data-t="uk">За гранню</span><span data-t="be">За гранню</span></a>
       <a href="#parallax" data-nav><span data-t="ru">Параллакс</span><span data-t="en">Parallax</span><span data-t="ko">시차</span><span data-t="ja">視差</span><span data-t="zh">视差</span><span data-t="ar">المنظر</span><span data-t="hi">लंबन</span><span data-t="vi">Thị sai</span><span data-t="id">Paralaks</span><span data-t="tr">Paralaks</span><span data-t="nl">Parallax</span><span data-t="pt">Paralaxe</span><span data-t="it">Parallasse</span><span data-t="fr">Parallaxe</span><span data-t="de">Parallaxe</span><span data-t="es">Paralaje</span><span data-t="pl">Paralaksa</span><span data-t="uk">Паралакс</span><span data-t="be">Паралакс</span></a>
+      <a class="nav-final-hours" href="#finalhours" data-nav><span>Final Hours</span></a>
       <a href="#playlist" data-nav><span data-t="ru">Плейлист</span><span data-t="en">Playlist</span><span data-t="pl">Playlista</span><span data-t="uk">Плейлист</span><span data-t="be">Плейліст</span><span data-t="es">Lista de reproducción</span><span data-t="de">Playlist</span><span data-t="fr">Playlist</span><span data-t="it">Playlist</span><span data-t="pt">Playlist</span><span data-t="nl">Afspeellijst</span><span data-t="tr">Çalma listesi</span><span data-t="id">Daftar putar</span><span data-t="vi">Danh sách phát</span><span data-t="hi">प्लेलिस्ट</span><span data-t="ar">قائمة التشغيل</span><span data-t="zh">播放列表</span><span data-t="ja">プレイリスト</span><span data-t="ko">재생목록</span></a>
       <a href="#contacts" data-nav><span data-t="ru">Контакты</span><span data-t="en">Contacts</span><span data-t="ko">콘택트 렌즈</span><span data-t="ja">連絡先</span><span data-t="zh">联系方式</span><span data-t="ar">اتصالات</span><span data-t="hi">संपर्क</span><span data-t="vi">Danh bạ</span><span data-t="id">Kontak</span><span data-t="tr">Kişiler</span><span data-t="nl">Contacten</span><span data-t="pt">Contatos</span><span data-t="it">Contatti</span><span data-t="fr">Contacts</span><span data-t="de">Kontakte</span><span data-t="es">Contactos</span><span data-t="pl">Kontakty</span><span data-t="uk">Контакти</span><span data-t="be">Кантакты</span></a>
     </nav>
@@ -89,7 +90,6 @@
 
   <div class="mobile-menu" id="site-mobile-menu" aria-hidden="true">
     <nav class="mobile-nav" aria-label="Навигация по сайту">
-      <a class="nav-final-hours" href="finalhours/?lang=ru" data-final-tab><small>FH</small><span>Final Hours</span></a>
       <a href="#universe" data-nav><small>00</small><span data-t="ru">Вселенная</span><span data-t="en">Universe</span><span data-t="ko">우주</span><span data-t="ja">宇宙</span><span data-t="zh">宇宙</span><span data-t="ar">الكون</span><span data-t="hi">ब्रह्मांड</span><span data-t="vi">vũ trụ</span><span data-t="id">Semesta</span><span data-t="tr">Evren</span><span data-t="nl">Universum</span><span data-t="pt">Universo</span><span data-t="it">Universo</span><span data-t="fr">Univers</span><span data-t="de">Universum</span><span data-t="es">Universo</span><span data-t="pl">Wszechświat</span><span data-t="uk">Всесвіт</span><span data-t="be">Сусвет</span></a>
       <a href="#anya" data-nav><small>01</small><span data-t="ru">Аня</span><span data-t="en">Anya</span><span data-t="ko">안야</span><span data-t="ja">アーニャ</span><span data-t="zh">安雅</span><span data-t="ar">أنيا</span><span data-t="hi">आन्या</span><span data-t="vi">Anya</span><span data-t="id">Anya</span><span data-t="tr">Anya</span><span data-t="nl">Anya</span><span data-t="pt">Anya</span><span data-t="it">Anya</span><span data-t="fr">Anya</span><span data-t="de">Anya</span><span data-t="es">Anya</span><span data-t="pl">Ania</span><span data-t="uk">Аня</span><span data-t="be">Аня</span></a>
       <a href="#darya" data-nav><small>02</small><span data-t="ru">Дарья</span><span data-t="en">Darya</span><span data-t="ko">다리야</span><span data-t="ja">ダリヤ</span><span data-t="zh">达里亚</span><span data-t="ar">داريا</span><span data-t="hi">दरया</span><span data-t="vi">Darya</span><span data-t="id">Daria</span><span data-t="tr">Derya</span><span data-t="nl">Darja</span><span data-t="pt">Dária</span><span data-t="it">Daria</span><span data-t="fr">Daria</span><span data-t="de">Darya</span><span data-t="es">Daria</span><span data-t="pl">Daria</span><span data-t="uk">Дар'я</span><span data-t="be">Дар'я</span></a>
@@ -98,9 +98,10 @@
       <a href="#syngame" data-nav><small>05</small><span data-t="ru">За гранью</span><span data-t="en">Beyond the Edge</span><span data-t="ko">가장자리 너머</span><span data-t="ja">エッジを超えて</span><span data-t="zh">超越边缘</span><span data-t="ar">ما وراء الحافة</span><span data-t="hi">किनारे से परे</span><span data-t="vi">Ngoài rìa</span><span data-t="id">Melampaui Tepi</span><span data-t="tr">Kenarın Ötesinde</span><span data-t="nl">Voorbij de rand</span><span data-t="pt">Além da borda</span><span data-t="it">Oltre il limite</span><span data-t="fr">Au-delà du bord</span><span data-t="de">Jenseits des Randes</span><span data-t="es">Más allá del borde</span><span data-t="pl">Poza krawędzią</span><span data-t="uk">За гранню</span><span data-t="be">За гранню</span></a>
       <a href="#book" data-nav><small>06</small><span data-t="ru">Книга</span><span data-t="en">The book</span><span data-t="ko">책</span><span data-t="ja">本</span><span data-t="zh">这本书</span><span data-t="ar">الكتاب</span><span data-t="hi">पुस्तक</span><span data-t="vi">Cuốn sách</span><span data-t="id">Buku itu</span><span data-t="tr">Kitap</span><span data-t="nl">Het boek</span><span data-t="pt">O livro</span><span data-t="it">Il libro</span><span data-t="fr">Le livre</span><span data-t="de">Das Buch</span><span data-t="es">Biblia</span><span data-t="pl">Książka</span><span data-t="uk">Книга</span><span data-t="be">Кніга</span></a>
       <a href="#parallax" data-nav><small>07</small><span data-t="ru">Параллакс</span><span data-t="en">Parallax</span><span data-t="ko">시차</span><span data-t="ja">視差</span><span data-t="zh">视差</span><span data-t="ar">المنظر</span><span data-t="hi">लंबन</span><span data-t="vi">Thị sai</span><span data-t="id">Paralaks</span><span data-t="tr">Paralaks</span><span data-t="nl">Parallax</span><span data-t="pt">Paralaxe</span><span data-t="it">Parallasse</span><span data-t="fr">Parallaxe</span><span data-t="de">Parallaxe</span><span data-t="es">Paralaje</span><span data-t="pl">Paralaksa</span><span data-t="uk">Паралакс</span><span data-t="be">Паралакс</span></a>
-      <a href="#playlist" data-nav><small>08</small><span data-t="ru">Плейлист</span><span data-t="en">Playlist</span><span data-t="pl">Playlista</span><span data-t="uk">Плейлист</span><span data-t="be">Плейліст</span><span data-t="es">Lista de reproducción</span><span data-t="de">Playlist</span><span data-t="fr">Playlist</span><span data-t="it">Playlist</span><span data-t="pt">Playlist</span><span data-t="nl">Afspeellijst</span><span data-t="tr">Çalma listesi</span><span data-t="id">Daftar putar</span><span data-t="vi">Danh sách phát</span><span data-t="hi">प्लेलिस्ट</span><span data-t="ar">قائمة التشغيل</span><span data-t="zh">播放列表</span><span data-t="ja">プレイリスト</span><span data-t="ko">재생목록</span></a>
-      <a href="#contacts" data-nav><small>09</small><span data-t="ru">Контакты</span><span data-t="en">Contacts</span><span data-t="ko">콘택트 렌즈</span><span data-t="ja">連絡先</span><span data-t="zh">联系方式</span><span data-t="ar">اتصالات</span><span data-t="hi">संपर्क</span><span data-t="vi">Danh bạ</span><span data-t="id">Kontak</span><span data-t="tr">Kişiler</span><span data-t="nl">Contacten</span><span data-t="pt">Contatos</span><span data-t="it">Contatti</span><span data-t="fr">Contacts</span><span data-t="de">Kontakte</span><span data-t="es">Contactos</span><span data-t="pl">Kontakty</span><span data-t="uk">Контакти</span><span data-t="be">Кантакты</span></a>
-      <a href="#terms" data-nav><small>10</small><span data-t="ru">Условия</span><span data-t="en">Terms</span><span data-t="ko">자귀</span><span data-t="ja">条項</span><span data-t="zh">条款</span><span data-t="ar">شروط</span><span data-t="hi">शर्तें</span><span data-t="vi">Điều khoản</span><span data-t="id">Ketentuan</span><span data-t="tr">Şartlar</span><span data-t="nl">Voorwaarden</span><span data-t="pt">Termos</span><span data-t="it">Termini</span><span data-t="fr">Termes</span><span data-t="de">Bedingungen</span><span data-t="es">Términos</span><span data-t="pl">Warunki</span><span data-t="uk">Умови</span><span data-t="be">Умовы</span></a>
+      <a class="nav-final-hours" href="#finalhours" data-nav><small>08</small><span>Final Hours</span></a>
+      <a href="#playlist" data-nav><small>09</small><span data-t="ru">Плейлист</span><span data-t="en">Playlist</span><span data-t="pl">Playlista</span><span data-t="uk">Плейлист</span><span data-t="be">Плейліст</span><span data-t="es">Lista de reproducción</span><span data-t="de">Playlist</span><span data-t="fr">Playlist</span><span data-t="it">Playlist</span><span data-t="pt">Playlist</span><span data-t="nl">Afspeellijst</span><span data-t="tr">Çalma listesi</span><span data-t="id">Daftar putar</span><span data-t="vi">Danh sách phát</span><span data-t="hi">प्लेलिस्ट</span><span data-t="ar">قائمة التشغيل</span><span data-t="zh">播放列表</span><span data-t="ja">プレイリスト</span><span data-t="ko">재생목록</span></a>
+      <a href="#contacts" data-nav><small>10</small><span data-t="ru">Контакты</span><span data-t="en">Contacts</span><span data-t="ko">콘택트 렌즈</span><span data-t="ja">連絡先</span><span data-t="zh">联系方式</span><span data-t="ar">اتصالات</span><span data-t="hi">संपर्क</span><span data-t="vi">Danh bạ</span><span data-t="id">Kontak</span><span data-t="tr">Kişiler</span><span data-t="nl">Contacten</span><span data-t="pt">Contatos</span><span data-t="it">Contatti</span><span data-t="fr">Contacts</span><span data-t="de">Kontakte</span><span data-t="es">Contactos</span><span data-t="pl">Kontakty</span><span data-t="uk">Контакти</span><span data-t="be">Кантакты</span></a>
+      <a href="#terms" data-nav><small>11</small><span data-t="ru">Условия</span><span data-t="en">Terms</span><span data-t="ko">자귀</span><span data-t="ja">条項</span><span data-t="zh">条款</span><span data-t="ar">شروط</span><span data-t="hi">शर्तें</span><span data-t="vi">Điều khoản</span><span data-t="id">Ketentuan</span><span data-t="tr">Şartlar</span><span data-t="nl">Voorwaarden</span><span data-t="pt">Termos</span><span data-t="it">Termini</span><span data-t="fr">Termes</span><span data-t="de">Bedingungen</span><span data-t="es">Términos</span><span data-t="pl">Warunki</span><span data-t="uk">Умови</span><span data-t="be">Умовы</span></a>
     </nav>
     <div class="mobile-menu-foot">
       <span>❄ <span data-t="ru">Сингулярность</span><span data-t="en">Singularity</span><span data-t="ko">특이점</span><span data-t="ja">特異点</span><span data-t="zh">奇点</span><span data-t="ar">التفرد</span><span data-t="hi">विलक्षणता</span><span data-t="vi">Điểm kỳ dị</span><span data-t="id">Singularitas</span><span data-t="tr">Tekillik</span><span data-t="nl">Singulariteit</span><span data-t="pt">Singularidade</span><span data-t="it">Singolarità</span><span data-t="fr">Singularité</span><span data-t="de">Singularität</span><span data-t="es">Singularidad</span><span data-t="pl">Singularność</span><span data-t="uk">Сингулярність</span><span data-t="be">Сінгулярнасць</span></span></div>
@@ -514,6 +515,291 @@
       </button>
     </section>
 
+    <!-- FINAL HOURS OF SINGULARITY · the making-of book, embedded after Parallax -->
+    <section class="finalhours-embed" id="finalhours" aria-labelledby="fh-hero-title" dir="ltr">
+
+    <!-- 00 · Hero: a pinned poster that decays into a scene -->
+    <section class="fh-hero" id="fh-top" aria-labelledby="fh-hero-title">
+      <div class="fh-hero__pin" id="fh-hero-pin">
+        <div class="fh-hero__bg" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 720px)" srcset="finalhours/assets/img/hero-bg-sm.webp">
+            <img src="finalhours/assets/img/hero-bg.webp" width="1536" height="2304" loading="lazy" decoding="async" alt="">
+          </picture>
+        </div>
+        <div class="fh-hero__veil" aria-hidden="true"></div>
+        <div class="fh-hero__beam" aria-hidden="true"></div>
+        <div class="fh-hero__spotlight" id="fh-hero-spotlight" aria-hidden="true"></div>
+        <canvas class="fh-hero__embers" id="fh-hero-embers" aria-hidden="true"></canvas>
+        <div class="fh-hero__copy">
+          <p class="hero-eyebrow"><span data-i18n="hero.eyebrow">Артур Шакиров · документальная книга</span></p>
+          <h2 class="fh-title" id="fh-hero-title" aria-label="Final Hours of Singularity">
+            <span class="fh-title__top" aria-hidden="true">Final Hours of</span>
+            <span class="fh-title__main" aria-hidden="true">Singularity</span>
+          </h1>
+          <div class="fh-title-year" aria-hidden="true"><i></i><b>2027</b><i></i></div>
+          <p class="fh-hero__sub" data-i18n="hero.subtitle">Книга о том, как рождалась вселенная «Сингулярности»</p>
+          <div class="fh-hero__actions">
+            <a class="btn btn-gold" href="#fh-about"><span data-i18n="hero.cta1">Узнать о книге</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#fh-archive"><span data-i18n="hero.cta2">Смотреть архив</span><span class="btn-star" aria-hidden="true">✦</span></a>
+          </div>
+        </div>
+        <div class="fh-figures">
+          <div class="fh-figure fh-figure--boy"><img src="finalhours/assets/img/hero-boy.webp" width="258" height="912" alt="Артём со спины смотрит на город" data-i18n-alt="hero.boyAlt" decoding="async"></div>
+          <div class="fh-figure fh-figure--girl"><img src="finalhours/assets/img/hero-girl.webp" width="267" height="833" alt="Аня со спины смотрит на город" data-i18n-alt="hero.girlAlt" decoding="async"></div>
+        </div>
+        <div class="fh-hero__aura" aria-hidden="true"></div>
+        <div class="fh-figures__floor" aria-hidden="true"></div>
+        <p class="fh-hero__punchline" data-i18n="hero.punchline">Два голоса. Одна вселенная. Много версий.</p>
+        <a class="fh-scroll-cue" href="#fh-manifesto"><span class="fh-scroll-cue__line" aria-hidden="true"></span><span data-i18n="hero.scroll">Листайте вниз</span></a>
+        <ol class="fh-hero__chapters" id="fh-hero-chapters" aria-hidden="true">
+          <li class="is-active" data-hero-step="0"><span>01</span><b data-i18n="hero.stepCity">Город</b></li>
+          <li data-hero-step="1"><span>02</span><b data-i18n="hero.stepBoy">Артём</b></li>
+          <li data-hero-step="2"><span>03</span><b data-i18n="hero.stepGirl">Аня</b></li>
+        </ol>
+        <div class="fh-hero__edge fh-hero__edge--right" aria-hidden="true"><span>THE MAKING OF A UNIVERSE</span> F·H·S</div>
+      </div>
+    </section>
+
+    <div class="fh-ticker" aria-hidden="true"><div class="fh-ticker__track" id="fh-ticker-track"><span class="fh-ticker__group"><b>FINAL HOURS OF SINGULARITY</b><i aria-hidden="true">✦</i><b>СИНГУЛЯРНОСТЬ: ЧАСТЬ ПЕРВАЯ</b><i aria-hidden="true">✦</i><b>МИДКВЕЛЫ</b><i aria-hidden="true">✦</i><b>СИНГУЛЯРНОСТЬ 2: ПАРАЛЛАКС</b><i aria-hidden="true">✦</i><b>РАБОЧИЕ МАТЕРИАЛЫ</b><i aria-hidden="true">✦</i><b>ОСТАВЛЕННЫЕ СЦЕНЫ</b><i aria-hidden="true">✦</i><b>ПОИСК ГОЛОСА</b><i aria-hidden="true">✦</i><b>2027</b><i aria-hidden="true">✦</i></span><span class="fh-ticker__group" aria-hidden="true"><b>FINAL HOURS OF SINGULARITY</b><i aria-hidden="true">✦</i><b>СИНГУЛЯРНОСТЬ: ЧАСТЬ ПЕРВАЯ</b><i aria-hidden="true">✦</i><b>МИДКВЕЛЫ</b><i aria-hidden="true">✦</i><b>СИНГУЛЯРНОСТЬ 2: ПАРАЛЛАКС</b><i aria-hidden="true">✦</i><b>РАБОЧИЕ МАТЕРИАЛЫ</b><i aria-hidden="true">✦</i><b>ОСТАВЛЕННЫЕ СЦЕНЫ</b><i aria-hidden="true">✦</i><b>ПОИСК ГОЛОСА</b><i aria-hidden="true">✦</i><b>2027</b><i aria-hidden="true">✦</i></span></div></div>
+
+    <!-- 01 · Manifesto -->
+    <section class="fh-manifesto" id="fh-manifesto" aria-labelledby="fh-manifesto-title">
+      <div class="fh-manifesto__mark" aria-hidden="true">✦</div>
+      <div class="wrap">
+        <p class="section-code" data-reveal data-i18n="manifesto.code">01 — Книга о книге</p>
+        <h2 class="fh-manifesto__title" id="fh-manifesto-title" data-reveal style="--delay:.05s"><span class="solid" data-i18n="manifesto.title1">Как рождается</span><span class="outline" data-i18n="manifesto.title2">вселенная</span></h2>
+        <p class="fh-manifesto__lead" data-reveal style="--delay:.1s" data-i18n="manifesto.lead">Обычно читатель видит только готовый текст. «Final Hours of Singularity» показывает обратную сторону работы: сомнения, первые наброски, оставленные сцены и решения, из которых выросла целая вселенная.</p>
+        <div class="fh-verbs">
+          <article class="fh-verb" data-reveal style="--delay:.04s"><small>01 / 04</small><strong data-i18n="manifesto.v1t">Замысел</strong><span data-i18n="manifesto.v1d">Реальные впечатления и личные вопросы, с которых всё началось.</span></article>
+          <article class="fh-verb" data-reveal style="--delay:.1s"><small>02 / 04</small><strong data-i18n="manifesto.v2t">Черновик</strong><span data-i18n="manifesto.v2d">Ранние версии, рабочие материалы и сцены, оставшиеся за кадром.</span></article>
+          <article class="fh-verb" data-reveal style="--delay:.16s"><small>03 / 04</small><strong data-i18n="manifesto.v3t">Персонаж</strong><span data-i18n="manifesto.v3d">Как герои находили голос, характер и собственное лицо.</span></article>
+          <article class="fh-verb" data-reveal style="--delay:.22s"><small>04 / 04</small><strong data-i18n="manifesto.v4t">Версия</strong><span data-i18n="manifesto.v4d">Тон, структура и эмоциональный вектор — шаг за шагом.</span></article>
+        </div>
+        <p class="fh-manifesto__foot" data-reveal style="--delay:.15s"><span aria-hidden="true">✦</span><span data-i18n="manifesto.foot">Не просто история создания. История о цене выбора — и о том, как идея становится миром.</span></p>
+      </div>
+    </section>
+
+    <!-- 02 · The book -->
+    <section class="fh-book" id="fh-about" aria-labelledby="fh-about-title">
+      <div class="fh-book__glow" aria-hidden="true"></div>
+      <div class="fh-book__stars" aria-hidden="true"></div>
+      <div class="wrap fh-book__grid">
+        <div class="fh-book__copy">
+          <p class="section-code" data-reveal data-i18n="book.code">02 — Книга</p>
+          <h2 class="fh-book__title" id="fh-about-title" data-reveal style="--delay:.04s"><span class="solid" data-i18n="book.title1">Изнанка</span><span class="outline" data-i18n="book.title2">вселенной</span></h2>
+          <p class="fh-book__lead" data-reveal style="--delay:.08s" data-i18n="book.lead">Документальное путешествие по следам «Сингулярности» — от первого замысла до нескольких взаимосвязанных книг.</p>
+          <div class="fh-book__body" data-reveal style="--delay:.12s">
+            <p data-i18n="book.p1">Final Hours of Singularity — документальное исследование творческого пути, стоящего за «Сингулярностью: Часть первая», её мидквелами и «Сингулярностью 2: Параллакс».</p>
+            <p data-i18n="book.p2">Книга показывает, как рождалась вселенная: какие реальные переживания и личные впечатления легли в её основу; как ранние концепции постепенно становились единым циклом взаимосвязанных историй. Внутри — рабочие материалы, ранние черновики, оставленные сцены и ключевые решения, которые определили тон, структуру и эмоциональное направление проекта.</p>
+            <p data-i18n="book.p3">Аналитический комментарий автора соседствует с личными заметками, эволюцией персонажей, тем и мира, а также с подробным рассказом о каждом этапе работы — от первых идей до финальных рукописей. Это книга о том, как эмоционально заряженная история собирается через неуверенность, эксперименты, бесчисленные правки и поиск собственного голоса.</p>
+          </div>
+          <ul class="fh-book__list">
+            <li data-reveal style="--delay:.03s"><span class="fh-book__num">01</span><h3 data-i18n="book.l1t">Истоки</h3><p data-i18n="book.l1d">Реальный опыт, который стал фундаментом вымысла.</p></li>
+            <li data-reveal style="--delay:.08s"><span class="fh-book__num">02</span><h3 data-i18n="book.l2t">Материалы</h3><p data-i18n="book.l2d">Заметки, черновики, ранние версии, оставленные сцены.</p></li>
+            <li data-reveal style="--delay:.13s"><span class="fh-book__num">03</span><h3 data-i18n="book.l3t">Персонажи</h3><p data-i18n="book.l3d">Эволюция героев и их голосов — от первых набросков.</p></li>
+            <li data-reveal style="--delay:.18s"><span class="fh-book__num">04</span><h3 data-i18n="book.l4t">Решения</h3><p data-i18n="book.l4d">Моменты, где история могла пойти иначе.</p></li>
+          </ul>
+          <div class="fh-book__actions" data-reveal style="--delay:.1s">
+            <a class="btn btn-gold" href="https://singularityofficial.ru/" target="_blank" rel="noopener noreferrer"><span data-i18n="book.cta1">Открыть основной сайт</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#fh-archive"><span data-i18n="book.cta2">Смотреть архив</span><span class="btn-star" aria-hidden="true">✦</span></a>
+          </div>
+        </div>
+        <figure class="fh-book__stage" id="fh-book-stage" data-reveal style="--delay:.06s">
+          <span class="fh-book__stamp" aria-hidden="true">ANNO · 2027</span>
+          <div class="fh-book-object" id="fh-book-object">
+            <div class="fh-book-object__inner">
+              <div class="fh-book-object__spine" aria-hidden="true"></div>
+              <div class="fh-book-object__pages" aria-hidden="true"></div>
+              <div class="fh-book-object__cover"><img src="finalhours/assets/img/cover.webp" width="832" height="1248" loading="lazy" decoding="async" alt="Обложка книги Final Hours of Singularity" data-i18n-alt="book.coverAlt"></div>
+              <span class="fh-book-object__gloss" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="fh-book-shadow" aria-hidden="true"></div>
+          <figcaption data-i18n="book.caption">Обложка · анонс издания 2027</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 · Archive: a horizontal scroll-scrubbed set of sheets -->
+    <section class="fh-archive" id="fh-archive" aria-labelledby="fh-archive-title">
+      <div class="fh-archive__sticky" id="fh-archive-sticky">
+        <div class="fh-archive__grain" aria-hidden="true"></div>
+        <div class="fh-archive__huge" aria-hidden="true">DRAFT</div>
+        <div class="fh-archive__layout">
+          <header class="fh-archive__intro">
+            <p class="section-code" data-reveal data-i18n="archive.code">03 — Архив</p>
+            <h2 class="fh-archive__title" id="fh-archive-title" data-reveal style="--delay:.04s"><span data-i18n="archive.title1">Рабочие</span><span class="outline" data-i18n="archive.title2">материалы</span></h2>
+            <p class="fh-archive__lead" data-reveal style="--delay:.08s" data-i18n="archive.lead">Четыре листа из-за кулис: от первого вопроса — к вселенной, ставшей циклом.</p>
+            <div class="fh-archive__meter" aria-hidden="true"><b id="fh-archive-current">01</b><span>/ 04</span></div>
+            <ol class="fh-archive__ticks" aria-hidden="true">
+              <li class="is-active"></li><li></li><li></li><li></li>
+            </ol>
+            <p class="fh-archive__hint"><span aria-hidden="true">↳</span> <span data-i18n="archive.hint">Прокрутите вниз — листы сменяются</span></p>
+          </header>
+          <div class="fh-archive__viewport" id="fh-archive-viewport">
+            <div class="fh-archive__track" id="fh-archive-track">
+              <article class="fh-sheet fh-sheet--1" data-sheet="0">
+                <img class="fh-sheet__bg" src="finalhours/assets/img/art-workstation.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Герой за компьютером в дождливый вечер" data-i18n-alt="archive.c1.alt">
+                <div class="fh-sheet__shade" aria-hidden="true"></div>
+                <span class="fh-sheet__leaf" aria-hidden="true">01 / 04</span>
+                <div class="fh-sheet__content">
+                  <p class="fh-sheet__kicker" data-i18n="archive.c1.kicker">Лист 01 · Первый вопрос</p>
+                  <h3 data-i18n="archive.c1.title">Случайность или замысел?</h3>
+                  <blockquote><p data-i18n="archive.c1.quote">«Мы называем это совпадениями. Но что, если это не совпадения?»</p><cite data-i18n="archive.c1.cite">«Сингулярность. Часть первая» · пролог</cite></blockquote>
+                  <p class="fh-sheet__text" data-i18n="archive.c1.text">Пролог начинается с вопроса, который проходит через весь цикл: где заканчивается случайность и начинается выбор?</p>
+                  <ul class="fh-sheet__tags" aria-label="Темы листа" data-i18n-aria-label="a11y.sheetTags"><li data-i18n="archive.c1.tag1">Пролог</li><li data-i18n="archive.c1.tag2">Тон</li><li data-i18n="archive.c1.tag3">Завязка</li></ul>
+                </div>
+              </article>
+              <article class="fh-sheet fh-sheet--2" data-sheet="1">
+                <img class="fh-sheet__bg" src="finalhours/assets/img/art-hero-pencil.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Карандашный портрет героя с телефоном" data-i18n-alt="archive.c2.alt">
+                <div class="fh-sheet__shade" aria-hidden="true"></div>
+                <span class="fh-sheet__leaf" aria-hidden="true">02 / 04</span>
+                <div class="fh-sheet__content">
+                  <p class="fh-sheet__kicker" data-i18n="archive.c2.kicker">Лист 02 · Поиск лица</p>
+                  <h3 data-i18n="archive.c2.title">Голос, который ищут</h3>
+                  <p class="fh-sheet__feature" data-i18n="archive.c2.feature">Сначала — взгляд. Потом — голос.</p>
+                  <p class="fh-sheet__text" data-i18n="archive.c2.text">Один и тот же герой может быть карандашным наброском, аниме-портретом и человеком, которого уже невозможно представить иначе.</p>
+                  <ul class="fh-sheet__tags" aria-label="Темы листа" data-i18n-aria-label="a11y.sheetTags"><li data-i18n="archive.c2.tag1">Портрет</li><li data-i18n="archive.c2.tag2">Характер</li><li data-i18n="archive.c2.tag3">Эволюция</li></ul>
+                </div>
+              </article>
+              <article class="fh-sheet fh-sheet--3" data-sheet="2">
+                <img class="fh-sheet__bg" src="finalhours/assets/img/art-rain-umbrella.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Пара под одним зонтом в дождливом городе" data-i18n-alt="archive.c3.alt">
+                <div class="fh-sheet__shade" aria-hidden="true"></div>
+                <span class="fh-sheet__leaf" aria-hidden="true">03 / 04</span>
+                <div class="fh-sheet__content">
+                  <p class="fh-sheet__kicker" data-i18n="archive.c3.kicker">Лист 03 · Тишина</p>
+                  <h3 data-i18n="archive.c3.title">Между двумя</h3>
+                  <blockquote><p data-i18n="archive.c3.quote">«Он не стал моим спасением. Но стал тем, с кем я спасаюсь каждый день».</p><cite data-i18n="archive.c3.cite">«Сингулярность: Дарья» · эпилог</cite></blockquote>
+                  <p class="fh-sheet__text" data-i18n="archive.c3.text">Дождь, взгляд, пауза. Характер раскрывается не в громком действии, а в близости — и в праве остаться рядом.</p>
+                  <ul class="fh-sheet__tags" aria-label="Темы листа" data-i18n-aria-label="a11y.sheetTags"><li data-i18n="archive.c3.tag1">Дождь</li><li data-i18n="archive.c3.tag2">Близость</li><li data-i18n="archive.c3.tag3">Дарья</li></ul>
+                </div>
+              </article>
+              <article class="fh-sheet fh-sheet--4" data-sheet="3">
+                <img class="fh-sheet__bg" src="finalhours/assets/img/art-formal-pair.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Пара держит друг друга за руки" data-i18n-alt="archive.c4.alt">
+                <div class="fh-sheet__shade" aria-hidden="true"></div>
+                <span class="fh-sheet__leaf" aria-hidden="true">04 / 04</span>
+                <div class="fh-sheet__content">
+                  <p class="fh-sheet__kicker" data-i18n="archive.c4.kicker">Лист 04 · После финала</p>
+                  <h3 data-i18n="archive.c4.title">Мир становится циклом</h3>
+                  <blockquote><p data-i18n="archive.c4.quote">«Знаешь… я бы хотел, чтобы нас когда-нибудь кто-то прочитал. Чтобы наша история попала в руки тому, кто ищет ответ».</p><cite data-i18n="archive.c4.cite">«Сингулярность. Часть первая» · эпилог</cite></blockquote>
+                  <p class="fh-sheet__text" data-i18n="archive.c4.text">У истории нет одного финала. Мидквелы меняют угол зрения, а «Параллакс» расширяет горизонт.</p>
+                  <ul class="fh-sheet__tags" aria-label="Темы листа" data-i18n-aria-label="a11y.sheetTags"><li data-i18n="archive.c4.tag1">Мидквелы</li><li data-i18n="archive.c4.tag2">Параллакс</li><li data-i18n="archive.c4.tag3">Вселенная</li></ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Visual laboratory / art mosaic -->
+    <section class="fh-gallery" id="fh-art" aria-labelledby="fh-art-title">
+      <div class="wrap">
+        <header class="fh-section-head">
+          <p class="section-code" data-reveal data-i18n="gallery.code">04 — Визуальная лаборатория</p>
+          <h2 class="fh-gallery__title" id="fh-art-title" data-reveal style="--delay:.04s"><span class="solid" data-i18n="gallery.title1">Герои</span><span class="outline" data-i18n="gallery.title2">на бумаге</span></h2>
+          <p class="fh-section-lead" data-reveal style="--delay:.08s" data-i18n="gallery.lead">Портреты, сцены и наброски, в которых искали лицо вселенной. Рассмотрите их вблизи — это следы поиска, а не финальный канон.</p>
+        </header>
+        <div class="fh-mosaic">
+          <figure class="fh-art fh-art--a" data-reveal>
+            <img src="finalhours/assets/img/art-hero-pencil.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Карандашный портрет темноволосого героя" data-i18n-alt="gallery.a.alt">
+            <figcaption><span class="fh-art__num">01</span><div><strong data-i18n="gallery.a.t">Первый взгляд</strong><small data-i18n="gallery.a.d">Карандашный портрет</small></div></figcaption>
+          </figure>
+          <figure class="fh-art fh-art--b" data-reveal style="--delay:.05s">
+            <img src="finalhours/assets/img/art-pair-sketch.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Карандашный набросок двоих героев" data-i18n-alt="gallery.b.alt">
+            <figcaption><span class="fh-art__num">02</span><div><strong data-i18n="gallery.b.t">Двое</strong><small data-i18n="gallery.b.d">Поиск пропорций и тишины</small></div></figcaption>
+          </figure>
+          <figure class="fh-art fh-art--c" data-reveal style="--delay:.1s">
+            <img src="finalhours/assets/img/art-workstation.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Герой за работой за компьютером" data-i18n-alt="gallery.c.alt">
+            <figcaption><span class="fh-art__num">03</span><div><strong data-i18n="gallery.c.t">За работой</strong><small data-i18n="gallery.c.d">Сцена, в которой начинается код</small></div></figcaption>
+          </figure>
+          <figure class="fh-art fh-art--d" data-reveal>
+            <img src="finalhours/assets/img/art-rain-umbrella.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Герой и девушка под одним зонтом в дождь" data-i18n-alt="gallery.d.alt">
+            <figcaption><span class="fh-art__num">04</span><div><strong data-i18n="gallery.d.t">Под одним зонтом</strong><small data-i18n="gallery.d.d">Дождь как общий язык</small></div></figcaption>
+          </figure>
+          <figure class="fh-art fh-art--e" data-reveal style="--delay:.05s">
+            <img src="finalhours/assets/img/art-candle-pair.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Пара за столом со свечами и бокалами" data-i18n-alt="gallery.e.alt">
+            <figcaption><span class="fh-art__num">05</span><div><strong data-i18n="gallery.e.t">Свеча</strong><small data-i18n="gallery.e.d">Тёплый свет, который остаётся в памяти</small></div></figcaption>
+          </figure>
+          <figure class="fh-art fh-art--f" data-reveal>
+            <img src="finalhours/assets/img/art-night-pair.webp" width="729" height="858" loading="lazy" decoding="async" alt="Пара на фоне ночного города" data-i18n-alt="gallery.f.alt">
+            <figcaption><span class="fh-art__num">06</span><div><strong data-i18n="gallery.f.t">Ночной город</strong><small data-i18n="gallery.f.d">Близость на фоне мегаполиса</small></div></figcaption>
+          </figure>
+          <figure class="fh-art fh-art--g" data-reveal style="--delay:.05s">
+            <img src="finalhours/assets/img/art-anna-hoodie.webp" width="853" height="1280" loading="lazy" decoding="async" alt="Портрет темноволосой героини в чёрной футболке" data-i18n-alt="gallery.g.alt">
+            <figcaption><span class="fh-art__num">07</span><div><strong data-i18n="gallery.g.t">Другая героиня</strong><small data-i18n="gallery.g.d">Характер в одной детали</small></div></figcaption>
+          </figure>
+          <figure class="fh-art fh-art--h" data-reveal style="--delay:.1s">
+            <img src="finalhours/assets/img/art-anime-portrait.webp" width="576" height="496" loading="lazy" decoding="async" alt="Аниме-портрет героя на фоне двора" data-i18n-alt="gallery.h.alt">
+            <figcaption><span class="fh-art__num">08</span><div><strong data-i18n="gallery.h.t">Аниме-кадр</strong><small data-i18n="gallery.h.d">От наброска — к чистому цвету</small></div></figcaption>
+          </figure>
+          <aside class="fh-art-quote" data-reveal style="--delay:.15s">
+            <span class="fh-art-quote__star" aria-hidden="true">✦</span>
+            <p data-i18n="gallery.quote">Сначала — образ. Потом — голос. Иногда наоборот.</p>
+            <span class="fh-art-quote__code">F·H·S / PROCESS</span>
+          </aside>
+        </div>
+        <p class="fh-gallery__foot" data-reveal data-i18n="gallery.foot">Эскизы, поиски и версии. В книге — то, что за ними стояло.</p>
+      </div>
+    </section>
+
+    <!-- 05 · Universe -->
+    <section class="fh-world" id="fh-universe" aria-labelledby="fh-universe-title">
+      <div class="wrap">
+        <header class="fh-section-head">
+          <p class="section-code" data-reveal data-i18n="world.code">05 — Вселенная цикла</p>
+          <h2 class="fh-world__title" id="fh-universe-title" data-reveal style="--delay:.04s"><span class="solid" data-i18n="world.title1">Три слоя</span><span class="outline" data-i18n="world.title2">одной истории</span></h2>
+          <p class="fh-section-lead" data-reveal style="--delay:.08s" data-i18n="world.lead">«Final Hours of Singularity» говорит о трёх взаимосвязанных частях творческого пути. Начните с любой — или откройте основной сайт и войдите во вселенную целиком.</p>
+        </header>
+        <div class="fh-world-grid">
+          <a class="fh-world-card fh-world-card--1" href="https://singularityofficial.ru/#book" target="_blank" rel="noopener noreferrer" data-reveal>
+            <img src="finalhours/assets/img/universe-part-one.webp" width="700" height="1015" loading="lazy" decoding="async" alt="">
+            <span class="fh-world-card__shade" aria-hidden="true"></span>
+            <span class="fh-world-card__top"><b>01</b><span data-i18n="world.c1.kind">Роман</span></span>
+            <span class="fh-world-card__body"><strong data-i18n="world.c1.title">Сингулярность: Часть первая</strong><span data-i18n="world.c1.text">История Артёма и Ани. Случайное сообщение, цифровая искра и выбор, который меняет всё.</span><em><span data-i18n="world.c1.cta">Смотреть книгу</span> <span aria-hidden="true">↗</span></em></span>
+          </a>
+          <a class="fh-world-card fh-world-card--2" href="https://singularityofficial.ru/#universe" target="_blank" rel="noopener noreferrer" data-reveal style="--delay:.06s">
+            <img src="finalhours/assets/img/art-anya-cover.webp" width="853" height="1280" loading="lazy" decoding="async" alt="">
+            <span class="fh-world-card__shade" aria-hidden="true"></span>
+            <span class="fh-world-card__top"><b>02</b><span data-i18n="world.c2.kind">Мидквелы</span></span>
+            <span class="fh-world-card__body"><strong data-i18n="world.c2.title">Другие голоса</strong><span data-i18n="world.c2.text">Аня, Дарья, Виктория, Виктор и «За гранью»: новые стороны уже знакомого мира.</span><em><span data-i18n="world.c2.cta">Открыть истории</span> <span aria-hidden="true">↗</span></em></span>
+          </a>
+          <a class="fh-world-card fh-world-card--3" href="https://singularityofficial.ru/#parallax" target="_blank" rel="noopener noreferrer" data-reveal style="--delay:.12s">
+            <img src="finalhours/assets/img/universe-parallax.webp" width="1400" height="788" loading="lazy" decoding="async" alt="">
+            <span class="fh-world-card__shade" aria-hidden="true"></span>
+            <span class="fh-world-card__top"><b>03</b><span data-i18n="world.c3.kind">Продолжение</span></span>
+            <span class="fh-world-card__body"><strong data-i18n="world.c3.title">Сингулярность 2: Параллакс</strong><span data-i18n="world.c3.text">Следующая грань цикла. Время, в котором прошлое, настоящее и будущее сходятся в одной точке.</span><em><span data-i18n="world.c3.cta">Смотреть «Параллакс»</span> <span aria-hidden="true">↗</span></em></span>
+          </a>
+        </div>
+        <p class="fh-world__foot" data-reveal data-i18n="world.note">Один мир. Разные голоса. Одна вселенная, которую продолжают собирать.</p>
+      </div>
+    </section>
+
+    <!-- 06 · Release -->
+    <section class="fh-release" id="fh-release" aria-labelledby="fh-release-title">
+      <div class="fh-release__glow" aria-hidden="true"></div>
+      <div class="fh-release__beam" aria-hidden="true"></div>
+      <div class="wrap fh-release__wrap">
+        <p class="section-code" data-reveal data-i18n="release.code">06 — Выход</p>
+        <p class="fh-release__kicker" data-reveal style="--delay:.03s" data-i18n="release.kicker">Анонс издания</p>
+        <div class="fh-release__year" aria-hidden="true" data-reveal style="--delay:.06s">2027</div>
+        <h2 class="fh-release__title" id="fh-release-title" data-reveal style="--delay:.1s" data-i18n="release.title">Final Hours of Singularity выходит в 2027 году</h2>
+        <p class="fh-release__lead" data-reveal style="--delay:.13s" data-i18n="release.lead">Точная дата и подробности появятся на официальном сайте вселенной. А пока можно прочитать «Сингулярность: Часть первая» — с неё всё началось.</p>
+        <div class="fh-release__platforms" data-reveal style="--delay:.16s">
+          <span class="fh-release__plabel" data-i18n="release.plabel">Книга появится на площадках</span>
+          <ul><li>ЛитРес</li><li>Яндекс Маркет</li><li>Amazon</li><li>Apple Books</li><li>Google Play Books</li><li>Ozon</li><li>Book 24</li><li>Wildberries</li><li>Читай-город</li></ul>
+        </div>
+        <div class="fh-release__actions" data-reveal style="--delay:.19s">
+          <a class="btn btn-gold" href="https://singularityofficial.ru/#contacts" target="_blank" rel="noopener noreferrer"><span data-i18n="release.cta1">Следить за новостями</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://singularityofficial.ru/#book" target="_blank" rel="noopener noreferrer"><span data-i18n="release.cta2">Читать «Сингулярность»</span><span class="btn-star" aria-hidden="true">✦</span></a>
+        </div>
+        <p class="fh-release__note" data-reveal style="--delay:.22s" data-i18n="release.note">Пока книга пишется, вселенная уже доступна.</p>
+      </div>
+    </section>
+  
+    </section>
+
     <!-- ── 08 Parallax OST · gothic night / glitch / fourteen playable cues ───── -->
     <section class="scene parallax-ost" id="playlist" aria-labelledby="px-ost-title">
       <div class="px-ost-backdrop" aria-hidden="true">
@@ -820,7 +1106,7 @@
           <span>© 2026 Singularity · <span data-t="ru">Артур Шакиров</span><span data-t="en">Artur Shakirov</span><span data-t="ko">아르투르 샤키로프</span><span data-t="ja">アルトゥール・シャキロフ</span><span data-t="zh">阿图尔·沙基洛夫</span><span data-t="ar">أرتور شاكيروف</span><span data-t="hi">अर्तुर शाकिरोव</span><span data-t="vi">Artur Shakirov</span><span data-t="id">Arthur Shakirov</span><span data-t="tr">Artur Şakirov</span><span data-t="nl">Artur Sjakirov</span><span data-t="pt">Arthur Shakirov</span><span data-t="it">Artù Shakirov</span><span data-t="fr">Artur Chakirov</span><span data-t="de">Artur Shakirov</span><span data-t="es">Artur Shakirov</span><span data-t="pl">Artur Shakirov</span><span data-t="uk">Артур Шакіров</span><span data-t="be">Артур Шакіраў</span></span>
           <span class="site-footer-sep" aria-hidden="true">·</span>
           <span class="site-footer-rights"><span data-t="ru">Все права защищены.</span><span data-t="en">All rights reserved.</span><span data-t="ko">모든 권리 보유.</span><span data-t="ja">無断転載を禁じます。</span><span data-t="zh">版权所有。</span><span data-t="ar">جميع الحقوق محفوظة.</span><span data-t="hi">सर्वाधिकार सुरक्षित।</span><span data-t="vi">Mọi quyền được bảo lưu.</span><span data-t="id">Semua hak dilindungi undang-undang.</span><span data-t="tr">Her hakkı saklıdır.</span><span data-t="nl">Alle rechten voorbehouden.</span><span data-t="pt">Todos os direitos reservados.</span><span data-t="it">Tutti i diritti riservati.</span><span data-t="fr">Tous droits réservés.</span><span data-t="de">Alle Rechte vorbehalten.</span><span data-t="es">Reservados todos los derechos.</span><span data-t="pl">Wszelkie prawa zastrzeżone.</span><span data-t="uk">Усі права захищені.</span><span data-t="be">Усе правы абаронены.</span></span>
-        <span class="site-footer-sep" aria-hidden="true">·</span><span class="site-footer-version" data-site-version="13.5.0" role="button" tabindex="0" title="Версия сайта"><span data-t="ru">Версия сайта</span> <span data-t="en">Site version</span> <span data-t="pl">Wersja strony</span> <span data-t="uk">Версія сайту</span> <span data-t="be">Версія сайта</span> <span data-t="es">Versión del sitio</span> <span data-t="de">Website-Version</span> <span data-t="fr">Version du site</span> <span data-t="it">Versione del sito</span> <span data-t="pt">Versão do site</span> <span data-t="nl">Siteversie</span> <span data-t="tr">Site sürümü</span> <span data-t="id">Versi situs</span> <span data-t="vi">Phiên bản trang web</span> <span data-t="hi">साइट संस्करण</span> <span data-t="ar">نسخة الموقع</span> <span data-t="zh">站点版本</span> <span data-t="ja">サイトのバージョン</span> <span data-t="ko">사이트 버전</span> <b>v13.5.0</b></span></div>
+        <span class="site-footer-sep" aria-hidden="true">·</span><span class="site-footer-version" data-site-version="13.6.0" role="button" tabindex="0" title="Версия сайта"><span data-t="ru">Версия сайта</span> <span data-t="en">Site version</span> <span data-t="pl">Wersja strony</span> <span data-t="uk">Версія сайту</span> <span data-t="be">Версія сайта</span> <span data-t="es">Versión del sitio</span> <span data-t="de">Website-Version</span> <span data-t="fr">Version du site</span> <span data-t="it">Versione del sito</span> <span data-t="pt">Versão do site</span> <span data-t="nl">Siteversie</span> <span data-t="tr">Site sürümü</span> <span data-t="id">Versi situs</span> <span data-t="vi">Phiên bản trang web</span> <span data-t="hi">साइट संस्करण</span> <span data-t="ar">نسخة الموقع</span> <span data-t="zh">站点版本</span> <span data-t="ja">サイトのバージョン</span> <span data-t="ko">사이트 버전</span> <b>v13.6.0</b></span></div>
       </div>
     </footer>
   </main>
@@ -852,5 +1138,7 @@
       </figure>
     </div>
   </div>
+  <script src="finalhours/assets/js/i18n.js" defer></script>
+  <script src="finalhours/assets/js/inline.js" defer></script>
 </body>
 </html>
