@@ -703,3 +703,56 @@ html, body { background: #040c17; }
 @media (prefers-reduced-motion: reduce) {
   .fh-hero__bg img { animation: none !important; transform: none !important; will-change: auto !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.6.3 · «Другие голоса» becomes the full quartet of midquel leads.
+   Anya, Darya, Victoria and Viktor share one 2×2 portrait stage. The
+   three cards in the row share the same taller frame so the bottoms,
+   captions and hover movement stay aligned.
+   ═══════════════════════════════════════════════════════════════════ */
+@scope (#finalhours) {
+.fh-world-card { min-height: clamp(680px, 54.2vw, 780px); }
+.fh-world-card--2 { background: #070d17; }
+.fh-world-card__cast {
+  position: absolute; z-index: -3; inset: 0; overflow: hidden;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 2px; background: #040a14;
+}
+.fh-world-cast__member { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; background: #090e17; }
+.fh-world-cast__member img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 24%;
+  filter: saturate(.75) sepia(.07) brightness(.88) contrast(1.035);
+  transition: transform 1.25s cubic-bezier(.2, .55, .2, 1), filter .6s ease;
+}
+.fh-world-cast__member--darya img { object-position: center 22%; filter: saturate(.8) sepia(.05) brightness(.83) contrast(1.035); }
+.fh-world-cast__member--victoria img { object-position: center 17%; filter: saturate(.92) brightness(.98) contrast(1.025); }
+.fh-world-cast__member--viktor img { object-position: center 16%; filter: saturate(.8) sepia(.06) brightness(.93) contrast(1.035); }
+.fh-world-cast__member::after {
+  content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 35px rgba(4, 10, 20, .32);
+}
+.fh-world-cast__name {
+  position: absolute; z-index: 2; left: 12px; bottom: 10px;
+  color: rgba(255, 225, 169, .88); font: 600 8px/1.2 var(--mono); letter-spacing: .17em; text-transform: uppercase;
+  text-shadow: 0 1px 5px #040a14, 0 0 8px #040a14;
+}
+/* Lower portraits: names move to the top of their cells, away from the copy veil. */
+.fh-world-cast__member:nth-child(n+3) .fh-world-cast__name { top: 12px; bottom: auto; }
+.fh-world-card--2 .fh-world-card__shade {
+  background: linear-gradient(180deg, rgba(4, 10, 20, .8) 0%, rgba(4, 10, 20, .4) 4%, rgba(4, 10, 20, .07) 10%, transparent 18%, rgba(4, 10, 20, .01) 35%, rgba(4, 10, 20, .03) 45%, rgba(4, 10, 20, .06) 52%, rgba(4, 10, 20, .11) 58%, rgba(4, 10, 20, .2) 64%, rgba(4, 10, 20, .36) 70%, rgba(4, 10, 20, .58) 75%, rgba(4, 10, 20, .78) 79%, rgba(4, 10, 20, .92) 83%, rgba(4, 10, 20, .975) 89%, #040a14 96%, #040a14 100%);
+}
+@media (hover: hover) {
+  .fh-world-card--2:hover .fh-world-cast__member img { transform: scale(1.055); }
+}
+/* Below desktop trio: stack into a centred column, still with generous frames
+   so all four portraits have room and cards do not squeeze into narrow strips. */
+@media (max-width: 1180px) {
+  .fh-world-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+  .fh-world-card { min-height: clamp(660px, 68vw, 760px); }
+}
+@media (max-width: 380px) {
+  .fh-world-card { min-height: 650px; }
+  .fh-world-cast__name { left: 10px; bottom: 9px; font-size: 7.5px; letter-spacing: .14em; }
+  .fh-world-cast__member:nth-child(n+3) .fh-world-cast__name { top: 10px; bottom: auto; }
+}
+}
