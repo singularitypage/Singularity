@@ -771,3 +771,7 @@ html, body { background: #040c17; }
 .fh-ruins img { user-select: none; -webkit-user-drag: none; }
 @media (max-width: 720px) { .fh-ruins { width: 150vw; } }
 @media (prefers-reduced-motion: reduce) { .fh-ruins { display: none !important; } }
+
+/* v13.8.0 — lift the eyebrow badge a little (desktop + mobile). */
+.hero-eyebrow { position: relative; top: -8px; }
+@media (max-width: 720px) { .hero-eyebrow { top: -6px; } }

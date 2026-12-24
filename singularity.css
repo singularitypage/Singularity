@@ -3280,3 +3280,24 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; transform-origin: top left; }
 .ost-dock { transition: border-color .3s ease, box-shadow .3s ease, background-color .3s ease, border-radius .42s cubic-bezier(.22,1,.36,1); }
 .ost-dock.is-morphing { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .ost-dock, .ost-row { transition: none !important; } }
+
+/* v13.8.0 — nav colours: Victoria in her neon, Victor and Final Hours white. */
+.desk-nav a[href="#victoria"] { color: #ff8de8; text-shadow: 0 0 14px rgba(255,77,222,.38); }
+.desk-nav a[href="#victoria"]:hover, .desk-nav a[href="#victoria"].is-active { color: #ffc1f5; }
+.desk-nav a[href="#victoria"]::after { background: linear-gradient(90deg, #ff78e5, #ba91ff); }
+.mobile-nav a[href="#victoria"] { color: #ff8de8; text-shadow: 0 0 20px rgba(255,77,222,.42); }
+.mobile-nav a[href="#victoria"]:hover, .mobile-nav a[href="#victoria"].is-active { color: #ffc1f5; }
+.desk-nav a.nav-viktor { color: rgba(238,246,255,.73); }
+.desk-nav a.nav-viktor:hover, .desk-nav a.nav-viktor.is-active { color: #fff; }
+.desk-nav a.nav-viktor::after { background: var(--gold); }
+.mobile-nav a.nav-viktor { color: #ecf6ff; }
+.mobile-nav a.nav-viktor:hover, .mobile-nav a.nav-viktor.is-active { color: var(--gold-bright); }
+.desk-nav a.nav-final-hours { color: rgba(238,246,255,.73); }
+.desk-nav a.nav-final-hours:hover, .desk-nav a.nav-final-hours.is-active { color: #fff; }
+.desk-nav a.nav-final-hours::after { background: var(--gold); }
+.mobile-nav a.nav-final-hours { color: #ecf6ff; }
+.mobile-nav a.nav-final-hours:hover, .mobile-nav a.nav-final-hours.is-active { color: #fff; }
+
+/* v13.8.0 — Victoria heading in neon, Victor heading stays white (desktop + mobile). */
+.chapter--victoria .chapter-title { color: #ff82e7; text-shadow: 0 0 28px rgba(255,75,220,.62), 0 0 78px rgba(160,68,255,.42), 0 10px 40px rgba(0,0,0,.46); }
+.victor-title-name { color: #fff; }
