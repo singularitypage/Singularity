@@ -139,7 +139,7 @@ main { display: block; }
 .fh-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-height: 72px; overflow: hidden; margin-top: clamp(17px, 2.5vh, 29px); transition: opacity .3s ease, max-height .55s var(--fh-ease), margin-top .55s var(--fh-ease), transform .35s ease; }
 .fh-hero.is-entered .hero-eyebrow, .fh-hero.is-entered .fh-title-year, .fh-hero.is-entered .fh-hero__sub, .fh-hero.is-entered .fh-hero__actions { opacity: 0; max-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; overflow: hidden; pointer-events: none; transform: translate3d(0, -10px, 0); }
 .fh-hero.is-entered .fh-title { margin-top: 0; }
-.fh-figures { position: absolute; z-index: 4; left: 50%; bottom: 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(0px, 1vw, 18px); width: min(92vw, 620px); height: 82%; transform: translateX(-50%); pointer-events: none; will-change: transform; }
+.fh-figures { position: absolute; z-index: 4; left: 50%; bottom: -20px; display: flex; align-items: flex-end; justify-content: center; gap: clamp(0px, 1vw, 18px); width: min(92vw, 620px); height: 82%; transform: translateX(-50%); pointer-events: none; will-change: transform; }
 .fh-figure { display: flex; align-items: flex-end; justify-content: center; opacity: var(--show); transform: translate3d(0, calc((1 - var(--show)) * 30svh), 0) scale(calc(.93 + .07 * var(--show))); filter: blur(calc((1 - var(--show)) * 5px)) brightness(calc(.82 + .18 * var(--show))); transform-origin: 50% 100%; will-change: transform, opacity, filter; }
 .fh-figure--boy { --show: var(--boy); }
 .fh-figure--girl { --show: var(--girl); }
@@ -778,3 +778,6 @@ html, body { background: #040c17; }
 
 /* v13.8.1 — pull the ticker up so the boot soles tuck behind its top edge (desktop + mobile). */
 .fh-ticker { margin-top: -30px; }
+
+/* v13.8.3 — allow the extra boot sole overlap below the pinned hero (normal motion only). */
+@media (prefers-reduced-motion: no-preference) { .fh-hero__pin { overflow-x: clip !important; overflow-y: visible !important; } }
