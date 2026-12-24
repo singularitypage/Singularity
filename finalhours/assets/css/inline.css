@@ -790,7 +790,7 @@ html, body { background: #040c17; }
 
 /* v13.8.6 — localized Final Hours title: vertical-mirrored lambda on the matching letter (matches Cyrillic У). */
 .fh-title__top, .fh-title__main { white-space: nowrap; }
-.fh-title__main .fh-lambda { display: inline-block; text-transform: none; line-height: 1; font-weight: inherit; transform: scaleY(-1); transform-origin: 50% 50%; color: transparent; background: linear-gradient(180deg, #fffdf7 0%, #f2e9d7 48%, #d6cfc1 100%); -webkit-background-clip: text; background-clip: text; }
+.fh-title__main .fh-lambda { display: inline-block; text-transform: none; line-height: 1; font-weight: inherit; transform: translateY(-0.122em) scaleY(-1); transform-origin: 50% 50%; color: transparent; background: linear-gradient(180deg, #fffdf7 0%, #f2e9d7 48%, #d6cfc1 100%); -webkit-background-clip: text; background-clip: text; }
 
 /* v13.8.6 — two large concept sheets beneath the existing hero-art mosaic. */
 .fh-concepts { margin-top: clamp(30px, 3.6vw, 54px); }
