@@ -199,8 +199,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Концепт-лист Артёма: десять вариантов причёски и образа",
     "gallery.i.t": "Артём",
     "gallery.i.d": "От классики до кепки: поиск причёски, взгляда и характера",
-    "gallery.j.alt": "Концепт-лист Ани: тёмно-синие волосы, кожаная куртка, вертолёт и сцены у стены",
-    "gallery.j.t": "Аня",
+    "gallery.j.alt": "Прототип Виктории: концепт-лист — тёмно-синие волосы, кожаная куртка, вертолёт и сцены у стены",
+    "gallery.j.t": "Виктория · прототип",
     "gallery.j.d": "Тёмно-синие концы волос, кожаная куртка и следы катастрофы"
   },
   "en": {
@@ -401,10 +401,10 @@ window.FH_I18N = {
     "gallery.concepts": "Concept sheets",
     "gallery.i.t": "Artyom",
     "gallery.i.d": "From classic to cap: exploring hair, gaze and character",
-    "gallery.j.t": "Anya",
+    "gallery.j.t": "Victoria · prototype",
     "gallery.j.d": "Dark blue hair ends, a leather jacket and traces of disaster",
     "gallery.i.alt": "Artyom's concept sheet: ten hairstyle and look variations",
-    "gallery.j.alt": "Anya's concept sheet: dark blue hair, a leather jacket, a helicopter and scenes by the wall"
+    "gallery.j.alt": "Victoria's prototype: a concept sheet with dark blue hair, a leather jacket, a helicopter and scenes by the wall"
   },
   "pl": {
     "meta.title": "Ostatnie godziny osobliwości — tworzenie wszechświata | Artur Szakirow",
@@ -605,8 +605,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Arkusz koncepcyjny Artema: dziesięć wariantów fryzur i wyglądu",
     "gallery.i.t": "Artem",
     "gallery.i.d": "Od klasyki po czapkę: poszukiwanie włosów, spojrzenia, charakteru",
-    "gallery.j.alt": "Arkusz koncepcyjny Ani: ciemnoniebieskie włosy, skórzana kurtka, helikopter i sceny na ścianie",
-    "gallery.j.t": "Ania",
+    "gallery.j.alt": "Arkusz koncepcyjny prototypu Wiktorii: ciemnoniebieskie włosy, skórzana kurtka, helikopter i sceny przy ścianie",
+    "gallery.j.t": "Wiktoria · prototyp",
     "gallery.j.d": "Ciemnoniebieskie końcówki włosów, skórzana kurtka i ślady katastrofy"
   },
   "uk": {
@@ -808,8 +808,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Концепція Артема: десять варіантів зачісок і образів",
     "gallery.i.t": "Артем",
     "gallery.i.d": "Від класики до шапки: пошук волосся, погляду, характеру",
-    "gallery.j.alt": "Концептуальний лист Ані: темно-синє волосся, шкіряна куртка, гелікоптер і сцени біля стіни",
-    "gallery.j.t": "Аня",
+    "gallery.j.alt": "Аркуш концепції прототипу Вікторії: темно-синє волосся, шкіряна куртка, гелікоптер і сцени біля стіни",
+    "gallery.j.t": "Вікторія · прототип",
     "gallery.j.d": "Темно-сині кінчики волосся, шкіряна куртка і сліди катастрофи"
   },
   "be": {
@@ -1011,8 +1011,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Канцэпцыя Арцёма: дзесяць варыянтаў прычосак і вобразаў",
     "gallery.i.t": "Арцём",
     "gallery.i.d": "Ад класікі да шапкі: пошук прычоскі, позірку, характару",
-    "gallery.j.alt": "Канцэптуальны аркуш Ані: сінія валасы, скураная куртка, верталёт і сцэны ля сцяны",
-    "gallery.j.t": "Аня",
+    "gallery.j.alt": "Прататып канцэпцыі Вікторыі: цёмна-сінія валасы, скураная куртка, верталёт і сцэны ля сцяны",
+    "gallery.j.t": "Вікторыя · прататып",
     "gallery.j.d": "Сінія кончыкі валасоў, скураная куртка і сляды катастрофы"
   },
   "es": {
@@ -1214,8 +1214,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Hoja conceptual de Artem: diez variaciones de peinado y apariencia",
     "gallery.i.t": "artem",
     "gallery.i.d": "Del clásico a la gorra: una búsqueda de un pelo, una mirada, un personaje",
-    "gallery.j.alt": "Hoja conceptual de Anya: cabello azul oscuro, una chaqueta de cuero, un helicóptero y escenas junto a la pared.",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Hoja conceptual del prototipo de Victoria: cabello azul oscuro, una chaqueta de cuero, un helicóptero y escenas junto a la pared",
+    "gallery.j.t": "Victoria · prototipo",
     "gallery.j.d": "Puntas de pelo azul oscuro, una chaqueta de cuero y rastros de desastre."
   },
   "de": {
@@ -1417,8 +1417,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Artjoms Konzeptblatt: Zehn Frisuren- und Look-Variationen",
     "gallery.i.t": "Artjom",
     "gallery.i.d": "Vom Klassiker bis zur Mütze: eine Suche nach Haaren, einem Blick, einem Charakter",
-    "gallery.j.alt": "Anyas Konzeptblatt: dunkelblaue Haare, eine Lederjacke, ein Hubschrauber und Szenen an der Wand",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Victorias Prototyp-Konzeptblatt: dunkelblaue Haare, eine Lederjacke, ein Hubschrauber und Szenen an der Wand",
+    "gallery.j.t": "Victoria · Prototyp",
     "gallery.j.d": "Dunkelblaue Haarspitzen, eine Lederjacke und Spuren des Unheils"
   },
   "fr": {
@@ -1620,8 +1620,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Fiche concept d'Artem : dix variantes de coiffures et de look",
     "gallery.i.t": "Artem",
     "gallery.i.d": "Du classique à la casquette : une recherche de cheveux, d'un regard, d'un caractère",
-    "gallery.j.alt": "Fiche concept d'Anya : des cheveux bleu foncé, une veste en cuir, un hélicoptère et des scènes près du mur",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Fiche conceptuelle du prototype de Victoria : des cheveux bleu foncé, une veste en cuir, un hélicoptère et des scènes près du mur",
+    "gallery.j.t": "Victoria · prototype",
     "gallery.j.d": "Des pointes de cheveux bleu foncé, une veste en cuir et des traces de catastrophe"
   },
   "it": {
@@ -1823,8 +1823,8 @@ window.FH_I18N = {
     "gallery.i.alt": "La scheda concettuale di Artyom: dieci varianti di acconciatura e look",
     "gallery.i.t": "Artyom",
     "gallery.i.d": "Dal classico al berretto: una ricerca di capelli, di uno sguardo, di un carattere",
-    "gallery.j.alt": "La scheda concettuale di Anya: capelli blu scuro, una giacca di pelle, un elicottero e scene vicino al muro",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Scheda concettuale del prototipo di Vittoria: capelli blu scuro, una giacca di pelle, un elicottero e scene vicino al muro",
+    "gallery.j.t": "Vittoria · prototipo",
     "gallery.j.d": "Capelli blu scuro, una giacca di pelle e tracce di disastro"
   },
   "pt": {
@@ -2026,8 +2026,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Ficha conceitual de Artem: dez variações de penteado e visual",
     "gallery.i.t": "Artem",
     "gallery.i.d": "Do clássico ao boné: a busca pelo cabelo, pelo olhar, pelo personagem",
-    "gallery.j.alt": "Ficha conceitual de Anya: cabelo azul escuro, jaqueta de couro, helicóptero e cenas perto da parede",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Ficha conceitual do protótipo de Vitória: cabelo azul escuro, jaqueta de couro, helicóptero e cenas na parede",
+    "gallery.j.t": "Vitória · protótipo",
     "gallery.j.d": "Cabelo azul escuro com pontas, jaqueta de couro e traços de desastre"
   },
   "nl": {
@@ -2229,8 +2229,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Artjom's conceptblad: tien kapsel- en lookvariaties",
     "gallery.i.t": "Artjom",
     "gallery.i.d": "Van klassiek tot pet: een zoektocht naar haar, een blik, een karakter",
-    "gallery.j.alt": "Anya's conceptblad: donkerblauw haar, een leren jas, een helikopter en scènes aan de muur",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Prototypeconceptblad van Victoria: donkerblauw haar, een leren jas, een helikopter en scènes aan de muur",
+    "gallery.j.t": "Victoria · prototype",
     "gallery.j.d": "Donkerblauwe haarpuntjes, een leren jasje en sporen van onheil"
   },
   "tr": {
@@ -2432,8 +2432,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Artyom'un konsept sayfası: on saç modeli ve görünüm varyasyonu",
     "gallery.i.t": "Artyom",
     "gallery.i.d": "Klasikten şapkaya: saç, bakış, karakter arayışı",
-    "gallery.j.alt": "Anya'nın konsept sayfası: koyu mavi saç, deri ceket, helikopter ve duvardaki sahneler",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Victoria'nın prototip konsept sayfası: koyu mavi saç, deri ceket, helikopter ve duvardaki sahneler",
+    "gallery.j.t": "Victoria · prototip",
     "gallery.j.d": "Koyu mavi saç uçları, deri ceket ve felaketin izleri"
   },
   "id": {
@@ -2635,8 +2635,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Lembar konsep Artyom: sepuluh variasi gaya rambut dan penampilan",
     "gallery.i.t": "Artyom",
     "gallery.i.d": "Dari klasik hingga topi: pencarian rambut, tatapan, karakter",
-    "gallery.j.alt": "Lembar konsep Anya: rambut biru tua, jaket kulit, helikopter, dan pemandangan di dinding",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Lembar konsep prototipe Victoria: rambut biru tua, jaket kulit, helikopter, dan pemandangan di dinding",
+    "gallery.j.t": "Victoria · prototipe",
     "gallery.j.d": "Ujung rambut biru tua, jaket kulit dan bekas bencana"
   },
   "vi": {
@@ -2838,8 +2838,8 @@ window.FH_I18N = {
     "gallery.i.alt": "Bảng khái niệm của Artyom: mười kiểu tóc và kiểu dáng khác nhau",
     "gallery.i.t": "Artyom",
     "gallery.i.d": "Từ cổ điển đến mũ lưỡi trai: tìm kiếm kiểu tóc, ánh nhìn, tính cách",
-    "gallery.j.alt": "Bảng ý tưởng của Anya: tóc xanh đậm, áo khoác da, máy bay trực thăng và cảnh bên tường",
-    "gallery.j.t": "Anya",
+    "gallery.j.alt": "Tờ ý tưởng nguyên mẫu của Victoria: tóc xanh đậm, áo khoác da, máy bay trực thăng và khung cảnh bên tường",
+    "gallery.j.t": "Victoria · nguyên mẫu",
     "gallery.j.d": "Đuôi tóc xanh đậm, áo khoác da và dấu vết của thảm họa"
   },
   "hi": {
@@ -3041,8 +3041,8 @@ window.FH_I18N = {
     "gallery.i.alt": "अर्टोम की अवधारणा शीट: दस हेयर स्टाइल और लुक विविधताएँ",
     "gallery.i.t": "अर्टोम",
     "gallery.i.d": "क्लासिक से टोपी तक: बालों की खोज, एक नज़र, एक चरित्र",
-    "gallery.j.alt": "आन्या की अवधारणा शीट: गहरे नीले बाल, एक चमड़े की जैकेट, एक हेलीकाप्टर और दीवार के पास के दृश्य",
-    "gallery.j.t": "आन्या",
+    "gallery.j.alt": "विक्टोरिया की प्रोटोटाइप अवधारणा शीट: गहरे नीले बाल, एक चमड़े की जैकेट, एक हेलीकाप्टर और दीवार के दृश्य",
+    "gallery.j.t": "विक्टोरिया · प्रोटोटाइप",
     "gallery.j.d": "गहरे नीले बालों के सिरे, एक चमड़े की जैकेट और आपदा के निशान"
   },
   "ar": {
@@ -3244,8 +3244,8 @@ window.FH_I18N = {
     "gallery.i.alt": "ورقة مفهوم أرتيوم: عشرة أشكال مختلفة لتصفيفة الشعر والمظهر",
     "gallery.i.t": "أرتيوم",
     "gallery.i.d": "من الكلاسيكية إلى القبعة: البحث عن الشعر، والنظرة، والشخصية",
-    "gallery.j.alt": "ورقة مفهوم أنيا: شعر أزرق داكن وسترة جلدية وطائرة هليكوبتر ومشاهد بجانب الحائط",
-    "gallery.j.t": "أنيا",
+    "gallery.j.alt": "ورقة مفهوم النموذج الأولي لفيكتوريا: شعر أزرق داكن وسترة جلدية وطائرة هليكوبتر ومشاهد بجوار الحائط",
+    "gallery.j.t": "فيكتوريا · النموذج الأولي",
     "gallery.j.d": "أطراف شعر زرقاء داكنة وسترة جلدية وآثار كارثة"
   },
   "zh": {
@@ -3447,8 +3447,8 @@ window.FH_I18N = {
     "gallery.i.alt": "阿尔乔姆 的概念表：十种发型和外观变化",
     "gallery.i.t": "阿尔乔姆",
     "gallery.i.d": "从经典到帽子：寻找头发、眼神、性格",
-    "gallery.j.alt": "安雅的概念表：深蓝色头发、皮夹克、直升机和墙边的场景",
-    "gallery.j.t": "安雅",
+    "gallery.j.alt": "维多利亚的原型概念表：深蓝色头发、皮夹克、直升机和墙边的场景",
+    "gallery.j.t": "维多利亚 · 原型",
     "gallery.j.d": "深蓝色发尾、皮夹克和灾难的痕迹"
   },
   "ja": {
@@ -3650,8 +3650,8 @@ window.FH_I18N = {
     "gallery.i.alt": "アルチョムのコンセプトシート：10種類の髪型と見た目のバリエーション",
     "gallery.i.t": "アルチョム",
     "gallery.i.d": "クラシックからキャップまで：髪、視線、キャラクターの検索",
-    "gallery.j.alt": "アーニャのコンセプト シート: ダークブルーの髪、革のジャケット、ヘリコプター、壁際のシーン",
-    "gallery.j.t": "アーニャ",
+    "gallery.j.alt": "ビクトリアのプロトタイプ コンセプト シート: ダークブルーの髪、革のジャケット、ヘリコプター、壁際のシーン",
+    "gallery.j.t": "ビクトリア · プロトタイプ",
     "gallery.j.d": "ダークブルーの毛先、革のジャケット、そして災害の痕跡"
   },
   "ko": {
@@ -3853,8 +3853,8 @@ window.FH_I18N = {
     "gallery.i.alt": "아르템의 컨셉 시트: 10가지 헤어스타일 및 룩 변형",
     "gallery.i.t": "아르템",
     "gallery.i.d": "클래식부터 캡까지: 머리카락, 시선, 캐릭터 검색",
-    "gallery.j.alt": "안야의 컨셉 시트: 진한 파란색 머리, 가죽 재킷, 헬리콥터 및 벽 옆 장면",
-    "gallery.j.t": "안야",
+    "gallery.j.alt": "빅토리아의 프로토타입 컨셉 시트: 진한 파란색 머리카락, 가죽 재킷, 헬리콥터 및 벽 옆 장면",
+    "gallery.j.t": "빅토리아 · 프로토타입",
     "gallery.j.d": "진한 파란색 머리 끝, 가죽 재킷과 재난의 흔적"
   }
 };
