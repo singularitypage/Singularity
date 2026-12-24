@@ -191,7 +191,17 @@ window.FH_I18N = {
     "footer.version": "САЙТ-АНОНС · V3.0",
     "platform.litres": "ЛитРес",
     "platform.yandex": "Яндекс Маркет",
-    "platform.chitai": "Читай-город"
+    "platform.chitai": "Читай-город",
+    "hero.titleTop": "Последние часы",
+    "hero.titleMain": "Сингулярности",
+    "hero.titleAria": "Последние часы Сингулярности",
+    "gallery.concepts": "Концепт-листы",
+    "gallery.i.alt": "Концепт-лист Артёма: десять вариантов причёски и образа",
+    "gallery.i.t": "Артём",
+    "gallery.i.d": "От классики до кепки: поиск причёски, взгляда и характера",
+    "gallery.j.alt": "Концепт-лист Ани: тёмно-синие волосы, кожаная куртка, вертолёт и сцены у стены",
+    "gallery.j.t": "Аня",
+    "gallery.j.d": "Тёмно-синие концы волос, кожаная куртка и следы катастрофы"
   },
   "en": {
     "meta.title": "Final Hours of Singularity — the making of a universe | Artur Shakirov",
@@ -384,7 +394,17 @@ window.FH_I18N = {
     "footer.version": "ANNOUNCEMENT SITE · V3.0",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Final Hours of",
+    "hero.titleMain": "Singularity",
+    "hero.titleAria": "Final Hours of Singularity",
+    "gallery.concepts": "Concept sheets",
+    "gallery.i.t": "Artyom",
+    "gallery.i.d": "From classic to cap: exploring hair, gaze and character",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Dark blue hair ends, a leather jacket and traces of disaster",
+    "gallery.i.alt": "Artyom's concept sheet: ten hairstyle and look variations",
+    "gallery.j.alt": "Anya's concept sheet: dark blue hair, a leather jacket, a helicopter and scenes by the wall"
   },
   "pl": {
     "meta.title": "Ostatnie godziny osobliwości — tworzenie wszechświata | Artur Szakirow",
@@ -577,7 +597,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Ostatnie godziny",
+    "hero.titleMain": "Singularności",
+    "hero.titleAria": "Ostatnie godziny Singularności",
+    "gallery.concepts": "Arkusze koncepcyjne",
+    "gallery.i.alt": "Arkusz koncepcyjny Artema: dziesięć wariantów fryzur i wyglądu",
+    "gallery.i.t": "Artem",
+    "gallery.i.d": "Od klasyki po czapkę: poszukiwanie włosów, spojrzenia, charakteru",
+    "gallery.j.alt": "Arkusz koncepcyjny Ani: ciemnoniebieskie włosy, skórzana kurtka, helikopter i sceny na ścianie",
+    "gallery.j.t": "Ania",
+    "gallery.j.d": "Ciemnoniebieskie końcówki włosów, skórzana kurtka i ślady katastrofy"
   },
   "uk": {
     "meta.title": "Останні години сингулярності — створення всесвіту | Артур Шакіров",
@@ -770,7 +800,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Останні години",
+    "hero.titleMain": "Сингулярності",
+    "hero.titleAria": "Останні години Сингулярності",
+    "gallery.concepts": "Концептуальні аркуші",
+    "gallery.i.alt": "Концепція Артема: десять варіантів зачісок і образів",
+    "gallery.i.t": "Артем",
+    "gallery.i.d": "Від класики до шапки: пошук волосся, погляду, характеру",
+    "gallery.j.alt": "Концептуальний лист Ані: темно-синє волосся, шкіряна куртка, гелікоптер і сцени біля стіни",
+    "gallery.j.t": "Аня",
+    "gallery.j.d": "Темно-сині кінчики волосся, шкіряна куртка і сліди катастрофи"
   },
   "be": {
     "meta.title": "Апошнія гадзіны сінгулярнасці — стварэнне сусвету | Артур Шакіраў",
@@ -963,7 +1003,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Апошнія гадзіны",
+    "hero.titleMain": "Сінгулярнасці",
+    "hero.titleAria": "Апошнія гадзіны Сінгулярнасці",
+    "gallery.concepts": "Канцэптуальныя аркушы",
+    "gallery.i.alt": "Канцэпцыя Арцёма: дзесяць варыянтаў прычосак і вобразаў",
+    "gallery.i.t": "Арцём",
+    "gallery.i.d": "Ад класікі да шапкі: пошук прычоскі, позірку, характару",
+    "gallery.j.alt": "Канцэптуальны аркуш Ані: сінія валасы, скураная куртка, верталёт і сцэны ля сцяны",
+    "gallery.j.t": "Аня",
+    "gallery.j.d": "Сінія кончыкі валасоў, скураная куртка і сляды катастрофы"
   },
   "es": {
     "meta.title": "Horas finales de la singularidad: la creación de un universo | Artur Shakirov",
@@ -1156,7 +1206,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Últimas horas de la",
+    "hero.titleMain": "Singularidad",
+    "hero.titleAria": "Últimas horas de la Singularidad",
+    "gallery.concepts": "Fichas conceptuales",
+    "gallery.i.alt": "Hoja conceptual de Artem: diez variaciones de peinado y apariencia",
+    "gallery.i.t": "artem",
+    "gallery.i.d": "Del clásico a la gorra: una búsqueda de un pelo, una mirada, un personaje",
+    "gallery.j.alt": "Hoja conceptual de Anya: cabello azul oscuro, una chaqueta de cuero, un helicóptero y escenas junto a la pared.",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Puntas de pelo azul oscuro, una chaqueta de cuero y rastros de desastre."
   },
   "de": {
     "meta.title": "Letzte Stunden der Singularität – die Entstehung eines Universums | Artur Shakirov",
@@ -1349,7 +1409,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Letzte Stunden der",
+    "hero.titleMain": "Singularität",
+    "hero.titleAria": "Letzte Stunden der Singularität",
+    "gallery.concepts": "Konzeptblätter",
+    "gallery.i.alt": "Artjoms Konzeptblatt: Zehn Frisuren- und Look-Variationen",
+    "gallery.i.t": "Artjom",
+    "gallery.i.d": "Vom Klassiker bis zur Mütze: eine Suche nach Haaren, einem Blick, einem Charakter",
+    "gallery.j.alt": "Anyas Konzeptblatt: dunkelblaue Haare, eine Lederjacke, ein Hubschrauber und Szenen an der Wand",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Dunkelblaue Haarspitzen, eine Lederjacke und Spuren des Unheils"
   },
   "fr": {
     "meta.title": "Dernières heures de singularité — la création d'un univers | Artur Chakirov",
@@ -1542,7 +1612,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Dernières heures de la",
+    "hero.titleMain": "Singularité",
+    "hero.titleAria": "Dernières heures de la Singularité",
+    "gallery.concepts": "Fiches conceptuelles",
+    "gallery.i.alt": "Fiche concept d'Artem : dix variantes de coiffures et de look",
+    "gallery.i.t": "Artem",
+    "gallery.i.d": "Du classique à la casquette : une recherche de cheveux, d'un regard, d'un caractère",
+    "gallery.j.alt": "Fiche concept d'Anya : des cheveux bleu foncé, une veste en cuir, un hélicoptère et des scènes près du mur",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Des pointes de cheveux bleu foncé, une veste en cuir et des traces de catastrophe"
   },
   "it": {
     "meta.title": "Le ultime ore della singolarità: la creazione di un universo | Artù Shakirov",
@@ -1735,7 +1815,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Le ultime ore della",
+    "hero.titleMain": "Singolarità",
+    "hero.titleAria": "Le ultime ore della Singolarità",
+    "gallery.concepts": "Schede concettuali",
+    "gallery.i.alt": "La scheda concettuale di Artyom: dieci varianti di acconciatura e look",
+    "gallery.i.t": "Artyom",
+    "gallery.i.d": "Dal classico al berretto: una ricerca di capelli, di uno sguardo, di un carattere",
+    "gallery.j.alt": "La scheda concettuale di Anya: capelli blu scuro, una giacca di pelle, un elicottero e scene vicino al muro",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Capelli blu scuro, una giacca di pelle e tracce di disastro"
   },
   "pt": {
     "meta.title": "Horas Finais da Singularidade — a construção de um universo | Arthur Shakirov",
@@ -1928,7 +2018,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Horas finais da",
+    "hero.titleMain": "Singularidade",
+    "hero.titleAria": "Horas finais da Singularidade",
+    "gallery.concepts": "Fichas conceituais",
+    "gallery.i.alt": "Ficha conceitual de Artem: dez variações de penteado e visual",
+    "gallery.i.t": "Artem",
+    "gallery.i.d": "Do clássico ao boné: a busca pelo cabelo, pelo olhar, pelo personagem",
+    "gallery.j.alt": "Ficha conceitual de Anya: cabelo azul escuro, jaqueta de couro, helicóptero e cenas perto da parede",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Cabelo azul escuro com pontas, jaqueta de couro e traços de desastre"
   },
   "nl": {
     "meta.title": "Laatste uren van singulariteit – het ontstaan ​​van een universum | Artur Sjakirov",
@@ -2121,7 +2221,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Laatste uren van de",
+    "hero.titleMain": "Singulariteit",
+    "hero.titleAria": "Laatste uren van de Singulariteit",
+    "gallery.concepts": "Conceptbladen",
+    "gallery.i.alt": "Artjom's conceptblad: tien kapsel- en lookvariaties",
+    "gallery.i.t": "Artjom",
+    "gallery.i.d": "Van klassiek tot pet: een zoektocht naar haar, een blik, een karakter",
+    "gallery.j.alt": "Anya's conceptblad: donkerblauw haar, een leren jas, een helikopter en scènes aan de muur",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Donkerblauwe haarpuntjes, een leren jasje en sporen van onheil"
   },
   "tr": {
     "meta.title": "Tekilliğin Son Saatleri — bir evrenin oluşumu | Artur Şakirov",
@@ -2314,7 +2424,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Tekilliğin",
+    "hero.titleMain": "Son Saatleri",
+    "hero.titleAria": "Tekilliğin Son Saatleri",
+    "gallery.concepts": "Konsept sayfaları",
+    "gallery.i.alt": "Artyom'un konsept sayfası: on saç modeli ve görünüm varyasyonu",
+    "gallery.i.t": "Artyom",
+    "gallery.i.d": "Klasikten şapkaya: saç, bakış, karakter arayışı",
+    "gallery.j.alt": "Anya'nın konsept sayfası: koyu mavi saç, deri ceket, helikopter ve duvardaki sahneler",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Koyu mavi saç uçları, deri ceket ve felaketin izleri"
   },
   "id": {
     "meta.title": "Jam-jam Terakhir Singularitas — terbentuknya alam semesta | Arthur Shakirov",
@@ -2507,7 +2627,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Jam-jam terakhir",
+    "hero.titleMain": "Singularitas",
+    "hero.titleAria": "Jam-jam terakhir Singularitas",
+    "gallery.concepts": "Lembar konsep",
+    "gallery.i.alt": "Lembar konsep Artyom: sepuluh variasi gaya rambut dan penampilan",
+    "gallery.i.t": "Artyom",
+    "gallery.i.d": "Dari klasik hingga topi: pencarian rambut, tatapan, karakter",
+    "gallery.j.alt": "Lembar konsep Anya: rambut biru tua, jaket kulit, helikopter, dan pemandangan di dinding",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Ujung rambut biru tua, jaket kulit dan bekas bencana"
   },
   "vi": {
     "meta.title": "Những giờ cuối cùng của sự kỳ dị — sự hình thành vũ trụ | Artur Shakirov",
@@ -2700,7 +2830,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "Những giờ cuối cùng của",
+    "hero.titleMain": "Điểm kỳ dị",
+    "hero.titleAria": "Những giờ cuối cùng của Điểm kỳ dị",
+    "gallery.concepts": "Bảng khái niệm",
+    "gallery.i.alt": "Bảng khái niệm của Artyom: mười kiểu tóc và kiểu dáng khác nhau",
+    "gallery.i.t": "Artyom",
+    "gallery.i.d": "Từ cổ điển đến mũ lưỡi trai: tìm kiếm kiểu tóc, ánh nhìn, tính cách",
+    "gallery.j.alt": "Bảng ý tưởng của Anya: tóc xanh đậm, áo khoác da, máy bay trực thăng và cảnh bên tường",
+    "gallery.j.t": "Anya",
+    "gallery.j.d": "Đuôi tóc xanh đậm, áo khoác da và dấu vết của thảm họa"
   },
   "hi": {
     "meta.title": "विलक्षणता के अंतिम घंटे - एक ब्रह्मांड का निर्माण | अर्तुर शाकिरोव",
@@ -2893,7 +3033,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "विलक्षणता के",
+    "hero.titleMain": "अंतिम घंटे",
+    "hero.titleAria": "विलक्षणता के अंतिम घंटे",
+    "gallery.concepts": "संकल्पना पत्रक",
+    "gallery.i.alt": "अर्टोम की अवधारणा शीट: दस हेयर स्टाइल और लुक विविधताएँ",
+    "gallery.i.t": "अर्टोम",
+    "gallery.i.d": "क्लासिक से टोपी तक: बालों की खोज, एक नज़र, एक चरित्र",
+    "gallery.j.alt": "आन्या की अवधारणा शीट: गहरे नीले बाल, एक चमड़े की जैकेट, एक हेलीकाप्टर और दीवार के पास के दृश्य",
+    "gallery.j.t": "आन्या",
+    "gallery.j.d": "गहरे नीले बालों के सिरे, एक चमड़े की जैकेट और आपदा के निशान"
   },
   "ar": {
     "meta.title": "الساعات الأخيرة من التفرد – صنع الكون | أرتور شاكيروف",
@@ -3086,7 +3236,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "الساعات الأخيرة من",
+    "hero.titleMain": "التفرد",
+    "hero.titleAria": "الساعات الأخيرة من التفرد",
+    "gallery.concepts": "أوراق المفاهيم",
+    "gallery.i.alt": "ورقة مفهوم أرتيوم: عشرة أشكال مختلفة لتصفيفة الشعر والمظهر",
+    "gallery.i.t": "أرتيوم",
+    "gallery.i.d": "من الكلاسيكية إلى القبعة: البحث عن الشعر، والنظرة، والشخصية",
+    "gallery.j.alt": "ورقة مفهوم أنيا: شعر أزرق داكن وسترة جلدية وطائرة هليكوبتر ومشاهد بجانب الحائط",
+    "gallery.j.t": "أنيا",
+    "gallery.j.d": "أطراف شعر زرقاء داكنة وسترة جلدية وآثار كارثة"
   },
   "zh": {
     "meta.title": "奇点的最后时刻——宇宙的形成 |阿图尔·沙基洛夫",
@@ -3279,7 +3439,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "奇点的",
+    "hero.titleMain": "最后时刻",
+    "hero.titleAria": "奇点的最后时刻",
+    "gallery.concepts": "概念表",
+    "gallery.i.alt": "阿尔乔姆 的概念表：十种发型和外观变化",
+    "gallery.i.t": "阿尔乔姆",
+    "gallery.i.d": "从经典到帽子：寻找头发、眼神、性格",
+    "gallery.j.alt": "安雅的概念表：深蓝色头发、皮夹克、直升机和墙边的场景",
+    "gallery.j.t": "安雅",
+    "gallery.j.d": "深蓝色发尾、皮夹克和灾难的痕迹"
   },
   "ja": {
     "meta.title": "特異点の最後の時間 — 宇宙の形成 |アルトゥール・シャキロフ",
@@ -3472,7 +3642,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "特異点の",
+    "hero.titleMain": "最後の時間",
+    "hero.titleAria": "特異点の最後の時間",
+    "gallery.concepts": "コンセプトシート",
+    "gallery.i.alt": "アルチョムのコンセプトシート：10種類の髪型と見た目のバリエーション",
+    "gallery.i.t": "アルチョム",
+    "gallery.i.d": "クラシックからキャップまで：髪、視線、キャラクターの検索",
+    "gallery.j.alt": "アーニャのコンセプト シート: ダークブルーの髪、革のジャケット、ヘリコプター、壁際のシーン",
+    "gallery.j.t": "アーニャ",
+    "gallery.j.d": "ダークブルーの毛先、革のジャケット、そして災害の痕跡"
   },
   "ko": {
     "meta.title": "특이점의 마지막 시간 — 우주 만들기 | 아르투르 샤키로프",
@@ -3665,7 +3845,17 @@ window.FH_I18N = {
     "nav.release": "2027",
     "platform.litres": "LitRes",
     "platform.yandex": "Yandex Market",
-    "platform.chitai": "Chitai-Gorod"
+    "platform.chitai": "Chitai-Gorod",
+    "hero.titleTop": "특이점의",
+    "hero.titleMain": "마지막 시간",
+    "hero.titleAria": "특이점의 마지막 시간",
+    "gallery.concepts": "개념 시트",
+    "gallery.i.alt": "아르템의 컨셉 시트: 10가지 헤어스타일 및 룩 변형",
+    "gallery.i.t": "아르템",
+    "gallery.i.d": "클래식부터 캡까지: 머리카락, 시선, 캐릭터 검색",
+    "gallery.j.alt": "안야의 컨셉 시트: 진한 파란색 머리, 가죽 재킷, 헬리콥터 및 벽 옆 장면",
+    "gallery.j.t": "안야",
+    "gallery.j.d": "진한 파란색 머리 끝, 가죽 재킷과 재난의 흔적"
   }
 };
 window.FH_TICKER = {

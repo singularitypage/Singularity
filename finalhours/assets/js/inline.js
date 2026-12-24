@@ -41,6 +41,9 @@
   var heroPrimed = false;
   var heroCache = {};
   var artSection = $("#fh-art");
+  var fhTitleTop = $(".fh-title__top");
+  var fhTitleMain = $(".fh-title__main");
+  var TITLE_LAMBDA = { en: "y", ru: "у", pl: "u", uk: "у", be: "у", es: "u", de: "u", fr: "u", it: "l", pt: "u", nl: "u", tr: "l", id: "u", vi: "ỳ" };
 
   root.classList.add("js");
 
@@ -72,6 +75,46 @@
     }
   }
 
+  function renderHeroTitle(lang, dict) {
+    if (!fhTitleTop || !fhTitleMain) return;
+    fhTitleTop.textContent = dict["hero.titleTop"] || "Final Hours of";
+    var main = dict["hero.titleMain"] || "Singularity";
+    var letter = TITLE_LAMBDA[lang] || "";
+    var at = letter ? main.indexOf(letter) : -1;
+    fhTitleMain.textContent = "";
+    if (at > -1) {
+      fhTitleMain.appendChild(document.createTextNode(main.slice(0, at)));
+      var glyph = document.createElement("span");
+      glyph.className = "fh-lambda";
+      glyph.setAttribute("aria-hidden", "true");
+      glyph.textContent = "λ";
+      fhTitleMain.appendChild(glyph);
+      var sr = document.createElement("span");
+      sr.className = "sr-only";
+      sr.textContent = letter;
+      fhTitleMain.appendChild(sr);
+      fhTitleMain.appendChild(document.createTextNode(main.slice(at + letter.length)));
+    } else {
+      fhTitleMain.textContent = main;
+    }
+    fhTitleMain.setAttribute("data-sheen", main);
+    fitHeroTitle();
+  }
+
+  function fitHeroTitle() {
+    if (!fhTitleMain) return;
+    fhTitleMain.style.removeProperty("font-size");
+    var copy = fhTitleMain.closest(".fh-hero__copy");
+    if (!copy) return;
+    var cs = window.getComputedStyle(copy);
+    var avail = copy.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    var need = fhTitleMain.scrollWidth;
+    if (avail > 0 && need > avail) {
+      var base = parseFloat(window.getComputedStyle(fhTitleMain).fontSize);
+      fhTitleMain.style.fontSize = (base * avail / need * .985).toFixed(2) + "px";
+    }
+  }
+
   function applyLanguage() {
     var next = doc.dataset.lang;
     if (!I18N[next]) next = "en";
@@ -88,6 +131,7 @@
     });
     $$("[data-i18n-alt]", root).forEach(function (el) { var v = dict[el.getAttribute("data-i18n-alt")]; if (v !== undefined) el.setAttribute("alt", v); });
     $$("[data-i18n-aria-label]", root).forEach(function (el) { var v = dict[el.getAttribute("data-i18n-aria-label")]; if (v !== undefined) el.setAttribute("aria-label", v); });
+    renderHeroTitle(next, dict);
     renderTicker(next);
   }
 
@@ -429,9 +473,11 @@
   if ("MutationObserver" in window) new MutationObserver(applyLanguage).observe(doc, { attributes: true, attributeFilter: ["data-lang"] });
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", fitHeroTitle, { passive: true });
   window.addEventListener("load", function () { measureArchive(); requestScrollUpdate(); });
   window.addEventListener("resize", measureArchive, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureArchive);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroTitle);
   if (pinMQ.addEventListener) pinMQ.addEventListener("change", requestScrollUpdate); else if (pinMQ.addListener) pinMQ.addListener(requestScrollUpdate);
   if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", requestScrollUpdate); else if (reduceMQ.addListener) reduceMQ.addListener(requestScrollUpdate);
   requestScrollUpdate();

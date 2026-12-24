@@ -3301,7 +3301,3 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; transform-origin: top left; }
 /* v13.8.0 — Victoria heading in neon, Victor heading stays white (desktop + mobile). */
 .chapter--victoria .chapter-title { color: #ff82e7; text-shadow: 0 0 28px rgba(255,75,220,.62), 0 0 78px rgba(160,68,255,.42), 0 10px 40px rgba(0,0,0,.46); }
 .victor-title-name { color: #fff; }
-
-/* v13.8.5 — inverted-lambda letter in the hero title (localized per language). */
-.hero-title-main > span[data-t] { white-space: nowrap; }
-.hero-title-main .hero-lambda { display: inline-block; text-transform: none; transform: rotate(180deg); transform-origin: 50% 50%; line-height: 1; font-weight: inherit; }

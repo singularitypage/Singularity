@@ -565,7 +565,7 @@ main { display: block; }
 
 /* 2. Sweeping glint across the title once the intro collapses */
 .fh-title__main { position: relative; }
-.fh-title__main::after { content: "Singularity"; position: absolute; inset: 0; display: block; padding-bottom: .055em; color: transparent; background: linear-gradient(108deg, transparent 34%, rgba(255,255,255,.95) 48%, rgba(255,225,150,.96) 53%, transparent 66%) 140% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; pointer-events: none; opacity: 0; }
+.fh-title__main::after { content: attr(data-sheen); position: absolute; inset: 0; display: block; padding-bottom: .055em; color: transparent; background: linear-gradient(108deg, transparent 34%, rgba(255,255,255,.95) 48%, rgba(255,225,150,.96) 53%, transparent 66%) 140% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; pointer-events: none; opacity: 0; }
 .fh-hero.is-entered .fh-title__main::after { animation: fh-title-sheen 2.4s var(--fh-ease) both; }
 @keyframes fh-title-sheen { 0% { opacity: 0; background-position: 140% 0; } 14% { opacity: 1; } 100% { opacity: 0; background-position: -70% 0; } }
 
@@ -787,3 +787,26 @@ html, body { background: #040c17; }
 
 @keyframes fh-ruins-breathe { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 3px, 0); } }
 @media (prefers-reduced-motion: no-preference) { .fh-ruins picture { animation: fh-ruins-breathe 10s ease-in-out infinite alternate; } }
+
+/* v13.8.6 — localized Final Hours title: flipped lambda on the matching letter. */
+.fh-title__top, .fh-title__main { white-space: nowrap; }
+.fh-title__main .fh-lambda { display: inline-block; text-transform: none; line-height: 1; font-weight: inherit; transform: rotate(180deg); transform-origin: 50% 50%; color: transparent; background: linear-gradient(180deg, #fffdf7 0%, #f2e9d7 48%, #d6cfc1 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* v13.8.6 — two large concept sheets beneath the existing hero-art mosaic. */
+.fh-concepts { margin-top: clamp(30px, 3.6vw, 54px); }
+.fh-concepts__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 clamp(12px, 1.35vw, 20px); }
+.fh-concepts__title { margin: 0; color: #f3efe5; font: 800 clamp(1.35rem, 2.4vw, 2.1rem)/1 var(--display); letter-spacing: -.01em; text-transform: uppercase; }
+.fh-concepts__tag { margin-left: auto; color: rgba(211,227,244,.45); font: 600 8.5px/1.3 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+.fh-concepts__grid { display: grid; grid-template-columns: minmax(0, 1.342fr) minmax(0, 1fr); gap: clamp(12px, 1.25vw, 20px); }
+.fh-concept { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: 1px solid rgba(153,203,232,.18); border-radius: 16px; background: linear-gradient(180deg, #0b1e30, #061421); box-shadow: 0 18px 36px -25px rgba(0,0,0,.7); }
+.fh-concept img { display: block; flex: none; width: 100%; height: auto; filter: saturate(.9) contrast(1.015); transition: transform 1.15s var(--fh-ease), filter .45s ease; }
+.fh-concept figcaption { display: flex; align-items: flex-start; flex: 1; gap: 12px; padding: clamp(13px, 1.4vw, 19px) clamp(14px, 1.5vw, 22px) clamp(14px, 1.6vw, 20px); border-top: 1px solid rgba(153,203,232,.14); background: linear-gradient(180deg, rgba(8,27,45,.9), rgba(3,14,25,.95)); }
+.fh-concept figcaption strong { display: block; color: #f6f9fd; font-family: var(--display); font-size: clamp(1.15rem, 1.5vw, 1.45rem); font-weight: 700; line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+.fh-concept figcaption small { display: block; margin-top: 6px; max-width: 46ch; color: rgba(222,235,249,.7); font: 500 10px/1.45 var(--mono); letter-spacing: .01em; }
+@media (hover: hover) { .fh-concept:hover img { transform: scale(1.012); filter: saturate(1.02) contrast(1.02); } }
+@media (max-width: 760px) { .fh-concepts { margin-top: 26px; } .fh-concepts__tag { display: none; } .fh-concepts__grid { grid-template-columns: 1fr; } .fh-concept figcaption small { font-size: 9px; } }
+
+/* v13.8.6 — v13.8.3 made overflow-y visible for the boot/ticker overlap, but that also leaked the oversized hero background above its section (a bright band without the veil). Clip only the top; keep bottom overflow for the boot soles. */
+@media (prefers-reduced-motion: no-preference) {
+  .fh-hero__pin { -webkit-clip-path: inset(0 -100vw -100vh -100vw); clip-path: inset(0 -100vw -100vh -100vw); }
+}
