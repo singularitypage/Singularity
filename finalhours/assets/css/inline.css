@@ -809,3 +809,43 @@ html, body { background: #040c17; }
 
 /* v13.8.7 — clip the oversized hero backdrop on both top and bottom; figures/boots can still overflow because they are outside this wrapper. */
 .fh-hero__backdrop { position: absolute; inset: 0; z-index: -5; overflow: hidden; pointer-events: none; }
+
+/* v13.8.12 — Final Hours main theme: a special “beam over embers” palette (night teal, bone, amber, ice). */
+.fh-theme-btn { --fh-theme-night: #061a28; --fh-theme-deep: #0b3143; --fh-theme-bone: #f3ead2; --fh-theme-ember: #ffb25e; --fh-theme-ice: #93e8ff; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 7px 15px 7px 8px; border: 1px solid rgba(147,232,255,.36); border-radius: 999px; color: var(--fh-theme-bone); background: radial-gradient(120% 160% at 94% 110%, rgba(255,178,94,.28), transparent 52%), linear-gradient(110deg, var(--fh-theme-night) 0%, var(--fh-theme-deep) 62%, #1b2830 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 10px 28px rgba(0,0,0,.28), 0 0 24px rgba(147,232,255,.08); font-family: var(--display); text-align: left; text-transform: none; cursor: pointer; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.fh-theme-btn:hover { transform: translateY(-2px); border-color: rgba(147,232,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 12px 32px rgba(0,0,0,.32), 0 0 28px rgba(147,232,255,.18); }
+.fh-theme-btn:active { transform: translateY(0) scale(.985); }
+.fh-theme-btn:focus-visible { outline: 2px solid var(--fh-theme-ice); outline-offset: 3px; }
+.fh-theme-btn[aria-pressed="true"] { border-color: rgba(255,178,94,.72); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 30px rgba(255,160,85,.2), 0 0 0 1px rgba(147,232,255,.12); }
+.fh-theme-btn__orb { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,250,230,.62); border-radius: 50%; color: #10222b; background: radial-gradient(circle at 35% 28%, #fff9df 0%, #ffdc9c 32%, #ffb25e 65%, #e37734 100%); box-shadow: 0 0 18px rgba(255,170,85,.3), inset 0 1px 0 rgba(255,255,255,.6); }
+.fh-theme-btn__orb svg { width: 14px; height: 14px; fill: currentColor; }
+.fh-theme-btn__icon--pause { display: none; }
+.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__icon--play { display: none; }
+.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__icon--pause { display: block; }
+.fh-theme-btn__copy { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+.fh-theme-btn__kicker { color: var(--fh-theme-ice); font: 700 7.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.fh-theme-btn__name { color: var(--fh-theme-bone); font: 600 clamp(.78rem, 1.05vw, .96rem)/1.05 var(--display); letter-spacing: .02em; white-space: nowrap; }
+.fh-theme-btn__eq { display: flex; align-items: center; gap: 2px; width: 15px; height: 18px; flex: 0 0 15px; margin-left: 2px; opacity: .65; }
+.fh-theme-btn__eq i { display: block; width: 2px; height: 5px; border-radius: 2px; background: linear-gradient(var(--fh-theme-ice), var(--fh-theme-ember)); opacity: .6; }
+.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__eq i { animation: fh-theme-eq .75s ease-in-out infinite alternate; opacity: 1; }
+.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__eq i:nth-child(2) { animation-delay: -.35s; }
+.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__eq i:nth-child(3) { animation-delay: -.58s; }
+.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__eq i:nth-child(4) { animation-delay: -.19s; }
+@keyframes fh-theme-eq { from { height: 4px; } to { height: 17px; } }
+.finalhours-embed .fh-hero__actions { max-height: 160px; }
+@media (max-width: 760px) { .fh-theme-btn { min-height: 44px; padding: 6px 13px 6px 6px; gap: 8px; } .fh-theme-btn__orb { flex-basis: 30px; width: 30px; height: 30px; } .fh-theme-btn__name { font-size: .82rem; } .fh-theme-btn__kicker { font-size: 6.5px; letter-spacing: .12em; } }
+@media (prefers-reduced-motion: reduce) { .fh-theme-btn__eq i { animation: none !important; } .fh-theme-btn:hover { transform: none; } }
+
+/* When the Final Hours main theme plays, the shared OST dock adopts the same palette. */
+.ost-dock[data-track="fh-main"] { --ost-accent: #93e8ff; --ost-accent-bright: #ffe2a9; --ost-accent-soft: rgba(147,232,255,.22); border-color: rgba(147,232,255,.36); background: linear-gradient(115deg, rgba(5,20,29,.95) 0%, rgba(8,28,39,.93) 58%, rgba(30,25,22,.93) 100%); box-shadow: 0 12px 38px rgba(0,0,0,.44), 0 0 28px rgba(147,232,255,.13), inset 0 1px 0 rgba(255,255,255,.1); }
+.ost-dock[data-track="fh-main"] .ost-toggle { color: #0c2130; border-color: rgba(236,250,255,.82); background: radial-gradient(circle at 34% 26%, #f8feff 0%, #a6edff 42%, #66c5ef 70%, #3e91c3 100%); box-shadow: 0 0 20px rgba(141,232,255,.33), inset 0 1px 0 rgba(255,255,255,.75); }
+.ost-dock[data-track="fh-main"] .ost-kicker { color: #ffc38a; }
+.ost-dock[data-track="fh-main"] .ost-title { color: #f6edda; }
+.ost-dock[data-track="fh-main"] .ost-eq i { background: #93e8ff; }
+.ost-dock[data-track="fh-main"] .ost-eq i:nth-child(2) { background: #ffd08c; }
+.ost-dock[data-track="fh-main"] .ost-eq i:nth-child(4) { background: #ffb25e; }
+.ost-dock[data-track="fh-main"] .ost-volume { background: linear-gradient(90deg, #93e8ff 0%, #ffe0a2 var(--fill,70%), rgba(147,232,255,.2) var(--fill,70%), rgba(147,232,255,.2) 100%) center / 100% 3px no-repeat; }
+.ost-dock[data-track="fh-main"] .ost-volume::-webkit-slider-thumb { background: #f8fbf1; border-color: #9deaff; box-shadow: 0 0 8px rgba(147,232,255,.62); }
+.ost-dock[data-track="fh-main"] .ost-percent { color: #c7ecf5; }
+.ost-dock[data-track="fh-main"] .ost-time { color: rgba(205,232,238,.58); }
+.ost-dock[data-track="fh-main"] .ost-next { color: #d0edf2; background: rgba(147,232,255,.1); }
+.ost-dock[data-track="fh-main"] .ost-repeat[aria-pressed="true"] { color: #ffe2ae; background: rgba(255,178,94,.15); box-shadow: 0 0 0 1px rgba(255,206,137,.46), 0 0 15px rgba(255,151,76,.18); }

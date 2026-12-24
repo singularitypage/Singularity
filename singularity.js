@@ -393,7 +393,8 @@
     { id: 'px-the-abyss', src: 'assets/parallax-ost/11-the-abyss.mp3', title: 'The Abyss', artist: 'Arthur Shakirov feat. The Weeknd', series: 'parallax' },
     { id: 'px-paranoia', src: 'assets/parallax-ost/12-paranoia.mp3', title: 'Paranoia', artist: 'Arthur Shakirov', series: 'parallax' },
     { id: 'px-pulse', src: 'assets/parallax-ost/13-pulse.mp3', title: 'Pulse', artist: 'Arthur Shakirov', series: 'parallax' },
-    { id: 'px-tanec', src: 'assets/parallax-ost/14-tanec-na-cypochkah.mp3', title: 'Dance on Tiptoe', titles: {"ru":"Танец на цыпочках","en":"Dance on Tiptoe","pl":"Taniec na palcach","uk":"Танець навшпиньках","be":"Танец на дыбачках","es":"Bailar de puntillas","de":"Tanzen Sie auf Zehenspitzen","fr":"Danse sur la pointe des pieds","it":"Danza in punta di piedi","pt":"Dançar na ponta dos pés","nl":"Dans op je tenen","tr":"Parmak uçlarında dans et","id":"Menari berjinjit","vi":"Khiêu vũ nhón chân","hi":"टिपटो पर नृत्य","ar":"الرقص على رؤوس الأصابع","zh":"踮起脚尖跳舞","ja":"つま先立ちでダンス","ko":"발끝으로 춤을 추다"}, artist: 'Arthur Shakirov feat. Yulia Volkova & Nastya Polakova', series: 'parallax' }
+    { id: 'px-tanec', src: 'assets/parallax-ost/14-tanec-na-cypochkah.mp3', title: 'Dance on Tiptoe', titles: {"ru":"Танец на цыпочках","en":"Dance on Tiptoe","pl":"Taniec na palcach","uk":"Танець навшпиньках","be":"Танец на дыбачках","es":"Bailar de puntillas","de":"Tanzen Sie auf Zehenspitzen","fr":"Danse sur la pointe des pieds","it":"Danza in punta di piedi","pt":"Dançar na ponta dos pés","nl":"Dans op je tenen","tr":"Parmak uçlarında dans et","id":"Menari berjinjit","vi":"Khiêu vũ nhón chân","hi":"टिपटो पर नृत्य","ar":"الرقص على رؤوس الأصابع","zh":"踮起脚尖跳舞","ja":"つま先立ちでダンス","ko":"발끝으로 춤을 추다"}, artist: 'Arthur Shakirov feat. Yulia Volkova & Nastya Polakova', series: 'parallax' },
+    { id: 'fh-main', src: 'finalhours/assets/audio/the-last-ray.mp3', title: 'The Last Ray', titles: {"ru":"Последний луч","en":"The Last Ray","pl":"Ostatni promień","uk":"Останній промінь","be":"Апошні прамень","es":"El último rayo","de":"Der letzte Strahl","fr":"Le dernier rayon","it":"L'ultimo raggio","pt":"O último raio","nl":"De laatste straal","tr":"Son Işın","id":"Sinar terakhir","vi":"Tia cuối cùng","hi":"अंतिम किरण","ar":"الشعاع الأخير","zh":"最后一道光","ja":"最後の光線","ko":"마지막 광선"}, series: 'finalhours' }
   ];
   var ostIndex = 0;
   var storedVol = .7;
@@ -718,12 +719,13 @@
   }
 
   // ── Quiet gravity-gun foley (desktop easter egg only). Small local files,
-  //    independently low volumes so each cue sits well under the music.
+  //    low volumes so each cue sits well under the music. v13.8.12: levels
+  //    lowered ~45% after loudness reports; WAV peaks tamed to .72 with fades.
   var GUN_SFX = {
-    equip:   { src: 'assets/gravity-gun/ammo_pickup.mp3',            volume: .18 },
-    press:   { src: 'assets/gravity-gun/physcannon_drop.wav',        volume: .12 },
-    grab:    { src: 'assets/gravity-gun/physcannon_claws_close.wav', volume: .22 },
-    release: { src: 'assets/gravity-gun/physcannon_claws_open.wav',  volume: .14 }
+    equip:   { src: 'assets/gravity-gun/ammo_pickup.mp3?v=2',            volume: .10 },
+    press:   { src: 'assets/gravity-gun/physcannon_drop.wav?v=2',        volume: .06 },
+    grab:    { src: 'assets/gravity-gun/physcannon_claws_close.wav?v=2', volume: .11 },
+    release: { src: 'assets/gravity-gun/physcannon_claws_open.wav?v=2',  volume: .07 }
   };
   var gunAudio = {};
   function gunChannel(name) {
