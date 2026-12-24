@@ -781,3 +781,9 @@ html, body { background: #040c17; }
 
 /* v13.8.3 — allow the extra boot sole overlap below the pinned hero (normal motion only). */
 @media (prefers-reduced-motion: no-preference) { .fh-hero__pin { overflow-x: clip !important; overflow-y: visible !important; } }
+
+/* v13.8.4 — ruin fire: local embers and glow, drawn only inside the ruins layer. */
+.fh-ruins__sparks { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; pointer-events: none; }
+
+@keyframes fh-ruins-breathe { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 3px, 0); } }
+@media (prefers-reduced-motion: no-preference) { .fh-ruins picture { animation: fh-ruins-breathe 10s ease-in-out infinite alternate; } }

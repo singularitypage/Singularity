@@ -191,6 +191,111 @@
     if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
   }
 
+  function setupRuinSparks() {
+    var canvas = $("#fh-ruin-sparks");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var W = 1, H = 1, dpr = 1, raf = 0, last = 0, visible = true, narrow = false;
+    var sparks = [];
+    // Fire centers measured in hero-ruins.webp (desktop, then recomposed mobile art),
+    // with relative strength for glow size and particle weighting.
+    var fires = [
+      [.076, .697, .325, .622, 1.00],
+      [.160, .641, .227, .641, .55],
+      [.297, .916, .490, .938, .40],
+      [.905, .790, .775, .845, .95],
+      [.986, .556, .796, .820, .40],
+      [.675, .953, .775, .890, .34]
+    ];
+    var pool = [0,0,0,0, 3,3,3,3, 1,1, 4, 2, 5];
+    function makeSpark(rgb) {
+      var c = document.createElement("canvas"); c.width = 32; c.height = 32;
+      var g = c.getContext("2d"); var gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(255,250,230,1)");
+      gr.addColorStop(.16, "rgba(" + rgb + ",.95)");
+      gr.addColorStop(.45, "rgba(" + rgb + ",.32)");
+      gr.addColorStop(1, "rgba(" + rgb + ",0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
+    }
+    var warm = makeSpark("255,168,78"), bright = makeSpark("255,211,134");
+    var glow = document.createElement("canvas"); glow.width = 96; glow.height = 96;
+    var gg = glow.getContext("2d"); var grd = gg.createRadialGradient(48, 48, 0, 48, 48, 48);
+    grd.addColorStop(0, "rgba(255,194,105,.8)");
+    grd.addColorStop(.3, "rgba(255,126,57,.34)");
+    grd.addColorStop(.68, "rgba(255,88,36,.08)");
+    grd.addColorStop(1, "rgba(255,70,24,0)");
+    gg.fillStyle = grd; gg.fillRect(0, 0, 96, 96);
+    function reset(p, seed) {
+      var f = fires[pool[(Math.random() * pool.length) | 0]];
+      p.x = (narrow ? f[2] : f[0]) * W + (Math.random() - .5) * W * .026;
+      p.y = (narrow ? f[3] : f[1]) * H + (Math.random() - .5) * H * .018;
+      p.life = 1.8 + Math.random() * 2.8;
+      p.age = seed ? Math.random() * p.life : 0;
+      p.rise = H * (.035 + Math.random() * .055);
+      p.vx = (Math.random() - .5) * 12;
+      p.amp = 2 + Math.random() * 7;
+      p.freq = 1.1 + Math.random() * 2.4;
+      p.phase = Math.random() * Math.PI * 2;
+      p.size = (W < 600 ? 4 : 5) + Math.random() * 7;
+      p.alpha = .3 + Math.random() * .45;
+      p.sprite = Math.random() < .32 ? bright : warm;
+    }
+    function resize() {
+      narrow = window.matchMedia("(max-width: 720px)").matches;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, canvas.clientWidth); H = Math.max(1, canvas.clientHeight);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sparks = []; var count = narrow ? 6 : 13;
+      for (var i = 0; i < count; i++) { var p = {}; reset(p, true); sparks.push(p); }
+      if (reduceMQ.matches) ctx.clearRect(0, 0, W, H);
+    }
+    function frame(t) {
+      raf = 0;
+      if (reduceMQ.matches || !visible) return;
+      if (!last) last = t;
+      if (t - last < 32) { raf = window.requestAnimationFrame(frame); return; }
+      var dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t;
+      var ts = t * .001;
+      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+      for (var i = 0; i < fires.length; i++) {
+        var f = fires[i];
+        var fl = .52 + .22 * Math.sin(ts * 1.83 + i * 1.7) + .11 * Math.sin(ts * 4.31 + i * .93);
+        var fx = (narrow ? f[2] : f[0]) * W, fy = (narrow ? f[3] : f[1]) * H;
+        var gw = W * .17 * f[4], gh = H * .30 * f[4];
+        ctx.globalAlpha = Math.max(.05, fl) * f[4] * .55;
+        ctx.drawImage(glow, fx - gw * .5, fy - gh * .54, gw, gh);
+      }
+      for (var j = 0; j < sparks.length; j++) {
+        var p = sparks[j]; p.age += dt;
+        if (p.age >= p.life) reset(p, false);
+        var u = p.age / p.life;
+        var x = p.x + Math.sin(p.phase + p.age * p.freq) * p.amp * u + p.vx * p.age * u;
+        var y = p.y - p.rise * Math.pow(u, .78);
+        ctx.globalAlpha = p.alpha * Math.sin(Math.PI * u) * (.8 + .2 * Math.sin(p.phase + p.age * 3.1));
+        ctx.drawImage(p.sprite, x - p.size / 2, y - p.size / 2, p.size, p.size);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      raf = window.requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf && visible && !reduceMQ.matches) { last = 0; raf = window.requestAnimationFrame(frame); } }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible) kick(); else if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+      }, { threshold: .01 }).observe(hero);
+    }
+    resize(); kick();
+    if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); }).observe(canvas);
+    var ruinImg = $(".fh-ruins img");
+    if (ruinImg) { ruinImg.addEventListener("load", resize); if (ruinImg.decode) ruinImg.decode().then(resize).catch(function () {}); }
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("load", resize, { passive: true });
+    var onReduce = function () { if (reduceMQ.matches) { if (raf) { window.cancelAnimationFrame(raf); raf = 0; } ctx.clearRect(0, 0, W, H); } else kick(); };
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
+  }
+
   function updateArtParallax(vh) {
     if (!artCards.length) return;
     if (reduceMQ.matches) { artCards.forEach(function (el) { if (el.style.getPropertyValue("--py")) el.style.removeProperty("--py"); }); return; }
@@ -318,6 +423,7 @@
   setupReveals();
   setupTilt();
   setupEmbers();
+  setupRuinSparks();
   setupHeroSpotlight();
   setupRipple();
   if ("MutationObserver" in window) new MutationObserver(applyLanguage).observe(doc, { attributes: true, attributeFilter: ["data-lang"] });
