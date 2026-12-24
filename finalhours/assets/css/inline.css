@@ -810,30 +810,18 @@ html, body { background: #040c17; }
 /* v13.8.7 — clip the oversized hero backdrop on both top and bottom; figures/boots can still overflow because they are outside this wrapper. */
 .fh-hero__backdrop { position: absolute; inset: 0; z-index: -5; overflow: hidden; pointer-events: none; }
 
-/* v13.8.12 — Final Hours main theme: a special “beam over embers” palette (night teal, bone, amber, ice). */
-.fh-theme-btn { --fh-theme-night: #061a28; --fh-theme-deep: #0b3143; --fh-theme-bone: #f3ead2; --fh-theme-ember: #ffb25e; --fh-theme-ice: #93e8ff; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 7px 15px 7px 8px; border: 1px solid rgba(147,232,255,.36); border-radius: 999px; color: var(--fh-theme-bone); background: radial-gradient(120% 160% at 94% 110%, rgba(255,178,94,.28), transparent 52%), linear-gradient(110deg, var(--fh-theme-night) 0%, var(--fh-theme-deep) 62%, #1b2830 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 10px 28px rgba(0,0,0,.28), 0 0 24px rgba(147,232,255,.08); font-family: var(--display); text-align: left; text-transform: none; cursor: pointer; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-.fh-theme-btn:hover { transform: translateY(-2px); border-color: rgba(147,232,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 12px 32px rgba(0,0,0,.32), 0 0 28px rgba(147,232,255,.18); }
-.fh-theme-btn:active { transform: translateY(0) scale(.985); }
-.fh-theme-btn:focus-visible { outline: 2px solid var(--fh-theme-ice); outline-offset: 3px; }
-.fh-theme-btn[aria-pressed="true"] { border-color: rgba(255,178,94,.72); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 30px rgba(255,160,85,.2), 0 0 0 1px rgba(147,232,255,.12); }
-.fh-theme-btn__orb { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,250,230,.62); border-radius: 50%; color: #10222b; background: radial-gradient(circle at 35% 28%, #fff9df 0%, #ffdc9c 32%, #ffb25e 65%, #e37734 100%); box-shadow: 0 0 18px rgba(255,170,85,.3), inset 0 1px 0 rgba(255,255,255,.6); }
-.fh-theme-btn__orb svg { width: 14px; height: 14px; fill: currentColor; }
-.fh-theme-btn__icon--pause { display: none; }
-.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__icon--play { display: none; }
-.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__icon--pause { display: block; }
-.fh-theme-btn__copy { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
-.fh-theme-btn__kicker { color: var(--fh-theme-ice); font: 700 7.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
-.fh-theme-btn__name { color: var(--fh-theme-bone); font: 600 clamp(.78rem, 1.05vw, .96rem)/1.05 var(--display); letter-spacing: .02em; white-space: nowrap; }
-.fh-theme-btn__eq { display: flex; align-items: center; gap: 2px; width: 15px; height: 18px; flex: 0 0 15px; margin-left: 2px; opacity: .65; }
-.fh-theme-btn__eq i { display: block; width: 2px; height: 5px; border-radius: 2px; background: linear-gradient(var(--fh-theme-ice), var(--fh-theme-ember)); opacity: .6; }
-.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__eq i { animation: fh-theme-eq .75s ease-in-out infinite alternate; opacity: 1; }
-.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__eq i:nth-child(2) { animation-delay: -.35s; }
-.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__eq i:nth-child(3) { animation-delay: -.58s; }
-.fh-theme-btn[aria-pressed="true"] .fh-theme-btn__eq i:nth-child(4) { animation-delay: -.19s; }
-@keyframes fh-theme-eq { from { height: 4px; } to { height: 17px; } }
+/* v13.8.13 — Final Hours main theme button, built on the site-standard .btn pattern (like Victoria’s theme button).
+   Palette “beam over embers”: night teal, bone, amber and ice. */
+.btn--fh-theme { --fh-theme-bone: #f3ead2; --fh-theme-ember: #ffb25e; --fh-theme-ice: #93e8ff; color: var(--fh-theme-bone); border-color: rgba(147,232,255,.45); background: radial-gradient(120% 160% at 94% 110%, rgba(255,178,94,.24), transparent 52%), linear-gradient(110deg, #061a28 0%, #0b3143 62%, #1b2830 100%); box-shadow: 0 8px 30px rgba(0,0,0,.26), 0 0 24px rgba(147,232,255,.12), inset 0 1px 0 rgba(255,255,255,.14); }
+.btn--fh-theme:hover { border-color: rgba(147,232,255,.86); box-shadow: 0 12px 38px rgba(0,0,0,.34), 0 0 28px rgba(147,232,255,.2), inset 0 1px 0 rgba(255,255,255,.18); }
+.btn--fh-theme[aria-pressed="true"] { border-color: rgba(255,178,94,.8); box-shadow: 0 10px 34px rgba(0,0,0,.32), 0 0 28px rgba(255,160,85,.22), inset 0 1px 0 rgba(255,255,255,.18); }
+.fh-theme-btn__note { color: var(--fh-theme-ember); font-size: 1.05em; line-height: 1; text-shadow: 0 0 14px rgba(255,178,94,.45); }
+.btn--fh-theme[aria-pressed="true"] .fh-theme-btn__note { animation: fh-theme-glow 1.4s ease-in-out infinite alternate; }
+.fh-theme-btn__label { display: inline; }
+.fh-theme-btn__dot { opacity: .58; }
+@keyframes fh-theme-glow { from { opacity: .65; } to { opacity: 1; text-shadow: 0 0 18px rgba(255,197,124,.65); } }
 .finalhours-embed .fh-hero__actions { max-height: 160px; }
-@media (max-width: 760px) { .fh-theme-btn { min-height: 44px; padding: 6px 13px 6px 6px; gap: 8px; } .fh-theme-btn__orb { flex-basis: 30px; width: 30px; height: 30px; } .fh-theme-btn__name { font-size: .82rem; } .fh-theme-btn__kicker { font-size: 6.5px; letter-spacing: .12em; } }
-@media (prefers-reduced-motion: reduce) { .fh-theme-btn__eq i { animation: none !important; } .fh-theme-btn:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .btn--fh-theme[aria-pressed="true"] .fh-theme-btn__note { animation: none; } }
 
 /* When the Final Hours main theme plays, the shared OST dock adopts the same palette. */
 .ost-dock[data-track="fh-main"] { --ost-accent: #93e8ff; --ost-accent-bright: #ffe2a9; --ost-accent-soft: rgba(147,232,255,.22); border-color: rgba(147,232,255,.36); background: linear-gradient(115deg, rgba(5,20,29,.95) 0%, rgba(8,28,39,.93) 58%, rgba(30,25,22,.93) 100%); box-shadow: 0 12px 38px rgba(0,0,0,.44), 0 0 28px rgba(147,232,255,.13), inset 0 1px 0 rgba(255,255,255,.1); }
