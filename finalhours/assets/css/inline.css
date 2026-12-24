@@ -806,7 +806,6 @@ html, body { background: #040c17; }
 @media (hover: hover) { .fh-concept:hover img { transform: scale(1.012); filter: saturate(1.02) contrast(1.02); } }
 @media (max-width: 760px) { .fh-concepts { margin-top: 26px; } .fh-concepts__tag { display: none; } .fh-concepts__grid { grid-template-columns: 1fr; } .fh-concept figcaption small { font-size: 9px; } }
 
-/* v13.8.6 — v13.8.3 made overflow-y visible for the boot/ticker overlap, but that also leaked the oversized hero background above its section (a bright band without the veil). Clip only the top; keep bottom overflow for the boot soles. */
-@media (prefers-reduced-motion: no-preference) {
-  .fh-hero__pin { -webkit-clip-path: inset(0 -100vw -100vh -100vw); clip-path: inset(0 -100vw -100vh -100vw); }
-}
+
+/* v13.8.7 — clip the oversized hero backdrop on both top and bottom; figures/boots can still overflow because they are outside this wrapper. */
+.fh-hero__backdrop { position: absolute; inset: 0; z-index: -5; overflow: hidden; pointer-events: none; }
