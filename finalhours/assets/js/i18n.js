@@ -202,8 +202,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Прототип Виктории: концепт-лист — тёмно-синие волосы, кожаная куртка, вертолёт и сцены у стены",
     "gallery.j.t": "Виктория · прототип",
     "gallery.j.d": "Тёмно-синие концы волос, кожаная куртка и следы катастрофы",
-    "theme.kicker": "Главная тема",
-    "theme.title": "Последний луч"
+    "theme.play": "Включить тему FINAL HOURS"
   },
   "en": {
     "meta.title": "Final Hours of Singularity — the making of a universe | Artur Shakirov",
@@ -407,8 +406,7 @@ window.FH_I18N = {
     "gallery.j.d": "Dark blue hair ends, a leather jacket and traces of disaster",
     "gallery.i.alt": "Artyom's concept sheet: ten hairstyle and look variations",
     "gallery.j.alt": "Victoria's prototype: a concept sheet with dark blue hair, a leather jacket, a helicopter and scenes by the wall",
-    "theme.kicker": "Main theme",
-    "theme.title": "The Last Ray"
+    "theme.play": "Play the FINAL HOURS theme"
   },
   "pl": {
     "meta.title": "Ostatnie godziny osobliwości — tworzenie wszechświata | Artur Szakirow",
@@ -612,8 +610,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Arkusz koncepcyjny prototypu Wiktorii: ciemnoniebieskie włosy, skórzana kurtka, helikopter i sceny przy ścianie",
     "gallery.j.t": "Wiktoria · prototyp",
     "gallery.j.d": "Ciemnoniebieskie końcówki włosów, skórzana kurtka i ślady katastrofy",
-    "theme.kicker": "Motyw główny",
-    "theme.title": "Ostatni promień"
+    "theme.play": "Włącz motyw FINAL HOURS"
   },
   "uk": {
     "meta.title": "Останні години сингулярності — створення всесвіту | Артур Шакіров",
@@ -817,8 +814,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Аркуш концепції прототипу Вікторії: темно-синє волосся, шкіряна куртка, гелікоптер і сцени біля стіни",
     "gallery.j.t": "Вікторія · прототип",
     "gallery.j.d": "Темно-сині кінчики волосся, шкіряна куртка і сліди катастрофи",
-    "theme.kicker": "Головна тема",
-    "theme.title": "Останній промінь"
+    "theme.play": "Увімкнути тему FINAL HOURS"
   },
   "be": {
     "meta.title": "Апошнія гадзіны сінгулярнасці — стварэнне сусвету | Артур Шакіраў",
@@ -1022,8 +1018,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Прататып канцэпцыі Вікторыі: цёмна-сінія валасы, скураная куртка, верталёт і сцэны ля сцяны",
     "gallery.j.t": "Вікторыя · прататып",
     "gallery.j.d": "Сінія кончыкі валасоў, скураная куртка і сляды катастрофы",
-    "theme.kicker": "Галоўная тэма",
-    "theme.title": "Апошні прамень"
+    "theme.play": "Уключыць тэму FINAL HOURS"
   },
   "es": {
     "meta.title": "Horas finales de la singularidad: la creación de un universo | Artur Shakirov",
@@ -1227,8 +1222,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Hoja conceptual del prototipo de Victoria: cabello azul oscuro, una chaqueta de cuero, un helicóptero y escenas junto a la pared",
     "gallery.j.t": "Victoria · prototipo",
     "gallery.j.d": "Puntas de pelo azul oscuro, una chaqueta de cuero y rastros de desastre.",
-    "theme.kicker": "Tema principal",
-    "theme.title": "El último rayo"
+    "theme.play": "Reproduce el tema de FINAL HOURS"
   },
   "de": {
     "meta.title": "Letzte Stunden der Singularität – die Entstehung eines Universums | Artur Shakirov",
@@ -1432,8 +1426,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Victorias Prototyp-Konzeptblatt: dunkelblaue Haare, eine Lederjacke, ein Hubschrauber und Szenen an der Wand",
     "gallery.j.t": "Victoria · Prototyp",
     "gallery.j.d": "Dunkelblaue Haarspitzen, eine Lederjacke und Spuren des Unheils",
-    "theme.kicker": "Hauptthema",
-    "theme.title": "Der letzte Strahl"
+    "theme.play": "Spielen Sie das FINAL HOURS-Thema"
   },
   "fr": {
     "meta.title": "Dernières heures de singularité — la création d'un univers | Artur Chakirov",
@@ -1637,8 +1630,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Fiche conceptuelle du prototype de Victoria : des cheveux bleu foncé, une veste en cuir, un hélicoptère et des scènes près du mur",
     "gallery.j.t": "Victoria · prototype",
     "gallery.j.d": "Des pointes de cheveux bleu foncé, une veste en cuir et des traces de catastrophe",
-    "theme.kicker": "Thème principal",
-    "theme.title": "Le dernier rayon"
+    "theme.play": "Jouez le thème de FINAL HOURS"
   },
   "it": {
     "meta.title": "Le ultime ore della singolarità: la creazione di un universo | Artù Shakirov",
@@ -1842,8 +1834,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Scheda concettuale del prototipo di Vittoria: capelli blu scuro, una giacca di pelle, un elicottero e scene vicino al muro",
     "gallery.j.t": "Vittoria · prototipo",
     "gallery.j.d": "Capelli blu scuro, una giacca di pelle e tracce di disastro",
-    "theme.kicker": "Tema principale",
-    "theme.title": "L'ultimo raggio"
+    "theme.play": "Riproduci il tema di FINAL HOURS"
   },
   "pt": {
     "meta.title": "Horas Finais da Singularidade — a construção de um universo | Arthur Shakirov",
@@ -2047,8 +2038,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Ficha conceitual do protótipo de Vitória: cabelo azul escuro, jaqueta de couro, helicóptero e cenas na parede",
     "gallery.j.t": "Vitória · protótipo",
     "gallery.j.d": "Cabelo azul escuro com pontas, jaqueta de couro e traços de desastre",
-    "theme.kicker": "Tema principal",
-    "theme.title": "O último raio"
+    "theme.play": "Toque o tema de FINAL HOURS"
   },
   "nl": {
     "meta.title": "Laatste uren van singulariteit – het ontstaan ​​van een universum | Artur Sjakirov",
@@ -2252,8 +2242,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Prototypeconceptblad van Victoria: donkerblauw haar, een leren jas, een helikopter en scènes aan de muur",
     "gallery.j.t": "Victoria · prototype",
     "gallery.j.d": "Donkerblauwe haarpuntjes, een leren jasje en sporen van onheil",
-    "theme.kicker": "Hoofdthema",
-    "theme.title": "De laatste straal"
+    "theme.play": "Speel het FINAL HOURS-thema"
   },
   "tr": {
     "meta.title": "Tekilliğin Son Saatleri — bir evrenin oluşumu | Artur Şakirov",
@@ -2457,8 +2446,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Victoria'nın prototip konsept sayfası: koyu mavi saç, deri ceket, helikopter ve duvardaki sahneler",
     "gallery.j.t": "Victoria · prototip",
     "gallery.j.d": "Koyu mavi saç uçları, deri ceket ve felaketin izleri",
-    "theme.kicker": "Ana tema",
-    "theme.title": "Son Işın"
+    "theme.play": "FINAL HOURS temasını çal"
   },
   "id": {
     "meta.title": "Jam-jam Terakhir Singularitas — terbentuknya alam semesta | Arthur Shakirov",
@@ -2662,8 +2650,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Lembar konsep prototipe Victoria: rambut biru tua, jaket kulit, helikopter, dan pemandangan di dinding",
     "gallery.j.t": "Victoria · prototipe",
     "gallery.j.d": "Ujung rambut biru tua, jaket kulit dan bekas bencana",
-    "theme.kicker": "Tema utama",
-    "theme.title": "Sinar terakhir"
+    "theme.play": "Mainkan tema FINAL HOURS"
   },
   "vi": {
     "meta.title": "Những giờ cuối cùng của sự kỳ dị — sự hình thành vũ trụ | Artur Shakirov",
@@ -2867,8 +2854,7 @@ window.FH_I18N = {
     "gallery.j.alt": "Tờ ý tưởng nguyên mẫu của Victoria: tóc xanh đậm, áo khoác da, máy bay trực thăng và khung cảnh bên tường",
     "gallery.j.t": "Victoria · nguyên mẫu",
     "gallery.j.d": "Đuôi tóc xanh đậm, áo khoác da và dấu vết của thảm họa",
-    "theme.kicker": "Chủ đề chính",
-    "theme.title": "Tia cuối cùng"
+    "theme.play": "Chơi chủ đề của FINAL HOURS"
   },
   "hi": {
     "meta.title": "विलक्षणता के अंतिम घंटे - एक ब्रह्मांड का निर्माण | अर्तुर शाकिरोव",
@@ -3072,8 +3058,7 @@ window.FH_I18N = {
     "gallery.j.alt": "विक्टोरिया की प्रोटोटाइप अवधारणा शीट: गहरे नीले बाल, एक चमड़े की जैकेट, एक हेलीकाप्टर और दीवार के दृश्य",
     "gallery.j.t": "विक्टोरिया · प्रोटोटाइप",
     "gallery.j.d": "गहरे नीले बालों के सिरे, एक चमड़े की जैकेट और आपदा के निशान",
-    "theme.kicker": "मुख्य थीम",
-    "theme.title": "अंतिम किरण"
+    "theme.play": "FINAL HOURS की थीम चलायें"
   },
   "ar": {
     "meta.title": "الساعات الأخيرة من التفرد – صنع الكون | أرتور شاكيروف",
@@ -3277,8 +3262,7 @@ window.FH_I18N = {
     "gallery.j.alt": "ورقة مفهوم النموذج الأولي لفيكتوريا: شعر أزرق داكن وسترة جلدية وطائرة هليكوبتر ومشاهد بجوار الحائط",
     "gallery.j.t": "فيكتوريا · النموذج الأولي",
     "gallery.j.d": "أطراف شعر زرقاء داكنة وسترة جلدية وآثار كارثة",
-    "theme.kicker": "اللحن الرئيسي",
-    "theme.title": "الشعاع الأخير"
+    "theme.play": "تشغيل لحن FINAL HOURS"
   },
   "zh": {
     "meta.title": "奇点的最后时刻——宇宙的形成 |阿图尔·沙基洛夫",
@@ -3482,8 +3466,7 @@ window.FH_I18N = {
     "gallery.j.alt": "维多利亚的原型概念表：深蓝色头发、皮夹克、直升机和墙边的场景",
     "gallery.j.t": "维多利亚 · 原型",
     "gallery.j.d": "深蓝色发尾、皮夹克和灾难的痕迹",
-    "theme.kicker": "主旋律",
-    "theme.title": "最后一道光"
+    "theme.play": "播放 FINAL HOURS 的主题曲"
   },
   "ja": {
     "meta.title": "特異点の最後の時間 — 宇宙の形成 |アルトゥール・シャキロフ",
@@ -3687,8 +3670,7 @@ window.FH_I18N = {
     "gallery.j.alt": "ビクトリアのプロトタイプ コンセプト シート: ダークブルーの髪、革のジャケット、ヘリコプター、壁際のシーン",
     "gallery.j.t": "ビクトリア · プロトタイプ",
     "gallery.j.d": "ダークブルーの毛先、革のジャケット、そして災害の痕跡",
-    "theme.kicker": "メインテーマ",
-    "theme.title": "最後の光線"
+    "theme.play": "FINAL HOURSのテーマを演奏する"
   },
   "ko": {
     "meta.title": "특이점의 마지막 시간 — 우주 만들기 | 아르투르 샤키로프",
@@ -3892,8 +3874,7 @@ window.FH_I18N = {
     "gallery.j.alt": "빅토리아의 프로토타입 컨셉 시트: 진한 파란색 머리카락, 가죽 재킷, 헬리콥터 및 벽 옆 장면",
     "gallery.j.t": "빅토리아 · 프로토타입",
     "gallery.j.d": "진한 파란색 머리 끝, 가죽 재킷과 재난의 흔적",
-    "theme.kicker": "메인 테마",
-    "theme.title": "마지막 광선"
+    "theme.play": "FINAL HOURS 테마를 틀어주세요"
   }
 };
 window.FH_TICKER = {

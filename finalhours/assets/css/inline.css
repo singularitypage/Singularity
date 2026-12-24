@@ -810,18 +810,11 @@ html, body { background: #040c17; }
 /* v13.8.7 — clip the oversized hero backdrop on both top and bottom; figures/boots can still overflow because they are outside this wrapper. */
 .fh-hero__backdrop { position: absolute; inset: 0; z-index: -5; overflow: hidden; pointer-events: none; }
 
-/* v13.8.13 — Final Hours main theme button, built on the site-standard .btn pattern (like Victoria’s theme button).
-   Palette “beam over embers”: night teal, bone, amber and ice. */
-.btn--fh-theme { --fh-theme-bone: #f3ead2; --fh-theme-ember: #ffb25e; --fh-theme-ice: #93e8ff; color: var(--fh-theme-bone); border-color: rgba(147,232,255,.45); background: radial-gradient(120% 160% at 94% 110%, rgba(255,178,94,.24), transparent 52%), linear-gradient(110deg, #061a28 0%, #0b3143 62%, #1b2830 100%); box-shadow: 0 8px 30px rgba(0,0,0,.26), 0 0 24px rgba(147,232,255,.12), inset 0 1px 0 rgba(255,255,255,.14); }
-.btn--fh-theme:hover { border-color: rgba(147,232,255,.86); box-shadow: 0 12px 38px rgba(0,0,0,.34), 0 0 28px rgba(147,232,255,.2), inset 0 1px 0 rgba(255,255,255,.18); }
-.btn--fh-theme[aria-pressed="true"] { border-color: rgba(255,178,94,.8); box-shadow: 0 10px 34px rgba(0,0,0,.32), 0 0 28px rgba(255,160,85,.22), inset 0 1px 0 rgba(255,255,255,.18); }
-.fh-theme-btn__note { color: var(--fh-theme-ember); font-size: 1.05em; line-height: 1; text-shadow: 0 0 14px rgba(255,178,94,.45); }
-.btn--fh-theme[aria-pressed="true"] .fh-theme-btn__note { animation: fh-theme-glow 1.4s ease-in-out infinite alternate; }
-.fh-theme-btn__label { display: inline; }
-.fh-theme-btn__dot { opacity: .58; }
-@keyframes fh-theme-glow { from { opacity: .65; } to { opacity: 1; text-shadow: 0 0 18px rgba(255,197,124,.65); } }
+/* v13.8.14 — the Final Hours main-theme button is the same .btn--accent pill as Victoria’s theme button.
+   The extra #fh-theme-btn hooks are gone; only the shared action-height allowance remains. */
 .finalhours-embed .fh-hero__actions { max-height: 160px; }
-@media (prefers-reduced-motion: reduce) { .btn--fh-theme[aria-pressed="true"] .fh-theme-btn__note { animation: none; } }
+/* Restore the cream accent edge from .btn--accent (the scoped .btn reset in this file otherwise makes it transparent). */
+.finalhours-embed .fh-theme-btn { border-color: rgba(255,244,208,.8); }
 
 /* When the Final Hours main theme plays, the shared OST dock adopts the same palette. */
 .ost-dock[data-track="fh-main"] { --ost-accent: #93e8ff; --ost-accent-bright: #ffe2a9; --ost-accent-soft: rgba(147,232,255,.22); border-color: rgba(147,232,255,.36); background: linear-gradient(115deg, rgba(5,20,29,.95) 0%, rgba(8,28,39,.93) 58%, rgba(30,25,22,.93) 100%); box-shadow: 0 12px 38px rgba(0,0,0,.44), 0 0 28px rgba(147,232,255,.13), inset 0 1px 0 rgba(255,255,255,.1); }
