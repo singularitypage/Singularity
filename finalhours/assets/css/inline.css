@@ -769,7 +769,8 @@ html, body { background: #040c17; }
 .fh-ruins picture, .fh-ruins img { display: block; width: 100%; height: auto; }
 .fh-ruins img { user-select: none; -webkit-user-drag: none; }
 /* v13.8.20 — 150vw ruins were only 403px tall at 390x844 and sat below the midpoint. */
-@media (max-width: 720px) { .fh-ruins { width: min(200vw, 820px); transform: translate3d(-50%, calc((1 - var(--ruin)) * 6lvh), 0) scale(calc(.94 + .06 * var(--ruin))); } }
+@media (max-width: 720px) { .fh-ruins { width: min(200vw, 820px); transform: translate3d(-50%, calc((1 - var(--ruin)) * 6lvh), 0) scale(calc(.94 + .06 * var(--ruin))); } } /* Reserve the mobile aspect ratio before lazy image decode: otherwise width/height=1802/873 causes a brief 361px→514px jump. */
+@media (max-width: 720px) { .fh-ruins img { aspect-ratio: 1266 / 873; } }
 @media (prefers-reduced-motion: reduce) { .fh-ruins { display: none !important; } }
 
 /* v13.8.0 — lift the eyebrow badge a little (desktop + mobile). */
