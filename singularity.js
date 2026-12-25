@@ -545,11 +545,21 @@
     var p = audio.play();
     if (p && p.catch) p.catch(function () { syncOST(); });
   }
+  // v13.8.16 — if the previous visit left the player at 0% (or muted), an explicit
+  // press on play must not produce a silent "playing" state. Restore a sensible 70%.
+  function ensureAudiblePlayback() {
+    if (!audio.muted && audio.volume > .05) return;
+    audio.muted = false;
+    audio.volume = .7;
+    if (ostVolume) ostVolume.value = String(audio.volume);
+    try { localStorage.setItem('singularity.volume', String(audio.volume)); } catch (e) {}
+    syncOST();
+  }
     if (ostToggle) {
       ostToggle.addEventListener('click', function () {
-        if (audio.paused) playOST(); else audio.pause();
+        if (audio.paused) { ensureAudiblePlayback(); playOST(); } else audio.pause();
       });
-      ostNext.addEventListener('click', function () { loadTrack(ostIndex + 1); playOST(); });
+      ostNext.addEventListener('click', function () { loadTrack(ostIndex + 1); ensureAudiblePlayback(); playOST(); });
       if (ostRepeat) ostRepeat.addEventListener('click', function () {
         repeatOne = !repeatOne;
         audio.loop = repeatOne;
@@ -594,7 +604,7 @@
         var idx = tracks.findIndex(function (t) { return t.id === wanted; });
         if (idx < 0) return;
         if (ostIndex === idx && !audio.paused) audio.pause();
-        else { if (ostIndex !== idx || !audio.getAttribute('src')) loadTrack(idx); playOST(); }
+        else { if (ostIndex !== idx || !audio.getAttribute('src')) loadTrack(idx); ensureAudiblePlayback(); playOST(); }
       });
     });
   }
