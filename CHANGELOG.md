@@ -34,6 +34,14 @@
 
 # История выпусков
 
+## v13.8.17 — 25 декабря 2026
+
+**Final Hours: убрана надпись «Два голоса. Одна вселенная. Много версий.»**
+
+- Удалён `<p class="fh-hero__punchline" data-i18n="hero.punchline">…</p>` из левого нижнего угла hero Final Hours.
+- Удалены CSS-правила `.fh-hero__punchline` и `::before` и оба media-упоминания (≤1100px и reduced-motion). Удалён ключ `hero.punchline` из всех 19 словарей; убраны оставшиеся без использования `--cap-in` из CSS и scroll-хореографии `inline.js`.
+- Версия v13.8.17; `finalhours/assets/css/inline.css?v=22`, `finalhours/assets/js/i18n.js?v=9`, `finalhours/assets/js/inline.js?v=11`. Скролл и остальной hero не затронуты.
+
 ## v13.8.16 — 25 декабря 2026
 
 **FINAL HOURS: кнопка темы больше не оставляет трек беззвучным.**

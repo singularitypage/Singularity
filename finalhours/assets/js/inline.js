@@ -364,7 +364,7 @@
         if (reduceMQ.matches) {
           hero.classList.remove("is-entered");
           setHeroVar("--hp", "0"); setHeroVar("--bd", "0"); setHeroVar("--ruin", "1"); setHeroVar("--boy", "1"); setHeroVar("--girl", "1");
-          setHeroVar("--cap-in", "1"); setHeroVar("--cue-out", "1");
+          setHeroVar("--cue-out", "1");
           setHeroStage(2);
         } else {
           var pinSpan = Math.max(1, hero.offsetHeight - vh);
@@ -376,7 +376,6 @@
           setHeroVar("--boy", smoothstep(.30, .60, hp).toFixed(4));
           setHeroVar("--girl", smoothstep(.50, .80, hp).toFixed(4));
           setHeroVar("--cue-out", cueOut.toFixed(4));
-          setHeroVar("--cap-in", smoothstep(.78, .96, hp).toFixed(4));
           hero.classList.toggle("is-entered", hp >= .14);
           if (heroCue) heroCue.style.pointerEvents = cueOut > .85 ? "none" : "";
           setHeroStage(hp < .30 ? 0 : hp < .50 ? 1 : 2);
