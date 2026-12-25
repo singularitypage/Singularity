@@ -367,7 +367,11 @@
           setHeroVar("--cue-out", "1");
           setHeroStage(2);
         } else {
-          var pinSpan = Math.max(1, hero.offsetHeight - vh);
+          // v13.8.18 — on mobile, window.innerHeight changes with the address bar (URL bar), while the
+          // sticky pin is a fixed 100svh. Using innerHeight made --hp (and --bd/--girl filters) shrink
+          // on the way down and snap back on the way up. Derive the span from the pinned element.
+          var pinH = heroPin ? heroPin.offsetHeight : vh;
+          var pinSpan = Math.max(1, hero.offsetHeight - pinH);
           var hp = clamp(-heroRect.top / pinSpan);
           var cueOut = smoothstep(.02, .13, hp);
           setHeroVar("--hp", hp.toFixed(4));
