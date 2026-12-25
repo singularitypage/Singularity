@@ -34,6 +34,15 @@
 
 # История выпусков
 
+## v13.8.15 — 25 декабря 2026
+
+**SEO: поисковики и соцсети получают полную карточку сайта.**
+
+- В `<head>` добавлены canonical, hreflang `ru`/`x-default`, robots-мета для Google/Bing/Yandex (`index, follow, max-image-preview:large`), автор, keywords, application-name, manifest и иконки. Open Graph: 31 тег, 18 `og:locale:alternate`, обложка 1200×630 `assets/seo/singularity-og.jpg` с alt и размерами. Twitter/X — `summary_large_image` (6 тегов).
+- JSON-LD `@graph` (13 узлов): WebSite (inLanguage — все 19 языков), WebPage с шестью `WebPagePart`-секциями, ImageObject, Person «Артур Шакиров», BookSeries, 7 книг (включая первую часть со ссылками ЛитРес/Ozon/Amazon и Final Hours of Singularity) и CreativeWork «За гранью».
+- Созданы `robots.txt` (Allow, Sitemap, Yandex Clean-param, Host), `sitemap.xml` (главная с двумя image:image + classic), `site.webmanifest`, PNG 32/192/512, `favicon.ico`, `favicon.svg`, apple-touch-icon 180 и ключ IndexNow `*.txt`.
+- Версия v13.8.15; `data-site-version` и футер. Визуальный слой не менялся; локальная Chrome-проверка — без ошибок, все обнаруженные ресурсы 200.
+
 ## v13.8.14 — 24 декабря 2026
 
 **Final Hours: кнопка главной темы — в стиле кнопки темы Виктории.**

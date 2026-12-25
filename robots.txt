@@ -1,0 +1,12 @@
+# singularityofficial.ru — robots.txt
+# Google, Yandex, Bing and other standards-compliant search crawlers are welcome.
+
+User-agent: *
+Allow: /
+
+# Yandex: ignore marketing parameters so they don't create duplicates.
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&utm_referrer&fbclid&yclid /
+# Yandex host directive (harmless for other crawlers).
+Host: singularityofficial.ru
+
+Sitemap: https://singularityofficial.ru/sitemap.xml

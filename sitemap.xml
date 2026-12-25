@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://singularityofficial.ru/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://singularityofficial.ru/assets/seo/singularity-og.jpg</image:loc>
+      <image:title>Сингулярность — вселенная историй. Официальный сайт Артура Шакирова</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://singularityofficial.ru/assets/singularity_viktor.png</image:loc>
+      <image:title>Сингулярность — ключевой арт</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://singularityofficial.ru/classic/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
