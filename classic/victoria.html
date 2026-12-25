@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Виктория</title>
 <link href="style.css" rel="stylesheet"/>
-<link href="assets/sin_victoria_logo.png" rel="icon" type="image/png"/>
+<link rel="icon" type="image/png" href="/assets/seo/favicon-32.png">
 <style>
 body { background-color: #000; color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; position: relative; z-index: 0; overflow: hidden; }
 .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a001f; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; transition: opacity 1.8s ease; }
@@ -154,6 +155,7 @@ body { background-color: #000; color: white; font-family: 'Segoe UI', sans-serif
 </style>
 <link rel="stylesheet" href="classic-switch.css?v=2">
 <script src="classic-switch.js?v=2"></script>
+  <link rel="stylesheet" href="classic-polish.css?v=13.8.19">
 </head>
 <body class="preload">
 
@@ -205,7 +207,7 @@ foxy ';. ;/ '-. ____
 <!-- Основное содержание -->
 <div id="main-content" style="display:none;">
   <video class="background-video" autoplay loop muted playsinline>
-    <source src="assets/victoria_intro.mp4" type="video/mp4">
+    <source src="../assets/victoria_intro-optimized.mp4" type="video/mp4">
   </video>
   <div class="glitch-overlay"></div>
   <div class="film-overlay"></div>
@@ -213,11 +215,7 @@ foxy ';. ;/ '-. ____
   <div class="content-wrapper">
     <div class="top-tabs">
 <a class="tab classic-return-tab" href="../?edition=modern" data-classic-return><span>Новая версия</span></a>
-      <div class="headline">
-        <img alt="Виктория" class="fade-in fade-delay-1" src="assets/sin_victoria_logo.png" style="height: 320px; display: block; margin: 0 auto;"/>
-        <div class="part-label fade-in fade-delay-custom">─── Виктория ───</div>
-		<div class="part-label fade-in fade-delay-custom">─── В РАЗРАБОТКЕ ───</div>
-      </div>
+
       <div class="tab" onclick="location.href='index.html'">Сингулярность</div>
       <div class="tab" onclick="location.href='anya.html'">Сингулярность: Аня</div>
       <div class="tab" onclick="location.href='darya.html'">Сингулярность: Дарья</div>
@@ -227,6 +225,11 @@ foxy ';. ;/ '-. ____
       <div class="tab" onclick="location.href='contacts.html'">КОНТАКТЫ</div>
       <div class="tab" onclick="location.href='terms.html'">УСЛОВИЯ ИСПОЛЬЗОВАНИЯ</div>
     </div>
+<div class="headline">
+        <img alt="Виктория" class="fade-in fade-delay-1" src="assets/opt/sin_victoria_logo.webp" style="height: 320px; display: block; margin: 0 auto;"/>
+        <div class="part-label fade-in fade-delay-custom">─── Виктория ───</div>
+		<div class="part-label fade-in fade-delay-custom">─── В РАЗРАБОТКЕ ───</div>
+      </div>
 
     <div class="overlay">
       <p class="subtitle" id="cyber-text"></p>
@@ -258,8 +261,8 @@ foxy ';. ;/ '-. ____
 </div>
 
 <!-- Звуки -->
-<audio id="load-sound" preload="auto"><source src="assets/loading-sound.wav" type="audio/wav"></audio>
-<audio id="bg-music" loop><source src="assets/victoria_intro_music.mp3" type="audio/mpeg"></audio>
+<audio id="load-sound" preload="none"><source src="assets/loading-sound.wav" type="audio/wav"></audio>
+<audio id="bg-music" loop preload="none"><source src="assets/victoria_intro_music.mp3" type="audio/mpeg"></audio>
 
 <script>
 // === ЦИФРЫ ПО БОКАМ ===
@@ -325,9 +328,9 @@ launchBtn.addEventListener('click', async () => {
         setTimeout(() => {
           loader.style.display = 'none';
           mainContent.style.display = 'block';
-          if (bgMusic) { 
-            bgMusic.volume = 0.2; 
-            bgMusic.play().catch(() => {}); 
+          if (bgMusic) {
+            bgMusic.volume = 0.2;
+            bgMusic.play().catch(() => {});
             volumeSlider.value = 0.2;
             playPauseBtn.textContent = '❚❚';
           }
@@ -419,5 +422,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 </script>
+  <script src="classic-polish.js?v=13.8.19"></script>
 </body>
 </html>

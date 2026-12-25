@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Сингулярность: За гранью</title>
 <link href="style.css" rel="stylesheet"/>
-<link href="assets/singularity_logo2.png" rel="icon" type="image/png"/>
+<link rel="icon" type="image/png" href="/assets/seo/favicon-32.png">
 <style>
     body {
       background-color: #000;
@@ -22,7 +23,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: url("assets/Syninto.gif") no-repeat center center / cover;
+      background: radial-gradient(ellipse at 50% 35%, #0a2130 0%, #020711 70%) center / cover no-repeat;
       opacity: 0;
       animation: fadeIn 3s ease forwards;
       z-index: -1;
@@ -153,21 +154,17 @@
 </style>
 <link rel="stylesheet" href="classic-switch.css?v=2">
 <script src="classic-switch.js?v=2"></script>
+  <link rel="stylesheet" href="classic-polish.css?v=13.8.19">
 </head>
 <body class="preload">
-<video id="bg-video" autoplay loop muted playsinline>
-    <source src="assets/syngame_trailer.mp4" type="video/mp4">
-</video>
+<video id="bg-video" muted loop playsinline preload="none" poster="assets/opt/syngame-poster.webp" data-src="../assets/syngame_trailer-optimized-v2.mp4" aria-hidden="true"></video>
 <div class="glitch-noise"></div>
 <div class="digits-sidebar left"></div>
 <div class="digits-sidebar right"></div>
 
 <div class="top-tabs">
 <a class="tab classic-return-tab" href="../?edition=modern" data-classic-return><span>Новая версия</span></a>
-  <div class="headline">
-    <img alt="Сингулярность" class="fade-in fade-delay-1" src="assets/singularity_logo.gif" style="height: 130px;"/>
-    <div class="part-label fade-in fade-delay-2">─── За гранью ───</div>
-  </div>
+
   <div class="tab" onclick="location.href='index.html'">Сингулярность</div>
   <div class="tab" onclick="location.href='anya.html'">Сингулярность: Аня</div>
   <div class="tab" onclick="location.href='darya.html'">Сингулярность: Дарья</div>
@@ -177,6 +174,10 @@
   <div class="tab" onclick="location.href='contacts.html'">КОНТАКТЫ</div>
   <div class="tab" onclick="location.href='terms.html'" title="Условия использования">УСЛОВИЯ ИСПОЛЬЗОВАНИЯ</div>
 </div>
+<div class="headline">
+    <img alt="Сингулярность" class="fade-in fade-delay-1" src="assets/singularity_logo.gif" style="height: 130px;"/>
+    <div class="part-label fade-in fade-delay-2">─── За гранью ───</div>
+  </div>
 
 <div class="overlay">
   <div class="part-label fade-in fade-delay-3">В разработке</div>
@@ -186,8 +187,8 @@
   <p><strong>«Сингулярность: За гранью»</strong> — это будущий проект, основанный на романе <em>«Сингулярность: Часть Первая»</em> и его мидквелах. Мы создаём интерактивную визуальную новеллу, в которой игрок не просто делает выбор — он проживает его последствия. Это не история о победе. Это история о понимании, боли и пути, который нужно пройти до конца — несмотря ни на что.</p>
   <p style="margin-top: 30px; font-weight: bold;">Выход будет осуществлен на</p>
   <div class="platform-icons">
-    <img alt="Steam" src="assets/steam.png"/>
-    <img alt="RenPy" src="assets/renpy.png"/>
+    <img alt="Steam" src="assets/opt/steam.webp"/>
+    <img alt="RenPy" src="assets/opt/renpy.webp"/>
   </div>
 </div>
 
@@ -278,7 +279,7 @@
 <script>
 // Атмосферные сниппеты кода для боковых панелей
 const codeSnippets = [
-  "0x7FFF8C10AA32", "void main() {", " init_system();", " if (error) {", " abort_sync();", 
+  "0x7FFF8C10AA32", "void main() {", " init_system();", " if (error) {", " abort_sync();",
   " }", "MOV EAX, CR0", "PUSH EBP", "MOV EBP, ESP", "kernel.init()", "await connect();",
   "ptr->sync_data();", "while(true) {", " listen_port();", "}", "0x00FF8C12A3B9",
   "s.read(buffer);", "SUB ESP, 0x40", "XOR EAX, EAX", "INT 0x80", "cmp ecx, edx",
@@ -382,5 +383,6 @@ window.addEventListener('wheel', function (event) {
   }
 }, { passive: true });
 </script>
+  <script src="classic-polish.js?v=13.8.19"></script>
 </body>
 </html>
