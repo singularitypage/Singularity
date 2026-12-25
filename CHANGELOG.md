@@ -42,6 +42,8 @@
 - JSON-LD `@graph` (13 узлов): WebSite (inLanguage — все 19 языков), WebPage с шестью `WebPagePart`-секциями, ImageObject, Person «Артур Шакиров», BookSeries, 7 книг (включая первую часть со ссылками ЛитРес/Ozon/Amazon и Final Hours of Singularity) и CreativeWork «За гранью».
 - Созданы `robots.txt` (Allow, Sitemap, Yandex Clean-param, Host), `sitemap.xml` (главная с двумя image:image + classic), `site.webmanifest`, PNG 32/192/512, `favicon.ico`, `favicon.svg`, apple-touch-icon 180 и ключ IndexNow `*.txt`.
 - Версия v13.8.15; `data-site-version` и футер. Визуальный слой не менялся; локальная Chrome-проверка — без ошибок, все обнаруженные ресурсы 200.
+- Nginx: для `/site.webmanifest` добавлен MIME `application/manifest+json` и gzip; `nginx -t` + reload. Chrome `Page.getAppManifest`: errors `[]`, installability — без ошибок.
+- IndexNow: ключ `dc4a19af1975e8f47829f90e9b822bb9.txt` в корне; главная отправлена (global 202 Accepted, Yandex 202 success, Bing 200).
 
 ## v13.8.14 — 24 декабря 2026
 
