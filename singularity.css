@@ -3301,3 +3301,55 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; transform-origin: top left; }
 /* v13.8.0 — Victoria heading in neon, Victor heading stays white (desktop + mobile). */
 .chapter--victoria .chapter-title { color: #ff82e7; text-shadow: 0 0 28px rgba(255,75,220,.62), 0 0 78px rgba(160,68,255,.42), 0 10px 40px rgba(0,0,0,.46); }
 .victor-title-name { color: #fff; }
+
+/* v13.8.23 — language trigger: only the planet at rest; label and chevron slide out on hover/focus/open. */
+.lang-trigger {
+  min-width: 38px; max-width: 38px; justify-content: center;
+  padding-left: 0; padding-right: 0; gap: 0; overflow: hidden;
+  transition: max-width .32s cubic-bezier(.22,1,.36,1), padding-left .32s cubic-bezier(.22,1,.36,1), padding-right .32s cubic-bezier(.22,1,.36,1), gap .32s cubic-bezier(.22,1,.36,1), border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.lang-trigger-label { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transform: translateX(-5px); pointer-events: none; transition: max-width .32s cubic-bezier(.22,1,.36,1), opacity .18s ease, transform .32s cubic-bezier(.22,1,.36,1); }
+.lang-trigger-chevron { max-width: 0; opacity: 0; margin-left: 0; transition: max-width .22s ease, opacity .18s ease, margin-left .22s ease, transform .2s ease; }
+
+.lang-trigger:focus-visible,
+.lang-picker.is-open .lang-trigger { max-width: 260px; justify-content: flex-start; gap: 8px; padding-left: 11px; padding-right: 12px; }
+.lang-trigger:focus-visible .lang-trigger-label,
+.lang-picker.is-open .lang-trigger-label { max-width: 180px; opacity: 1; transform: none; }
+.lang-trigger:focus-visible .lang-trigger-chevron,
+.lang-picker.is-open .lang-trigger-chevron { max-width: 7px; opacity: 1; margin-left: 1px; }
+
+@media (hover: hover) {
+  .lang-trigger:hover { max-width: 260px; justify-content: flex-start; gap: 8px; padding-left: 11px; padding-right: 12px; }
+  .lang-trigger:hover .lang-trigger-label { max-width: 180px; opacity: 1; transform: none; }
+  .lang-trigger:hover .lang-trigger-chevron { max-width: 7px; opacity: 1; margin-left: 1px; }
+}
+@media (min-width: 1121px) and (max-width: 1320px) {
+  .lang-trigger:focus-visible, .lang-picker.is-open .lang-trigger { gap: 6px; padding-left: 9px; padding-right: 10px; }
+}
+@media (hover: hover) and (min-width: 1121px) and (max-width: 1320px) {
+  .lang-trigger:hover { gap: 6px; padding-left: 9px; padding-right: 10px; }
+}
+@media (max-width: 720px) {
+  .lang-trigger { min-width: 37px; max-width: 37px; }
+  .lang-trigger:focus-visible, .lang-picker.is-open .lang-trigger { max-width: 230px; gap: 6px; padding-left: 9px; padding-right: 10px; }
+  .lang-trigger:focus-visible .lang-trigger-label, .lang-picker.is-open .lang-trigger-label { max-width: 108px; }
+}
+@media (hover: hover) and (max-width: 720px) {
+  .lang-trigger:hover { max-width: 230px; gap: 6px; padding-left: 9px; padding-right: 10px; }
+  .lang-trigger:hover .lang-trigger-label { max-width: 108px; }
+}
+@media (max-width: 380px) {
+  .lang-trigger:focus-visible, .lang-picker.is-open .lang-trigger { gap: 5px; padding-left: 8px; padding-right: 8px; }
+}
+@media (hover: hover) and (max-width: 380px) {
+  .lang-trigger:hover { gap: 5px; padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 335px) {
+  .lang-trigger:focus-visible .lang-trigger-label, .lang-picker.is-open .lang-trigger-label { max-width: 86px; }
+}
+@media (hover: hover) and (max-width: 335px) {
+  .lang-trigger:hover .lang-trigger-label { max-width: 86px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-trigger, .lang-trigger-label, .lang-trigger-chevron { transition: none !important; }
+}
