@@ -815,7 +815,7 @@
     chaos = true;
     chaosReturning = false;
     chaosReturn = null;
-    root.classList.remove('is-rewinding');
+    root.classList.remove('is-rewinding', 'gun-home');
     root.classList.add('hand-mode');
     gunSound('equip');
     if (portalEl) portalEl.classList.remove('is-pulling');
@@ -846,9 +846,10 @@
     if (cursorEl) {
       cursorEl.classList.remove('is-grabbing');
       cursorEl.style.removeProperty('transform');
+      cursorEl.style.removeProperty('opacity');
     }
     if (portalEl) portalEl.classList.remove('is-pulling');
-    root.classList.remove('hand-mode', 'is-rewinding');
+    root.classList.remove('hand-mode', 'is-rewinding', 'gun-home');
     if (handButton) handButton.setAttribute('aria-pressed', 'false');
     if (resetButton) resetButton.disabled = true;
     stopGunSounds();
@@ -1015,11 +1016,13 @@
     var now = performance.now();
     stopGunSounds();
     gunSound('gaussOff');
+    var gaussTrack = gunChannel('gaussOff');
     // Decoded length is 3.668 s. HTMLAudio.duration can briefly report an
     // incomplete estimate while the Vorbis stream is still loading, so use
     // the measured value for reliable sync.
     var gaussMs = 3668;
     var returnMs = reduced ? 220 : Math.round(gaussMs * .955);
+    var elementStartMs = reduced ? 0 : 2000;
     var maxDur = 0;
     chaosBodies.forEach(function (b, index) {
       if (b.el.getAnimations) b.el.getAnimations().forEach(function (a) { try { a.cancel(); } catch (e) {} });
@@ -1029,7 +1032,7 @@
       b.absorbing = false;
       b.absorbed = false;
       var distance = Math.hypot(target.left - sx, target.top - sy);
-      var delay = reduced ? 0 : Math.min(110, index * 16);
+      var delay = reduced ? 0 : elementStartMs + Math.min(110, index * 16);
       var dur = reduced ? 220 : Math.max(1, returnMs - delay);
       b.rewind = {
         sx: sx, sy: sy, sa: sa, ss: ss,
@@ -1061,23 +1064,30 @@
           tx: mx + (hr.left + hr.width * .5 - (cr.left + cr.width * .5)),
           ty: my + (hr.top + hr.height * .5 - (cr.top + cr.height * .5)),
           scale: Math.max(.3, Math.min(1, hr.width / cr.width)),
-          dur: reduced ? 220 : returnMs
+          dur: reduced ? 220 : 300
         };
         maxDur = Math.max(maxDur, cur.dur);
       }
     }
-    chaosReturn = { started: now, maxDur: maxDur, restoreFocus: !!restoreFocus, reduced: reduced, cursor: cur, finishAt: now + (reduced ? 220 : gaussMs), celebrated: false };
+    chaosReturn = { started: now, maxDur: maxDur, restoreFocus: !!restoreFocus, reduced: reduced, cursor: cur, gauss: gaussTrack, audioOffset: null, finishAt: reduced ? 220 : gaussMs, celebrated: false, gunHome: false };
     chaosLast = now;
   }
 
   function stepChaosReturn(now) {
     var ret = chaosReturn;
     if (!ret) return;
+    var elapsed = now - ret.started;
+    if (ret.audioOffset === null && ret.gauss && ret.gauss.currentTime > 0) {
+      // Align to the actual audio clock instead of the click time: playback
+      // starts a little later than the button press.
+      ret.audioOffset = Math.max(0, elapsed - ret.gauss.currentTime * 1000);
+    }
+    var clock = elapsed - (ret.audioOffset || 0);
     var allDone = true;
     for (var i = 0; i < chaosBodies.length; i++) {
       var b = chaosBodies[i], rw = b.rewind;
       if (!rw) continue;
-      var t = clamp((now - ret.started - rw.delay) / rw.dur, 0, 1);
+      var t = clamp((clock - rw.delay) / rw.dur, 0, 1);
       if (t < 1) allDone = false;
       var u = easeReturn(t);
       var bell = Math.sin(Math.PI * t);
@@ -1107,7 +1117,7 @@
     }
 
     if (ret.cursor && cursorEl) {
-      var ct = clamp((now - ret.started) / ret.cursor.dur, 0, 1);
+      var ct = clamp(elapsed / ret.cursor.dur, 0, 1);
       if (ct < 1) allDone = false;
       var cu = easeReturn(ct), cb = Math.sin(Math.PI * ct);
       var cx = ret.cursor.sx + (ret.cursor.tx - ret.cursor.sx) * cu;
@@ -1115,6 +1125,14 @@
       var cs = 1 + (ret.cursor.scale - 1) * cu;
       var ca = ret.reduced ? 0 : -11 * cb;
       cursorEl.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0) scale(' + cs.toFixed(3) + ') rotate(' + ca.toFixed(2) + 'deg)';
+      if (ct >= 1 && !ret.gunHome) {
+        ret.gunHome = true;
+        cursorEl.style.opacity = '0';
+        root.classList.add('gun-home');
+        if (handButton && handButton.animate) {
+          try { handButton.animate([{ filter: 'brightness(1.85)' }, { filter: 'brightness(1)' }], { duration: 420, easing: 'ease-out' }); } catch (e) {}
+        }
+      }
     }
 
     if (allDone) {
@@ -1123,7 +1141,7 @@
         if (!ret.reduced) spawnReturnFlash();
       }
       // Let gauss_off.ogg finish its short tail instead of cutting it off.
-      if (now >= ret.finishAt) restoreChaosState(ret.restoreFocus);
+      if (clock >= ret.finishAt) restoreChaosState(ret.restoreFocus);
     }
   }
 

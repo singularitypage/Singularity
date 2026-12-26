@@ -3438,3 +3438,7 @@ html.is-rewinding .chaos-reset>span:first-child{display:inline-block;animation:c
   .chaos-portal__spark{display:none;}
   html.is-rewinding .chaos-reset,html.is-rewinding .chaos-reset>span:first-child{animation:none;}
 }
+
+/* v13.16.0 · the gun returns at once: original icon lights up, portal folds away. */
+.hand-mode.is-rewinding.gun-home .chaos-portal{opacity:0;transform:translateY(-50%) scale(.26) rotate(-28deg);}
+.hand-mode.is-rewinding.gun-home .parallax-frame .magic-hand{opacity:1;filter:saturate(1);}
