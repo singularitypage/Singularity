@@ -742,6 +742,7 @@
     press:   { src: 'assets/gravity-gun/physcannon_drop.wav?v=2',        volume: .06 },
     grab:    { src: 'assets/gravity-gun/physcannon_claws_close.wav?v=2', volume: .11 },
     release: { src: 'assets/gravity-gun/physcannon_claws_open.wav?v=2',  volume: .07 },
+    gaussOff:{ src: 'assets/gravity-gun/gauss_off.ogg?v=1',              volume: .16 },
     suck1:   { src: 'assets/gravity-gun/portal_suck_1.wav?v=1',         volume: .13 },
     suck2:   { src: 'assets/gravity-gun/portal_suck_2.wav?v=1',         volume: .12 }
   };
@@ -990,9 +991,11 @@
     return f;
   }
 
+  // gauss_off.ogg is 3.668 s and peaks around 3.45 s. Its envelope rises
+  // steadily, so the return follows a matching accelerating curve.
   function easeReturn(t) {
     t = clamp(t, 0, 1);
-    return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    return Math.pow(t, 1.55);
   }
 
   function returnChaos(restoreFocus) {
@@ -1010,6 +1013,13 @@
 
     var reduced = prefersCalm();
     var now = performance.now();
+    stopGunSounds();
+    gunSound('gaussOff');
+    // Decoded length is 3.668 s. HTMLAudio.duration can briefly report an
+    // incomplete estimate while the Vorbis stream is still loading, so use
+    // the measured value for reliable sync.
+    var gaussMs = 3668;
+    var returnMs = reduced ? 220 : Math.round(gaussMs * .955);
     var maxDur = 0;
     chaosBodies.forEach(function (b, index) {
       if (b.el.getAnimations) b.el.getAnimations().forEach(function (a) { try { a.cancel(); } catch (e) {} });
@@ -1019,15 +1029,16 @@
       b.absorbing = false;
       b.absorbed = false;
       var distance = Math.hypot(target.left - sx, target.top - sy);
-      var dur = reduced ? 220 : Math.max(760, Math.min(1180, 740 + distance * .24));
-      var delay = reduced ? 0 : Math.min(130, index * 18);
+      var delay = reduced ? 0 : Math.min(110, index * 16);
+      var dur = reduced ? 220 : Math.max(1, returnMs - delay);
       b.rewind = {
         sx: sx, sy: sy, sa: sa, ss: ss,
         tx: target.left, ty: target.top, ta: b.a0,
         dur: dur, delay: delay,
         sign: index % 2 ? -1 : 1,
         dist: distance, wasAbsorbed: wasAbsorbed,
-        arrived: false, nextEmber: now + 20 + index * 11
+        arrived: false, nextEmber: now + 70 + index * 24,
+        emberGap: reduced ? 0 : Math.max(80, dur / 24)
       };
       b.scale = ss;
       b.el.classList.add('is-rewinding');
@@ -1050,12 +1061,12 @@
           tx: mx + (hr.left + hr.width * .5 - (cr.left + cr.width * .5)),
           ty: my + (hr.top + hr.height * .5 - (cr.top + cr.height * .5)),
           scale: Math.max(.3, Math.min(1, hr.width / cr.width)),
-          dur: reduced ? 220 : 760
+          dur: reduced ? 220 : returnMs
         };
         maxDur = Math.max(maxDur, cur.dur);
       }
     }
-    chaosReturn = { started: now, maxDur: maxDur, restoreFocus: !!restoreFocus, reduced: reduced, cursor: cur };
+    chaosReturn = { started: now, maxDur: maxDur, restoreFocus: !!restoreFocus, reduced: reduced, cursor: cur, finishAt: now + (reduced ? 220 : gaussMs), celebrated: false };
     chaosLast = now;
   }
 
@@ -1090,7 +1101,7 @@
         if (!ret.reduced) spawnReturnRing(rw.tx + b.w * .5, rw.ty + b.h * .5, rw.wasAbsorbed);
       }
       if (!ret.reduced && t > .06 && t < .92 && now >= rw.nextEmber) {
-        rw.nextEmber = now + 44;
+        rw.nextEmber = now + rw.emberGap;
         spawnReturnEmber(x + b.w * .5, y + b.h * .5, 1);
       }
     }
@@ -1107,8 +1118,12 @@
     }
 
     if (allDone) {
-      if (!ret.reduced) spawnReturnFlash();
-      restoreChaosState(ret.restoreFocus);
+      if (!ret.celebrated) {
+        ret.celebrated = true;
+        if (!ret.reduced) spawnReturnFlash();
+      }
+      // Let gauss_off.ogg finish its short tail instead of cutting it off.
+      if (now >= ret.finishAt) restoreChaosState(ret.restoreFocus);
     }
   }
 
