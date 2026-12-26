@@ -56,3 +56,15 @@
 @keyframes ny-letter-art-aura{from{opacity:.55}to{opacity:.95}}
 @media(max-width:820px){.ny-letter__art img{height:clamp(300px,110vw,520px);object-fit:cover;object-position:50% 27%;filter:saturate(.95) contrast(1.04) brightness(.78)}}
 @media(prefers-reduced-motion:reduce){.ny-letter__art img,.ny-letter__art::after{animation:none}}
+
+
+/* v13.16.1 — soften the hard bottom edge: the dark author letter now dissolves into the warm Universe section. */
+#universe::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: clamp(64px, 10vw, 160px);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #040812 0%, rgba(4,8,18,.88) 22%, rgba(4,8,18,.52) 52%, rgba(4,8,18,.16) 80%, rgba(4,8,18,0) 100%);
+}
