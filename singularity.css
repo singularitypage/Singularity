@@ -3396,3 +3396,44 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; transform-origin: top left; }
 .site-head .era-switch__icon { flex-basis: 18px; width: 18px; height: 18px; stroke: #ffe4a3; }
 .lang-trigger:hover .lang-planet, .lang-trigger:focus-visible .lang-planet, .lang-picker.is-open .lang-trigger .lang-planet,
 .era-switch:hover .era-switch__icon, .era-switch:focus-visible .era-switch__icon { color: #fff0bd; stroke: #fff0bd; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v13.13.0 · Gravity Gun of Time — return flow and time portal
+   The mini singularity opens while the gun is drawn. Thrown objects are
+   pulled inside when they stray too close; the rewind button pulls every
+   stolen element home and the gun flies back to its original place.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.chaos-portal{--portal-size:clamp(108px,8.8vw,134px);position:fixed;right:clamp(22px,4vw,54px);bottom:clamp(28px,6vh,64px);width:var(--portal-size);height:var(--portal-size);z-index:6100;pointer-events:none;opacity:0;visibility:hidden;isolation:isolate;transform:scale(.35) rotate(-45deg);transform-origin:50% 50%;transition:opacity .36s ease,transform .58s cubic-bezier(.18,.85,.25,1);filter:drop-shadow(0 0 24px rgba(255,116,40,.24));}
+.hand-mode .chaos-portal{opacity:1;visibility:visible;transform:none;}
+.chaos-portal__halo{position:absolute;inset:-26%;border-radius:50%;background:radial-gradient(circle,rgba(255,173,77,.32) 0%,rgba(255,85,28,.2) 34%,rgba(255,100,30,.07) 52%,transparent 71%);filter:blur(6px);animation:chaos-portal-breathe 2.8s ease-in-out infinite alternate;}
+.chaos-portal__ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#fff7d1 0deg,#ffb14e 38deg,#d94313 80deg,#47120e 122deg,#ff741f 162deg,#ffd887 205deg,#a72b0b 244deg,#ffb54f 286deg,#fff6c8 326deg,#ff7826 346deg,#fff7d1 360deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 46%,#000 50% 67%,transparent 72% 100%);mask:radial-gradient(circle at 50% 50%,transparent 0 46%,#000 50% 67%,transparent 72% 100%);animation:chaos-portal-spin 6.8s linear infinite;filter:drop-shadow(0 0 9px rgba(255,119,39,.68));}
+.chaos-portal__ring--inner{inset:14%;background:conic-gradient(from 70deg,transparent 0 8%,#ffb85b 12%,#6f1d0b 24%,#ffd58a 39%,#ff671e 51%,transparent 68%,#ffb15a 84%,transparent 100%);-webkit-mask:radial-gradient(circle,transparent 0 37%,#000 42% 62%,transparent 68% 100%);mask:radial-gradient(circle,transparent 0 37%,#000 42% 62%,transparent 68% 100%);animation-duration:4.2s;animation-direction:reverse;opacity:.9;filter:drop-shadow(0 0 5px rgba(255,163,70,.6));}
+.chaos-portal__core{position:absolute;inset:25%;border-radius:50%;background:radial-gradient(circle at 50% 48%,#010103 0 28%,#110605 46%,#5b1709 64%,#ce5018 76%,rgba(255,148,55,.45) 86%,transparent 93%);box-shadow:inset 0 0 26px #000,0 0 24px rgba(255,91,27,.5);animation:chaos-portal-core 2.2s ease-in-out infinite alternate;}
+.chaos-portal::after{content:"";position:absolute;inset:37%;border-radius:50%;border:1px solid rgba(255,225,166,.28);box-shadow:0 0 18px rgba(255,125,52,.45);animation:chaos-portal-core 1.6s ease-in-out infinite alternate-reverse;}
+.chaos-portal__spark{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#ffe5a1;box-shadow:0 0 9px #ff9440,0 0 17px rgba(255,90,27,.55);opacity:0;pointer-events:none;animation:chaos-portal-fall 1.9s cubic-bezier(.35,.05,.75,.6) infinite;}
+.chaos-portal__spark--1{--a:26deg;--r:calc(var(--portal-size) * .57);animation-delay:-.2s;}
+.chaos-portal__spark--2{--a:128deg;--r:calc(var(--portal-size) * .52);animation-delay:-.7s;}
+.chaos-portal__spark--3{--a:224deg;--r:calc(var(--portal-size) * .59);animation-delay:-1.15s;}
+.chaos-portal__spark--4{--a:308deg;--r:calc(var(--portal-size) * .49);animation-delay:-1.5s;}
+.chaos-portal.is-pulling .chaos-portal__halo{animation-duration:.85s;opacity:1;}
+.chaos-portal.is-pulling .chaos-portal__ring{filter:drop-shadow(0 0 19px rgba(255,160,66,.98));}
+.chaos-portal.is-pulling .chaos-portal__spark{animation-duration:1.05s;}
+@keyframes chaos-portal-breathe{from{opacity:.62;transform:scale(.94);}to{opacity:1;transform:scale(1.08);}}
+@keyframes chaos-portal-spin{to{transform:rotate(360deg);}}
+@keyframes chaos-portal-core{from{opacity:.76;transform:scale(.93);}to{opacity:1;transform:scale(1.08);}}
+@keyframes chaos-portal-fall{0%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(1);}18%{opacity:.92;}100%{opacity:0;transform:rotate(calc(var(--a) + 150deg)) translateX(.08rem) scale(.15);}}
+
+.chaos-return-ember{position:fixed;z-index:2600;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff3bd 0 20%,#ffae52 52%,rgba(255,102,33,0) 76%);box-shadow:0 0 10px rgba(255,142,64,.85);will-change:transform,opacity;}
+.chaos-return-ring{position:fixed;z-index:2400;width:42px;height:42px;border:2px solid rgba(255,214,133,.9);border-radius:50%;pointer-events:none;box-shadow:0 0 26px rgba(255,151,63,.55),inset 0 0 22px rgba(255,154,64,.2);will-change:transform,opacity;}
+.chaos-return-flash{position:fixed;inset:0;z-index:6500;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 50% 52%,rgba(255,246,199,.8) 0%,rgba(255,183,89,.34) 25%,rgba(255,103,32,.13) 42%,transparent 64%);will-change:opacity;}
+.physics-body.is-rewinding{will-change:transform,filter,opacity;}
+html.is-rewinding .chaos-reset{opacity:.72;pointer-events:none;animation:chaos-reset-pulse 1s ease-in-out infinite alternate;}
+html.is-rewinding .chaos-reset>span:first-child{display:inline-block;animation:chaos-reset-spin .85s linear infinite;}
+@keyframes chaos-reset-spin{to{transform:rotate(-360deg);}}
+@keyframes chaos-reset-pulse{from{box-shadow:0 8px 30px rgba(255,178,71,.24);}to{box-shadow:0 8px 42px rgba(255,196,105,.65);}}
+@media(prefers-reduced-motion:reduce){
+  .chaos-portal,.chaos-portal *{animation:none!important;transition:none!important;}
+  .chaos-portal__spark{display:none;}
+  html.is-rewinding .chaos-reset,html.is-rewinding .chaos-reset>span:first-child{animation:none;}
+}

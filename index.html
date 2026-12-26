@@ -83,7 +83,7 @@
       if (preference === "classic") location.replace(new URL("classic/", location.href).href);
     })();
   </script>
-  <link rel="stylesheet" href="singularity.css?v=36">
+  <link rel="stylesheet" href="singularity.css?v=37">
   <link rel="stylesheet" href="newyear-2027.css?v=4">
   <link rel="stylesheet" href="newyear-garland-2027.css?v=1">
   <link rel="stylesheet" href="finalhours/assets/css/inline.css?v=25">
@@ -98,7 +98,7 @@
       d.dataset.lang = lang; d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr'; d.classList.add('js');
     })();
   </script>
-  <script src="singularity.js?v=25" defer></script>
+  <script src="singularity.js?v=26" defer></script>
   <script type="application/ld+json" id="seo-jsonld">
   {
     "@context": "https://schema.org",
@@ -1543,7 +1543,7 @@
           <span>© 2026 Singularity · <span data-t="ru">Артур Шакиров</span><span data-t="en">Artur Shakirov</span><span data-t="ko">아르투르 샤키로프</span><span data-t="ja">アルトゥール・シャキロフ</span><span data-t="zh">阿图尔·沙基洛夫</span><span data-t="ar">أرتور شاكيروف</span><span data-t="hi">अर्तुर शाकिरोव</span><span data-t="vi">Artur Shakirov</span><span data-t="id">Arthur Shakirov</span><span data-t="tr">Artur Şakirov</span><span data-t="nl">Artur Sjakirov</span><span data-t="pt">Arthur Shakirov</span><span data-t="it">Artù Shakirov</span><span data-t="fr">Artur Chakirov</span><span data-t="de">Artur Shakirov</span><span data-t="es">Artur Shakirov</span><span data-t="pl">Artur Shakirov</span><span data-t="uk">Артур Шакіров</span><span data-t="be">Артур Шакіраў</span></span>
           <span class="site-footer-sep" aria-hidden="true">·</span>
           <span class="site-footer-rights"><span data-t="ru">Все права защищены.</span><span data-t="en">All rights reserved.</span><span data-t="ko">모든 권리 보유.</span><span data-t="ja">無断転載を禁じます。</span><span data-t="zh">版权所有。</span><span data-t="ar">جميع الحقوق محفوظة.</span><span data-t="hi">सर्वाधिकार सुरक्षित।</span><span data-t="vi">Mọi quyền được bảo lưu.</span><span data-t="id">Semua hak dilindungi undang-undang.</span><span data-t="tr">Her hakkı saklıdır.</span><span data-t="nl">Alle rechten voorbehouden.</span><span data-t="pt">Todos os direitos reservados.</span><span data-t="it">Tutti i diritti riservati.</span><span data-t="fr">Tous droits réservés.</span><span data-t="de">Alle Rechte vorbehalten.</span><span data-t="es">Reservados todos los derechos.</span><span data-t="pl">Wszelkie prawa zastrzeżone.</span><span data-t="uk">Усі права захищені.</span><span data-t="be">Усе правы абаронены.</span></span>
-        <span class="site-footer-sep" aria-hidden="true">·</span><span class="site-footer-version" data-site-version="13.12.0" role="button" tabindex="0" title="Версия сайта"><span data-t="ru">Версия сайта</span> <span data-t="en">Site version</span> <span data-t="pl">Wersja strony</span> <span data-t="uk">Версія сайту</span> <span data-t="be">Версія сайта</span> <span data-t="es">Versión del sitio</span> <span data-t="de">Website-Version</span> <span data-t="fr">Version du site</span> <span data-t="it">Versione del sito</span> <span data-t="pt">Versão do site</span> <span data-t="nl">Siteversie</span> <span data-t="tr">Site sürümü</span> <span data-t="id">Versi situs</span> <span data-t="vi">Phiên bản trang web</span> <span data-t="hi">साइट संस्करण</span> <span data-t="ar">نسخة الموقع</span> <span data-t="zh">站点版本</span> <span data-t="ja">サイトのバージョン</span> <span data-t="ko">사이트 버전</span> <b>v13.12.0</b></span></div>
+        <span class="site-footer-sep" aria-hidden="true">·</span><span class="site-footer-version" data-site-version="13.13.0" role="button" tabindex="0" title="Версия сайта"><span data-t="ru">Версия сайта</span> <span data-t="en">Site version</span> <span data-t="pl">Wersja strony</span> <span data-t="uk">Версія сайту</span> <span data-t="be">Версія сайта</span> <span data-t="es">Versión del sitio</span> <span data-t="de">Website-Version</span> <span data-t="fr">Version du site</span> <span data-t="it">Versione del sito</span> <span data-t="pt">Versão do site</span> <span data-t="nl">Siteversie</span> <span data-t="tr">Site sürümü</span> <span data-t="id">Versi situs</span> <span data-t="vi">Phiên bản trang web</span> <span data-t="hi">साइट संस्करण</span> <span data-t="ar">نسخة الموقع</span> <span data-t="zh">站点版本</span> <span data-t="ja">サイトのバージョン</span> <span data-t="ko">사이트 버전</span> <b>v13.13.0</b></span></div>
       </div>
       <!-- Visitor beacon: unique hashed IPs, no cookies. The API is same-origin production-only. -->
       <section class="visit-counter" id="visit-counter" aria-labelledby="visit-counter-title" hidden>
@@ -1576,7 +1576,17 @@
 
   <div class="physics-layer" id="physics-layer" aria-hidden="true"></div>
   <div class="chaos-ui" id="chaos-ui">
-    <button class="chaos-reset" id="chaos-reset" type="button"><span aria-hidden="true">↩</span><span data-t="ru">Вернуть гравипушку</span><span data-t="en">Return gravity gun</span><span data-t="pl">Zwróć broń grawitacyjną</span><span data-t="uk">Повернути гравіпушку</span><span data-t="be">Вярнуць гравіпушку</span><span data-t="es">Devolver cañón gravitatorio</span><span data-t="de">Gravitationskanone zurückgeben</span><span data-t="fr">Rendre le canon à gravité</span><span data-t="it">Restituisci il cannone gravitazionale</span><span data-t="pt">Devolver arma gravitacional</span><span data-t="nl">Zwaartekrachtgeweer teruggeven</span><span data-t="tr">Yerçekimi topunu geri ver</span><span data-t="id">Kembalikan senjata gravitasi</span><span data-t="vi">Trả lại súng trọng lực</span><span data-t="hi">गुरुत्वाकर्षण गन वापस करें</span><span data-t="ar">إعادة مدفع الجاذبية</span><span data-t="zh">归还重力枪</span><span data-t="ja">グラビティガンを返す</span><span data-t="ko">중력 총 반납</span></button>
+    <button class="chaos-reset" id="chaos-reset" type="button"><span aria-hidden="true">⟲</span><span data-t="ru">Вернуть время вспять</span><span data-t="en">Turn back time</span><span data-t="pl">Cofnąć czas</span><span data-t="uk">Повернути час назад</span><span data-t="be">Павярнуць час назад</span><span data-t="es">Retroceder el tiempo</span><span data-t="de">Die Zeit zurückdrehen</span><span data-t="fr">Rembobiner le temps</span><span data-t="it">Riavvolgi il tempo</span><span data-t="pt">Voltar o tempo</span><span data-t="nl">De tijd terugdraaien</span><span data-t="tr">Zamanı geri sar</span><span data-t="id">Putar balik waktu</span><span data-t="vi">Quay ngược thời gian</span><span data-t="hi">समय को पीछे लौटाएँ</span><span data-t="ar">أعد الزمن إلى الوراء</span><span data-t="zh">让时间倒流</span><span data-t="ja">时间を巻き戻す</span><span data-t="ko">시간을 되돌리기</span>
+    <div class="chaos-portal" id="chaos-portal" aria-hidden="true">
+      <span class="chaos-portal__halo"></span>
+      <span class="chaos-portal__ring"></span>
+      <span class="chaos-portal__ring chaos-portal__ring--inner"></span>
+      <span class="chaos-portal__core"></span>
+      <span class="chaos-portal__spark chaos-portal__spark--1"></span>
+      <span class="chaos-portal__spark chaos-portal__spark--2"></span>
+      <span class="chaos-portal__spark chaos-portal__spark--3"></span>
+      <span class="chaos-portal__spark chaos-portal__spark--4"></span>
+    </div>
   </div>
   <div class="magic-cursor" id="magic-cursor" aria-hidden="true"><img class="magic-cursor-art" src="assets/gravity-gun/gravity-gun.webp" width="760" height="551" loading="lazy" decoding="async" alt="" draggable="false"></div>
 

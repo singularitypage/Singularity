@@ -694,6 +694,10 @@
   var handButton = $('#magic-hand');
   var resetButton = $('#chaos-reset');
   var physicsLayer = $('#physics-layer');
+  var portalEl = $('#chaos-portal');
+  var chaosReturning = false;
+  var chaosReturn = null;
+  var portalPulling = false;
   var GRAVITY = 1750;
   // Objects may lean by at most two degrees in motion. They keep their shape,
   // never tumble freely, and settle exactly at their original orientation.
@@ -722,6 +726,7 @@
     });
     // Already-extracted objects can be caught again with the same forgiving reach.
     chaosBodies.forEach(function (b) {
+      if (b.absorbed || b.absorbing) return;
       var d = rectGap(b.el.getBoundingClientRect(), x, y);
       if (d < bestD) { bestD = d; best = { kind: 'body', body: b, d: d }; }
     });
@@ -804,17 +809,24 @@
     if (chaos) return;
     if (window.innerWidth <= 720) return;
     chaos = true;
+    chaosReturning = false;
+    chaosReturn = null;
+    root.classList.remove('is-rewinding');
     root.classList.add('hand-mode');
     gunSound('equip');
+    if (portalEl) portalEl.classList.remove('is-pulling');
     if (handButton) { handButton.setAttribute('aria-pressed', 'true'); handButton.setAttribute('aria-label', copy().handLabel); handButton.title = copy().handLabel; }
     if (resetButton) resetButton.disabled = false;
     chaosLast = performance.now();
     chaosRaf = window.requestAnimationFrame(chaosTick);
   }
 
-  function resetChaos(restoreFocus) {
-    if (!chaos) return;
+  // v13.13.0: elements and the gun are pulled home by a glowing gravity
+  // well instead of disappearing. Absorbed objects come back out of the portal.
+  function restoreChaosState(restoreFocus) {
     chaos = false;
+    chaosReturning = false;
+    chaosReturn = null;
     window.cancelAnimationFrame(chaosRaf);
     chaosRaf = 0;
     heldBody = null;
@@ -827,12 +839,274 @@
       if (b.originalAria === null) o.removeAttribute('aria-hidden'); else o.setAttribute('aria-hidden', b.originalAria);
     });
     chaosBodies = [];
-    if (cursorEl) cursorEl.classList.remove('is-grabbing');
-    root.classList.remove('hand-mode');
+    if (cursorEl) {
+      cursorEl.classList.remove('is-grabbing');
+      cursorEl.style.removeProperty('transform');
+    }
+    if (portalEl) portalEl.classList.remove('is-pulling');
+    root.classList.remove('hand-mode', 'is-rewinding');
     if (handButton) handButton.setAttribute('aria-pressed', 'false');
+    if (resetButton) resetButton.disabled = true;
     stopGunSounds();
     if (restoreFocus && handButton) handButton.focus({ preventScroll: true });
   }
+
+  function portalCenter() {
+    if (!portalEl) return null;
+    var r = portalEl.getBoundingClientRect();
+    if (!r.width) return null;
+    return { x: r.left + r.width * .5, y: r.top + r.height * .5, r: portalEl.offsetWidth * .5 };
+  }
+
+  function prefersCalm() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function spawnReturnEmber(x, y, power) {
+    if (window.innerWidth <= 720 || !document.body || prefersCalm()) return;
+    var e = document.createElement('i');
+    e.className = 'chaos-return-ember';
+    var size = 2.5 + Math.random() * 4.2 * (power || 1);
+    e.style.width = size.toFixed(1) + 'px';
+    e.style.height = size.toFixed(1) + 'px';
+    e.style.left = (x + (Math.random() - .5) * 18).toFixed(1) + 'px';
+    e.style.top = (y + (Math.random() - .5) * 18).toFixed(1) + 'px';
+    document.body.appendChild(e);
+    var anim = e.animate([
+      { transform: 'translate3d(0,0,0) scale(1)', opacity: .92 },
+      { transform: 'translate3d(' + ((Math.random() - .5) * 34).toFixed(1) + 'px,' + ((Math.random() - .5) * 34).toFixed(1) + 'px,0) scale(.12)', opacity: 0 }
+    ], { duration: 380 + Math.random() * 180, easing: 'ease-out' });
+    anim.finished.catch(function () {}).then(function () { if (e.parentNode) e.parentNode.removeChild(e); });
+  }
+
+  function spawnReturnRing(x, y, large) {
+    if (window.innerWidth <= 720 || !document.body || prefersCalm()) return;
+    var e = document.createElement('i');
+    e.className = 'chaos-return-ring';
+    e.style.left = x.toFixed(1) + 'px';
+    e.style.top = y.toFixed(1) + 'px';
+    document.body.appendChild(e);
+    var anim = e.animate([
+      { transform: 'translate(-50%,-50%) scale(.3)', opacity: .86 },
+      { transform: 'translate(-50%,-50%) scale(' + (large ? 2.5 : 1.8) + ')', opacity: 0 }
+    ], { duration: large ? 680 : 500, easing: 'cubic-bezier(.2,.72,.3,1)' });
+    anim.finished.catch(function () {}).then(function () { if (e.parentNode) e.parentNode.removeChild(e); });
+  }
+
+  function spawnReturnFlash() {
+    if (window.innerWidth <= 720 || !document.body || prefersCalm()) return;
+    var e = document.createElement('div');
+    e.className = 'chaos-return-flash';
+    document.body.appendChild(e);
+    var anim = e.animate([
+      { opacity: 0 }, { opacity: .62, offset: .28 }, { opacity: 0 }
+    ], { duration: 620, easing: 'ease-out' });
+    anim.finished.catch(function () {}).then(function () { if (e.parentNode) e.parentNode.removeChild(e); });
+  }
+
+  var ABSORB_MS = 560;
+  function beginAbsorb(b, now, p) {
+    if (!p || b.absorbed || b.absorbing) return;
+    var cx = b.x + b.w * .5, cy = b.y + b.h * .5;
+    b.absorbing = true;
+    b.absorbStarted = now;
+    b.absorbP = p;
+    b.absorbR0 = Math.max(1, Math.hypot(cx - p.x, cy - p.y));
+    b.absorbA0 = Math.atan2(cy - p.y, cx - p.x);
+    b.absorbAngle = b.a;
+    b.absorbScale = b.scale == null ? 1 : b.scale;
+    b.absorbNextEmber = now;
+    b.held = false;
+    if (heldBody === b) heldBody = null;
+    if (cursorEl) cursorEl.classList.remove('is-grabbing');
+    b.el.classList.remove('is-held');
+    b.el.classList.add('is-portal-bound');
+    b.el.style.setProperty('z-index', '2050', 'important');
+    portalPulling = true;
+    if (portalEl && !prefersCalm()) {
+      try {
+        portalEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.11)' }, { transform: 'scale(1)' }],
+          { duration: 420, easing: 'ease-out' });
+      } catch (e) {}
+    }
+  }
+
+  function stepAbsorb(b, now) {
+    var t = clamp((now - b.absorbStarted) / ABSORB_MS, 0, 1);
+    var e = t * t; // accelerates towards the singularity
+    var swirl = 1.75 * e;
+    var r = b.absorbR0 * (1 - e);
+    var ang = b.absorbA0 + swirl;
+    var cx = b.absorbP.x + Math.cos(ang) * r;
+    var cy = b.absorbP.y + Math.sin(ang) * r;
+    b.x = cx - b.w * .5;
+    b.y = cy - b.h * .5;
+    b.a = b.absorbAngle + 2.5 * e;
+    b.scale = b.absorbScale * (1 - .97 * e);
+    b.el.style.setProperty('transform', 'translate3d(' + b.x.toFixed(2) + 'px,' + b.y.toFixed(2) + 'px,0) rotate(' + b.a.toFixed(4) + 'rad) scale(' + b.scale.toFixed(4) + ')', 'important');
+    b.el.style.setProperty('opacity', String(clamp(1 - Math.pow(t, 2.4), 0, 1)), 'important');
+    var glow = Math.sin(Math.PI * t);
+    b.el.style.setProperty('filter', 'brightness(' + (1 + .28 * glow).toFixed(3) + ') drop-shadow(0 0 ' + (10 + 12 * glow).toFixed(1) + 'px rgba(255,144,61,' + (.55 * glow).toFixed(3) + '))', 'important');
+    if (now >= b.absorbNextEmber) {
+      b.absorbNextEmber = now + 46;
+      spawnReturnEmber(cx, cy, 1.1);
+    }
+    if (t >= 1) {
+      b.absorbing = false;
+      b.absorbed = true;
+      b.el.style.setProperty('transform', 'translate3d(' + (b.absorbP.x - b.w * .5).toFixed(2) + 'px,' + (b.absorbP.y - b.h * .5).toFixed(2) + 'px,0) rotate(' + b.a.toFixed(4) + 'rad) scale(.03)', 'important');
+      b.el.style.setProperty('opacity', '0', 'important');
+      b.el.style.setProperty('filter', 'none', 'important');
+    }
+  }
+
+  function portalGap(b, p) {
+    // Use the rectangle, not only its centre: a wide paragraph held against
+    // the right edge must still fall into the portal even if its centre is far.
+    var nx = clamp(p.x, b.x, b.x + b.w);
+    var ny = clamp(p.y, b.y, b.y + b.h);
+    return Math.hypot(p.x - nx, p.y - ny);
+  }
+
+  function portalAttract(b, p, dt) {
+    if (!p) return 0;
+    var gap = portalGap(b, p);
+    var reach = p.r * 2.35;
+    if (gap >= reach) return 0;
+    var f = 1 - gap / reach;
+    var dx = p.x - (b.x + b.w * .5), dy = p.y - (b.y + b.h * .5);
+    var d = Math.hypot(dx, dy) || 1;
+    var accel = 18000 * f * f;
+    b.vx += (dx / d) * accel * dt;
+    b.vy += (dy / d) * accel * dt;
+    var swirl = accel * .34;
+    b.vx += (-dy / d) * swirl * dt;
+    b.vy += (dx / d) * swirl * dt;
+    return f;
+  }
+
+  function easeReturn(t) {
+    t = clamp(t, 0, 1);
+    return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function returnChaos(restoreFocus) {
+    if (!chaos || chaosReturning) return;
+    chaosReturning = true;
+    if (heldBody) {
+      heldBody.held = false;
+      heldBody.el.classList.remove('is-held');
+      heldBody = null;
+      if (cursorEl) cursorEl.classList.remove('is-grabbing');
+    }
+    if (resetButton) resetButton.disabled = true;
+    if (portalEl) portalEl.classList.remove('is-pulling');
+    root.classList.add('is-rewinding');
+
+    var reduced = prefersCalm();
+    var now = performance.now();
+    var maxDur = 0;
+    chaosBodies.forEach(function (b, index) {
+      if (b.el.getAnimations) b.el.getAnimations().forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      var target = b.origin.getBoundingClientRect();
+      var wasAbsorbed = !!b.absorbed;
+      var sx = b.x, sy = b.y, sa = b.a, ss = b.scale == null ? 1 : b.scale;
+      b.absorbing = false;
+      b.absorbed = false;
+      var distance = Math.hypot(target.left - sx, target.top - sy);
+      var dur = reduced ? 220 : Math.max(760, Math.min(1180, 740 + distance * .24));
+      var delay = reduced ? 0 : Math.min(130, index * 18);
+      b.rewind = {
+        sx: sx, sy: sy, sa: sa, ss: ss,
+        tx: target.left, ty: target.top, ta: b.a0,
+        dur: dur, delay: delay,
+        sign: index % 2 ? -1 : 1,
+        dist: distance, wasAbsorbed: wasAbsorbed,
+        arrived: false, nextEmber: now + 20 + index * 11
+      };
+      b.scale = ss;
+      b.el.classList.add('is-rewinding');
+      b.el.style.setProperty('z-index', '2600', 'important');
+      b.el.style.setProperty('opacity', wasAbsorbed ? '0' : '1', 'important');
+      maxDur = Math.max(maxDur, dur + delay);
+    });
+
+    var cur = null;
+    if (cursorEl && handButton) {
+      var cr = cursorEl.getBoundingClientRect(), hr = handButton.getBoundingClientRect();
+      if (cr.width && hr.width) {
+        var mat = getComputedStyle(cursorEl).transform;
+        var mm = null;
+        try { mm = new DOMMatrixReadOnly(mat === 'none' ? 'matrix(1,0,0,1,0,0)' : mat); } catch (e) {}
+        var mx = mm ? mm.m41 : pointer.x;
+        var my = mm ? mm.m42 : pointer.y;
+        cur = {
+          sx: mx, sy: my,
+          tx: mx + (hr.left + hr.width * .5 - (cr.left + cr.width * .5)),
+          ty: my + (hr.top + hr.height * .5 - (cr.top + cr.height * .5)),
+          scale: Math.max(.3, Math.min(1, hr.width / cr.width)),
+          dur: reduced ? 220 : 760
+        };
+        maxDur = Math.max(maxDur, cur.dur);
+      }
+    }
+    chaosReturn = { started: now, maxDur: maxDur, restoreFocus: !!restoreFocus, reduced: reduced, cursor: cur };
+    chaosLast = now;
+  }
+
+  function stepChaosReturn(now) {
+    var ret = chaosReturn;
+    if (!ret) return;
+    var allDone = true;
+    for (var i = 0; i < chaosBodies.length; i++) {
+      var b = chaosBodies[i], rw = b.rewind;
+      if (!rw) continue;
+      var t = clamp((now - ret.started - rw.delay) / rw.dur, 0, 1);
+      if (t < 1) allDone = false;
+      var u = easeReturn(t);
+      var bell = Math.sin(Math.PI * t);
+      var x = rw.sx + (rw.tx - rw.sx) * u;
+      var y = rw.sy + (rw.ty - rw.sy) * u;
+      if (rw.dist > 1 && !ret.reduced) {
+        var arc = Math.min(170, rw.dist * .16) * rw.sign * bell;
+        x += -(rw.ty - rw.sy) / rw.dist * arc;
+        y += (rw.tx - rw.sx) / rw.dist * arc;
+      }
+      var a = rw.sa + (rw.ta - rw.sa) * u + (ret.reduced ? 0 : rw.sign * 1.15 * bell);
+      var sc = rw.ss + (1 - rw.ss) * u;
+      if (!ret.reduced) sc += Math.sin(Math.PI * t) * .04;
+      b.x = x; b.y = y; b.a = a; b.scale = sc;
+      b.el.style.setProperty('transform', 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotate(' + a.toFixed(4) + 'rad) scale(' + sc.toFixed(4) + ')', 'important');
+      var strength = ret.reduced ? 0 : bell;
+      b.el.style.setProperty('filter', 'brightness(' + (1 + .22 * strength).toFixed(3) + ') drop-shadow(0 0 ' + (10 + 18 * strength).toFixed(1) + 'px rgba(255,157,65,' + (.7 * strength).toFixed(3) + '))', 'important');
+      b.el.style.setProperty('opacity', rw.wasAbsorbed ? String(clamp(t * 5, 0, 1)) : '1', 'important');
+      if (!rw.arrived && t >= 1) {
+        rw.arrived = true;
+        if (!ret.reduced) spawnReturnRing(rw.tx + b.w * .5, rw.ty + b.h * .5, rw.wasAbsorbed);
+      }
+      if (!ret.reduced && t > .06 && t < .92 && now >= rw.nextEmber) {
+        rw.nextEmber = now + 44;
+        spawnReturnEmber(x + b.w * .5, y + b.h * .5, 1);
+      }
+    }
+
+    if (ret.cursor && cursorEl) {
+      var ct = clamp((now - ret.started) / ret.cursor.dur, 0, 1);
+      if (ct < 1) allDone = false;
+      var cu = easeReturn(ct), cb = Math.sin(Math.PI * ct);
+      var cx = ret.cursor.sx + (ret.cursor.tx - ret.cursor.sx) * cu;
+      var cy = ret.cursor.sy + (ret.cursor.ty - ret.cursor.sy) * cu - (ret.reduced ? 0 : Math.min(150, Math.hypot(ret.cursor.tx - ret.cursor.sx, ret.cursor.ty - ret.cursor.sy) * .14) * cb);
+      var cs = 1 + (ret.cursor.scale - 1) * cu;
+      var ca = ret.reduced ? 0 : -11 * cb;
+      cursorEl.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0) scale(' + cs.toFixed(3) + ') rotate(' + ca.toFixed(2) + 'deg)';
+    }
+
+    if (allDone) {
+      if (!ret.reduced) spawnReturnFlash();
+      restoreChaosState(ret.restoreFocus);
+    }
+  }
+
   // The gravity-gun easter egg is desktop-only. Below 721px it is removed from
   // the tab order and pointer interaction; rotating down while armed disarms it.
   function syncHandAvailability() {
@@ -842,7 +1116,7 @@
       handButton.disabled = true;
       handButton.tabIndex = -1;
       handButton.setAttribute('aria-hidden', 'true');
-      if (chaos) resetChaos(false);
+      if (chaos) restoreChaosState(false);
     } else {
       handButton.disabled = false;
       handButton.removeAttribute('tabindex');
@@ -907,7 +1181,7 @@
     origin.classList.add('physics-origin');
     origin.setAttribute('aria-hidden', 'true');
     if (originalTab !== null) origin.setAttribute('tabindex', '-1');
-    var body = { el: clone, origin: origin, x: xStart, y: yStart, w: w, h: h, vx: 0, vy: 0, a: baseAngle, a0: baseAngle, va: 0, mass: Math.max(10, Math.sqrt(w * h)), held: true, grabDX: 0, grabDY: 0, sleepUntil: 0, originalTab: originalTab, originalAria: originalAria };
+    var body = { el: clone, origin: origin, x: xStart, y: yStart, w: w, h: h, vx: 0, vy: 0, a: baseAngle, a0: baseAngle, va: 0, scale: 1, mass: Math.max(10, Math.sqrt(w * h)), held: true, grabDX: 0, grabDY: 0, sleepUntil: 0, originalTab: originalTab, originalAria: originalAria };
     chaosBodies.push(body);
     return body;
   }
@@ -967,9 +1241,18 @@
   function simulateChaos(dt, now) {
     var W = window.innerWidth, H = window.innerHeight;
     var b, i, j;
+    var p = portalCenter();
+    portalPulling = false;
     for (i = 0; i < chaosBodies.length; i++) {
       b = chaosBodies[i];
+      if (b.absorbed) continue;
+      if (b.absorbing) { stepAbsorb(b, now); portalPulling = true; continue; }
       if (b.held) {
+        if (p) {
+          var heldGap = portalGap(b, p);
+          if (heldGap < p.r * 1.9) portalPulling = true;
+          if (heldGap < p.r * .54) { beginAbsorb(b, now, p); portalPulling = true; continue; }
+        }
         var e = extents(b);
         var halfX = Math.min(e.x, W * .5 - 2), halfY = Math.min(e.y, H * .5 - 2);
         var wantX = pointer.x + b.w * .5 - b.grabDX;
@@ -986,6 +1269,8 @@
         b.va = 0;
         continue;
       }
+      var well = p ? portalAttract(b, p, dt) : 0;
+      if (well) { portalPulling = true; b.sleepUntil = 0; }
       if (now < b.sleepUntil) continue;
       b.vy += GRAVITY * dt;
       b.vx *= Math.pow(.9968, dt * 60);
@@ -996,6 +1281,7 @@
       b.a += b.va * dt;
       if (b.a > b.a0 + MAX_TILT) { b.a = b.a0 + MAX_TILT; b.va = Math.min(0, b.va) * .22; }
       else if (b.a < b.a0 - MAX_TILT) { b.a = b.a0 - MAX_TILT; b.va = Math.max(0, b.va) * .22; }
+      if (p && portalGap(b, p) < p.r * .54) { beginAbsorb(b, now, p); portalPulling = true; continue; }
       var bounds = extents(b);
       var cx = b.x + b.w * .5, cy = b.y + b.h * .5;
       if (cx - bounds.x < 0) { b.x = bounds.x - b.w * .5; if (b.vx < 0) { b.vx = -b.vx * .5; b.va += b.vy * .00014; } }
@@ -1005,24 +1291,29 @@
       var cyNow = b.y + b.h * .5;
       if (cyNow + fresh.y > H) {
         b.y = H - fresh.y - b.h * .5;
-        if (b.vy > 100) { b.va += clamp(b.vx * .00012, -.14, .14); b.vy = -b.vy * .43; b.vx *= .91; }
-        else b.vy = 0;
-        b.vx *= Math.pow(.79, dt * 60); b.va *= Math.pow(.72, dt * 60);
-        if (Math.abs(b.vx) < 4) b.vx = 0;
-        if (Math.abs(b.va) < .015) b.va = 0;
-        // On contact with the floor, the body levels itself smoothly back to
-        // its designed orientation. It never stays wedged at a crooked angle.
-        b.a = b.a0 + (b.a - b.a0) * Math.pow(.88, dt * 60);
-        if (Math.abs(b.a - b.a0) < .00035) b.a = b.a0;
+        if (well > .22 && p && p.y < cyNow) {
+          // The portal wins over the floor: let the well lift the object.
+          b.vx *= Math.pow(.992, dt * 60);
+        } else {
+          if (b.vy > 100) { b.va += clamp(b.vx * .00012, -.14, .14); b.vy = -b.vy * .43; b.vx *= .91; }
+          else b.vy = 0;
+          b.vx *= Math.pow(.79, dt * 60); b.va *= Math.pow(.72, dt * 60);
+          if (Math.abs(b.vx) < 4) b.vx = 0;
+          if (Math.abs(b.va) < .015) b.va = 0;
+          // On contact with the floor, the body levels itself smoothly back to
+          // its designed orientation. It never stays wedged at a crooked angle.
+          b.a = b.a0 + (b.a - b.a0) * Math.pow(.88, dt * 60);
+          if (Math.abs(b.a - b.a0) < .00035) b.a = b.a0;
+        }
       }
     }
     for (var pass = 0; pass < 2; pass++) {
       for (i = 0; i < chaosBodies.length - 1; i++) {
         var a = chaosBodies[i];
-        if (a.sleepUntil > now) continue;
+        if (a.absorbed || a.absorbing || a.sleepUntil > now) continue;
         for (j = i + 1; j < chaosBodies.length; j++) {
           var c = chaosBodies[j];
-          if (c.sleepUntil > now) continue;
+          if (c.absorbed || c.absorbing || c.sleepUntil > now) continue;
           if (Math.abs(a.x + a.w * .5 - c.x - c.w * .5) > (a.w + c.w) * .5) continue;
           if (Math.abs(a.y + a.h * .5 - c.y - c.h * .5) > (a.h + c.h) * .5) continue;
           separate(a, c);
@@ -1031,27 +1322,31 @@
     }
     for (i = 0; i < chaosBodies.length; i++) {
       b = chaosBodies[i];
+      if (b.absorbed || b.absorbing) continue;
       b.el.style.setProperty('transform', 'translate3d(' + b.x.toFixed(2) + 'px,' + b.y.toFixed(2) + 'px,0) rotate(' + b.a.toFixed(4) + 'rad)', 'important');
     }
+    if (portalEl) portalEl.classList.toggle('is-pulling', portalPulling);
   }
 
   function chaosTick(now) {
     if (!chaos) return;
     var dt = Math.min(.032, Math.max(.001, (now - chaosLast) / 1000));
     chaosLast = now;
-    if (dt > .018) { simulateChaos(dt / 2, now); simulateChaos(dt / 2, now); } else simulateChaos(dt, now);
-    chaosRaf = window.requestAnimationFrame(chaosTick);
+    if (chaosReturning) stepChaosReturn(now);
+    else if (dt > .018) { simulateChaos(dt / 2, now); simulateChaos(dt / 2, now); } else simulateChaos(dt, now);
+    if (chaos) chaosRaf = window.requestAnimationFrame(chaosTick);
   }
 
   if (handButton) {
     handButton.addEventListener('click', function () {
       if (window.innerWidth <= 720) return;
-      beginChaos();
+      if (chaos) returnChaos(true);
+      else beginChaos();
     });
   }
-  if (resetButton) resetButton.addEventListener('click', function () { resetChaos(true); });
+  if (resetButton) resetButton.addEventListener('click', function () { returnChaos(true); });
   document.addEventListener('pointerdown', function (e) {
-    if (!chaos) return;
+    if (!chaos || chaosReturning) return;
     if (e.target.closest && e.target.closest('.chaos-ui, #ost-dock, .site-head, #magic-hand')) return;
     if (e.button !== undefined && e.button !== 0) return;
     if (e.pointerType !== 'touch') gunSound('press');
@@ -1103,10 +1398,10 @@
   }, { passive: true });
   document.addEventListener('click', function (e) {
     if (!chaos) return;
-    if (e.target.closest && e.target.closest('.chaos-ui, #ost-dock, .site-head')) return;
+    if (e.target.closest && e.target.closest('.chaos-ui, #ost-dock, .site-head, #magic-hand')) return;
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chaos) resetChaos(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chaos) returnChaos(true); });
   syncHandAvailability();
   window.addEventListener('resize', function () {
     pointer.x = Math.min(pointer.x, window.innerWidth); pointer.y = Math.min(pointer.y, window.innerHeight);
