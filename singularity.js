@@ -374,9 +374,9 @@
   var ostDuration = $('#ost-duration');
   var ostCollapse = $('#ost-collapse');
   var ostSeeking = false;
-  var ostCollapsed = false;
+  var ostCollapsed = true; // v13.8.22 — the player starts collapsed; only an explicit stored '0' expands it.
   var ostMorphBusy = false;
-  try { ostCollapsed = localStorage.getItem('singularity.ostCollapsed') === '1'; } catch (e) {}
+  try { if (localStorage.getItem('singularity.ostCollapsed') === '0') ostCollapsed = false; } catch (e) {}
   var tracks = [
     { id: 'main', src: 'assets/music.mp3', ru: 'Сингулярность · главная тема', en: 'Singularity · Main Theme', pl: 'Singularność · motyw główny', uk: 'Сингулярність · головна тема', be: 'Сінгулярнасць · галоўная тэма' },
     { id: 'victoria', src: 'assets/victoria_intro_music.mp3', ru: 'Виктория · ночной город', en: 'Victoria · Night City', pl: 'Wiktoria · nocne miasto', uk: 'Вікторія · нічне місто', be: 'Вікторыя · начны горад' },

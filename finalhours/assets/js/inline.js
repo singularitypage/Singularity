@@ -171,12 +171,15 @@
     stage.addEventListener("pointercancel", function () { nxTarget = 0; nyTarget = 0; queue(); });
   }
 
+  // v13.8.22 — richer particle field: bokeh embers + stardust + twinkling stars +
+  // falling ash + rare shooting stars. The 30fps cap, visibility observer, DPR cap 2 and
+  // reduced-motion guard are shared with the original ember layer.
   function setupEmbers() {
     var canvas = $("#fh-hero-embers");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
-    var W = 0, H = 0, dpr = 1, particles = [], raf = 0, last = 0, visible = true;
+    var W = 0, H = 0, dpr = 1, particles = [], dust = [], ash = [], stars = [], streak = null, nextStreak = 0, raf = 0, last = 0, visible = true;
     function makeSprite(rgb) {
       var c = document.createElement("canvas"); c.width = 32; c.height = 32;
       var g = c.getContext("2d"); var grd = g.createRadialGradient(16, 16, 0, 16, 16, 16);
@@ -186,7 +189,27 @@
       grd.addColorStop(1, "rgba(" + rgb + ",0)");
       g.fillStyle = grd; g.fillRect(0, 0, 32, 32); return c;
     }
+    function makeStarSprite() {
+      var c = document.createElement("canvas"); c.width = 32; c.height = 32;
+      var g = c.getContext("2d"); var gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(255,255,255,.98)");
+      gr.addColorStop(.25, "rgba(183,235,255,.58)");
+      gr.addColorStop(1, "rgba(110,205,255,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+      g.strokeStyle = "rgba(228,248,255,.9)"; g.lineWidth = 1.6; g.lineCap = "round";
+      g.beginPath(); g.moveTo(16, 2); g.lineTo(16, 30); g.moveTo(2, 16); g.lineTo(30, 16); g.stroke();
+      return c;
+    }
+    function makeAshSprite() {
+      var c = document.createElement("canvas"); c.width = 32; c.height = 32;
+      var g = c.getContext("2d"); var gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(229,239,246,.74)");
+      gr.addColorStop(.5, "rgba(158,181,199,.3)");
+      gr.addColorStop(1, "rgba(126,150,170,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
+    }
     var gold = makeSprite("255,193,92"), ice = makeSprite("129,228,255");
+    var pale = makeSprite("183,233,255"), ashSprite = makeAshSprite(), starSprite = makeStarSprite();
     function spawn(p, initial) {
       p.x = W * .5 + (Math.random() + Math.random() - 1) * W * .37;
       p.y = initial ? Math.random() * H * .96 : H + 10 + Math.random() * 50;
@@ -195,14 +218,44 @@
       p.phase = Math.random() * Math.PI * 2; p.alpha = .14 + Math.random() * .5;
       p.sprite = Math.random() < .77 ? gold : ice;
     }
+    function spawnDust(p, initial) {
+      p.x = Math.random() * W;
+      p.y = initial ? Math.random() * H : H + 8 + Math.random() * 46;
+      p.size = 1.8 + Math.random() * 4.6;
+      p.speed = 8 + Math.random() * 22; p.drift = 4 + Math.random() * 12;
+      p.phase = Math.random() * Math.PI * 2; p.alpha = .12 + Math.random() * .38;
+      p.sprite = Math.random() < .56 ? pale : (Math.random() < .6 ? gold : ice);
+    }
+    function spawnAsh(p, initial) {
+      p.x = Math.random() * W;
+      p.y = initial ? Math.random() * H : -12 - Math.random() * H * .18;
+      p.size = 1.4 + Math.random() * 3.4;
+      p.vx = 3 + Math.random() * 11; p.vy = 8 + Math.random() * 18;
+      p.sway = 3 + Math.random() * 10; p.phase = Math.random() * Math.PI * 2;
+      p.alpha = .11 + Math.random() * .28;
+    }
+    function seedStars() {
+      stars = [];
+      var count = W < 600 ? 22 : 40;
+      for (var i = 0; i < count; i++) {
+        stars.push({ x: Math.random() * W, y: Math.random() * H * .62, size: 1.7 + Math.random() * 3.4, tw: .5 + Math.random() * 1.8, phase: Math.random() * Math.PI * 2, alpha: .3 + Math.random() * .48 });
+      }
+    }
     function resize() {
       var r = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      particles = []; var count = W < 600 ? 8 : 14;
+      var narrow = W < 600;
+      particles = []; var count = narrow ? 10 : 18;
       for (var i = 0; i < count; i++) { var p = {}; spawn(p, true); particles.push(p); }
+      dust = []; var dcount = narrow ? 18 : 32;
+      for (var d = 0; d < dcount; d++) { var q = {}; spawnDust(q, true); dust.push(q); }
+      ash = []; var acount = narrow ? 10 : 20;
+      for (var a = 0; a < acount; a++) { var f = {}; spawnAsh(f, true); ash.push(f); }
+      seedStars();
+      streak = null; nextStreak = 0;
       if (reduceMQ.matches) ctx.clearRect(0, 0, W, H);
     }
     function frame(t) {
@@ -211,13 +264,56 @@
       if (!last) last = t;
       if (t - last < 32) { raf = window.requestAnimationFrame(frame); return; }
       var dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t;
+      var ts = t * .001;
       ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+      if (!streak) {
+        if (!nextStreak) nextStreak = t + (W < 600 ? 1500 : 900);
+        if (t >= nextStreak) {
+          var life = .7 + Math.random() * .35;
+          var ang = .34 + Math.random() * .15;
+          var speed = (W * .32 + Math.random() * W * .16) / life;
+          streak = { x: W * (.58 + Math.random() * .36), y: H * (.05 + Math.random() * .29), dx: -Math.cos(ang), dy: Math.sin(ang), speed: speed, length: W * (.10 + Math.random() * .08), life: life, age: 0, alpha: .45 + Math.random() * .35 };
+        }
+      }
+      if (streak) {
+        streak.age += dt;
+        streak.x += streak.dx * streak.speed * dt; streak.y += streak.dy * streak.speed * dt;
+        var su = Math.min(1, streak.age / streak.life), sfade = Math.sin(Math.PI * su);
+        if (sfade > .01) {
+          var tx = streak.x - streak.dx * streak.length, ty = streak.y - streak.dy * streak.length;
+          var grad = ctx.createLinearGradient(tx, ty, streak.x, streak.y);
+          grad.addColorStop(0, "rgba(130,220,255,0)"); grad.addColorStop(.72, "rgba(178,232,255,.35)"); grad.addColorStop(1, "rgba(255,246,208,.95)");
+          ctx.globalAlpha = streak.alpha * sfade; ctx.strokeStyle = grad; ctx.lineWidth = Math.max(1.2, W / 520); ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(streak.x, streak.y); ctx.stroke();
+          ctx.drawImage(starSprite, streak.x - 7, streak.y - 7, 14, 14);
+        }
+        if (streak.age >= streak.life) { streak = null; nextStreak = t + (W < 600 ? 5200 : 3600) + Math.random() * 4200; }
+      }
+      for (var si = 0; si < stars.length; si++) {
+        var st = stars[si];
+        var tw = .22 + .78 * Math.pow(.5 + .5 * Math.sin(ts * st.tw + st.phase), 3);
+        ctx.globalAlpha = st.alpha * tw;
+        ctx.drawImage(starSprite, st.x - st.size * .5, st.y - st.size * .5, st.size, st.size);
+      }
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i]; p.y -= p.speed * dt; p.phase += dt * .42; p.x += Math.sin(p.phase) * p.drift * dt;
         var lift = clamp(p.y / (H * .35), 0, 1);
         ctx.globalAlpha = p.alpha * lift;
         ctx.drawImage(p.sprite, p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
         if (p.y < H * .12) spawn(p, false);
+      }
+      for (var di = 0; di < dust.length; di++) {
+        var d = dust[di]; d.y -= d.speed * dt; d.phase += dt * .72; d.x += Math.sin(d.phase) * d.drift * dt;
+        if (d.y < -14) spawnDust(d, false);
+        ctx.globalAlpha = d.alpha * (.4 + .6 * Math.abs(Math.sin(d.phase * .7)));
+        ctx.drawImage(d.sprite, d.x - d.size / 2, d.y - d.size / 2, d.size, d.size);
+      }
+      ctx.globalCompositeOperation = "source-over";
+      for (var ai = 0; ai < ash.length; ai++) {
+        var f = ash[ai]; f.phase += dt * .9; f.x += (f.vx + Math.sin(f.phase) * f.sway) * dt; f.y += f.vy * dt;
+        if (f.y > H + 14 || f.x > W + 16) spawnAsh(f, false);
+        ctx.globalAlpha = f.alpha;
+        ctx.drawImage(ashSprite, f.x - f.size / 2, f.y - f.size / 2, f.size, f.size);
       }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
       raf = window.requestAnimationFrame(frame);
@@ -235,15 +331,14 @@
     if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
   }
 
+  // v13.8.22 — ruins: more sparks with short glow trails + slow ash drifting above the fires.
   function setupRuinSparks() {
     var canvas = $("#fh-ruin-sparks");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     var W = 1, H = 1, dpr = 1, raf = 0, last = 0, visible = true, narrow = false;
-    var sparks = [];
-    // Fire centers measured in hero-ruins.webp (desktop, then recomposed mobile art),
-    // with relative strength for glow size and particle weighting.
+    var sparks = [], ashes = [];
     var fires = [
       [.076, .697, .325, .622, 1.00],
       [.160, .641, .227, .641, .55],
@@ -263,6 +358,10 @@
       g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
     }
     var warm = makeSpark("255,168,78"), bright = makeSpark("255,211,134");
+    var ashSprite = document.createElement("canvas"); ashSprite.width = 32; ashSprite.height = 32;
+    var ag = ashSprite.getContext("2d"), agr = ag.createRadialGradient(16, 16, 0, 16, 16, 16);
+    agr.addColorStop(0, "rgba(230,240,247,.72)"); agr.addColorStop(.5, "rgba(155,179,197,.28)"); agr.addColorStop(1, "rgba(125,149,169,0)");
+    ag.fillStyle = agr; ag.fillRect(0, 0, 32, 32);
     var glow = document.createElement("canvas"); glow.width = 96; glow.height = 96;
     var gg = glow.getContext("2d"); var grd = gg.createRadialGradient(48, 48, 0, 48, 48, 48);
     grd.addColorStop(0, "rgba(255,194,105,.8)");
@@ -285,14 +384,24 @@
       p.alpha = .3 + Math.random() * .45;
       p.sprite = Math.random() < .32 ? bright : warm;
     }
+    function resetAsh(a, seed) {
+      a.x = Math.random() * W;
+      a.y = seed ? Math.random() * H : -8 - Math.random() * H * .16;
+      a.size = 1.2 + Math.random() * 3.2;
+      a.vx = 4 + Math.random() * 12; a.vy = 10 + Math.random() * 17;
+      a.sway = 4 + Math.random() * 10; a.phase = Math.random() * Math.PI * 2;
+      a.alpha = .1 + Math.random() * .25;
+    }
     function resize() {
       narrow = window.matchMedia("(max-width: 720px)").matches;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = Math.max(1, canvas.clientWidth); H = Math.max(1, canvas.clientHeight);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      sparks = []; var count = narrow ? 6 : 13;
+      sparks = []; var count = narrow ? 12 : 24;
       for (var i = 0; i < count; i++) { var p = {}; reset(p, true); sparks.push(p); }
+      ashes = []; var acount = narrow ? 8 : 16;
+      for (var a = 0; a < acount; a++) { var f = {}; resetAsh(f, true); ashes.push(f); }
       if (reduceMQ.matches) ctx.clearRect(0, 0, W, H);
     }
     function frame(t) {
@@ -317,8 +426,18 @@
         var u = p.age / p.life;
         var x = p.x + Math.sin(p.phase + p.age * p.freq) * p.amp * u + p.vx * p.age * u;
         var y = p.y - p.rise * Math.pow(u, .78);
-        ctx.globalAlpha = p.alpha * Math.sin(Math.PI * u) * (.8 + .2 * Math.sin(p.phase + p.age * 3.1));
+        var a = p.alpha * Math.sin(Math.PI * u) * (.8 + .2 * Math.sin(p.phase + p.age * 3.1));
+        ctx.globalAlpha = a * .28;
+        ctx.drawImage(p.sprite, x - p.size * .3, y - p.size * .06, p.size * .6, p.size * 2.1);
+        ctx.globalAlpha = a;
         ctx.drawImage(p.sprite, x - p.size / 2, y - p.size / 2, p.size, p.size);
+      }
+      ctx.globalCompositeOperation = "source-over";
+      for (var ai = 0; ai < ashes.length; ai++) {
+        var c = ashes[ai]; c.phase += dt * .9; c.x += (c.vx + Math.sin(c.phase) * c.sway) * dt; c.y += c.vy * dt;
+        if (c.y > H + 12 || c.x > W + 14) resetAsh(c, false);
+        ctx.globalAlpha = c.alpha;
+        ctx.drawImage(ashSprite, c.x - c.size / 2, c.y - c.size / 2, c.size, c.size);
       }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
       raf = window.requestAnimationFrame(frame);
