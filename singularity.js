@@ -698,6 +698,7 @@
   var chaosReturning = false;
   var chaosReturn = null;
   var portalPulling = false;
+  var portalSuckFlip = false;
   var GRAVITY = 1750;
   // Objects may lean by at most two degrees in motion. They keep their shape,
   // never tumble freely, and settle exactly at their original orientation.
@@ -740,7 +741,9 @@
     equip:   { src: 'assets/gravity-gun/ammo_pickup.mp3?v=2',            volume: .10 },
     press:   { src: 'assets/gravity-gun/physcannon_drop.wav?v=2',        volume: .06 },
     grab:    { src: 'assets/gravity-gun/physcannon_claws_close.wav?v=2', volume: .11 },
-    release: { src: 'assets/gravity-gun/physcannon_claws_open.wav?v=2',  volume: .07 }
+    release: { src: 'assets/gravity-gun/physcannon_claws_open.wav?v=2',  volume: .07 },
+    suck1:   { src: 'assets/gravity-gun/portal_suck_1.wav?v=1',         volume: .13 },
+    suck2:   { src: 'assets/gravity-gun/portal_suck_2.wav?v=1',         volume: .12 }
   };
   var gunAudio = {};
   function gunChannel(name) {
@@ -766,7 +769,7 @@
       try { gunAudio[name].pause(); gunAudio[name].currentTime = 0; } catch (e) {}
     });
   }
-  // Warm the four tiny channels while idle on desktop; phones never fetch them.
+  // Warm the small channels while idle on desktop; phones never fetch them.
   if (window.innerWidth > 720) {
     var warmGun = function () { Object.keys(GUN_SFX).forEach(gunChannel); };
     if ('requestIdleCallback' in window) window.requestIdleCallback(warmGun, { timeout: 1800 });
@@ -923,9 +926,11 @@
     b.el.classList.add('is-portal-bound');
     b.el.style.setProperty('z-index', '2050', 'important');
     portalPulling = true;
+    portalSuckFlip = !portalSuckFlip;
+    gunSound(portalSuckFlip ? 'suck1' : 'suck2');
     if (portalEl && !prefersCalm()) {
       try {
-        portalEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.11)' }, { transform: 'scale(1)' }],
+        portalEl.animate([{ transform: 'translateY(-50%) scale(1)' }, { transform: 'translateY(-50%) scale(1.11)' }, { transform: 'translateY(-50%) scale(1)' }],
           { duration: 420, easing: 'ease-out' });
       } catch (e) {}
     }
