@@ -579,6 +579,142 @@
     });
   }
 
+  // v13.16.3 — the FH 06 release block gets its own falling-particle field:
+  // glowing embers with short trails, ash, twinkling stardust and rare light streaks.
+  function setupReleaseParticles() {
+    var canvas = $("#fh-release-particles");
+    var host = $("#fh-release");
+    if (!canvas || !host) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var W = 0, H = 0, dpr = 1, embers = [], ashes = [], glints = [], streak = null, nextStreak = 0, raf = 0, last = 0, visible = true;
+    function makeSprite(rgb) {
+      var c = document.createElement("canvas"); c.width = 32; c.height = 32;
+      var g = c.getContext("2d"); var gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(255,248,225,1)");
+      gr.addColorStop(.2, "rgba(" + rgb + ",.95)");
+      gr.addColorStop(.55, "rgba(" + rgb + ",.26)");
+      gr.addColorStop(1, "rgba(" + rgb + ",0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
+    }
+    function makeStarSprite() {
+      var c = document.createElement("canvas"); c.width = 32; c.height = 32;
+      var g = c.getContext("2d"); var gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(255,255,255,.98)");
+      gr.addColorStop(.25, "rgba(183,235,255,.58)");
+      gr.addColorStop(1, "rgba(110,205,255,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+      g.strokeStyle = "rgba(228,248,255,.9)"; g.lineWidth = 1.6; g.lineCap = "round";
+      g.beginPath(); g.moveTo(16, 2); g.lineTo(16, 30); g.moveTo(2, 16); g.lineTo(30, 16); g.stroke();
+      return c;
+    }
+    var gold = makeSprite("255,190,95"), ice = makeSprite("125,225,255"), orange = makeSprite("255,142,75"), ashSprite = makeSprite("196,211,222"), starSprite = makeStarSprite();
+    function resetEmber(p, seed) {
+      p.size = 2.4 + Math.random() * 6.4;
+      p.x = Math.random() * W;
+      p.y = seed ? Math.random() * H : -p.size - Math.random() * 30;
+      p.vy = 20 + Math.random() * 34; p.vx = -3 - Math.random() * 10; p.sway = 2 + Math.random() * 8;
+      p.phase = Math.random() * Math.PI * 2; p.alpha = .25 + Math.random() * .5;
+      p.sprite = Math.random() < .45 ? gold : (Math.random() < .6 ? orange : ice);
+    }
+    function resetAsh(p, seed) {
+      p.size = 1.5 + Math.random() * 3.5;
+      p.x = Math.random() * W;
+      p.y = seed ? Math.random() * H : -p.size - Math.random() * 20;
+      p.vy = 12 + Math.random() * 22; p.vx = -2 - Math.random() * 8; p.sway = 4 + Math.random() * 12;
+      p.phase = Math.random() * Math.PI * 2; p.alpha = .14 + Math.random() * .3;
+    }
+    function resetGlint(p, seed) {
+      p.size = 1.4 + Math.random() * 3.2;
+      p.x = Math.random() * W;
+      p.y = seed ? Math.random() * H : -p.size - Math.random() * 20;
+      p.vy = 7 + Math.random() * 16; p.vx = -2 + Math.random() * 5; p.sway = 2 + Math.random() * 7;
+      p.tw = .5 + Math.random() * 1.8; p.phase = Math.random() * Math.PI * 2; p.alpha = .18 + Math.random() * .5;
+    }
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = canvas.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var narrow = W < 600, i, p;
+      embers = []; var ec = narrow ? 12 : 24;
+      for (i = 0; i < ec; i++) { p = {}; resetEmber(p, true); embers.push(p); }
+      ashes = []; var ac = narrow ? 12 : 22;
+      for (i = 0; i < ac; i++) { p = {}; resetAsh(p, true); ashes.push(p); }
+      glints = []; var gc = narrow ? 20 : 36;
+      for (i = 0; i < gc; i++) { p = {}; resetGlint(p, true); glints.push(p); }
+      streak = null; nextStreak = 0;
+      if (reduceMQ.matches) ctx.clearRect(0, 0, W, H);
+    }
+    function frame(t) {
+      raf = 0;
+      if (reduceMQ.matches || !visible) return;
+      if (!last) last = t;
+      if (t - last < 32) { raf = window.requestAnimationFrame(frame); return; }
+      var dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t;
+      var ts = t * .001, i, p;
+      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+      if (!streak) {
+        if (!nextStreak) nextStreak = t + 900;
+        if (t >= nextStreak) {
+          var life = .65 + Math.random() * .45;
+          var sx = W * (.5 + Math.random() * .45), sy = H * (.04 + Math.random() * .22);
+          streak = { sx: sx, sy: sy, ex: sx - W * (.16 + Math.random() * .15), ey: sy + H * (.12 + Math.random() * .1), life: life, age: 0, alpha: .55 + Math.random() * .35 };
+        }
+      }
+      if (streak) {
+        streak.age += dt;
+        var su = Math.min(1, streak.age / streak.life), sfade = Math.sin(Math.PI * su);
+        var x = streak.sx + (streak.ex - streak.sx) * su, y = streak.sy + (streak.ey - streak.sy) * su;
+        var pu = Math.max(0, su - .12), px = streak.sx + (streak.ex - streak.sx) * pu, py = streak.sy + (streak.ey - streak.sy) * pu;
+        if (sfade > .01) {
+          var sg = ctx.createLinearGradient(px, py, x, y);
+          sg.addColorStop(0, "rgba(255,228,164,0)"); sg.addColorStop(.7, "rgba(255,219,148,.4)"); sg.addColorStop(1, "rgba(255,247,222,.95)");
+          ctx.globalAlpha = streak.alpha * sfade; ctx.strokeStyle = sg; ctx.lineWidth = Math.max(1.2, W / 560); ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+          ctx.drawImage(starSprite, x - 7, y - 7, 14, 14);
+        }
+        if (streak.age >= streak.life) { streak = null; nextStreak = t + (W < 600 ? 4200 : 2600) + Math.random() * 4000; }
+      }
+      for (i = 0; i < glints.length; i++) {
+        p = glints[i]; p.y += p.vy * dt; p.phase += dt * .8; p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt;
+        if (p.y > H + p.size) resetGlint(p, false);
+        ctx.globalAlpha = p.alpha * (.25 + .75 * Math.pow(.5 + .5 * Math.sin(ts * p.tw + p.phase), 2));
+        ctx.drawImage(starSprite, p.x - p.size * .5, p.y - p.size * .5, p.size, p.size);
+      }
+      for (i = 0; i < embers.length; i++) {
+        p = embers[i]; p.y += p.vy * dt; p.phase += dt * .8; p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt;
+        if (p.y > H + p.size || p.x < -20) resetEmber(p, false);
+        ctx.globalAlpha = p.alpha * .24;
+        ctx.drawImage(p.sprite, p.x - p.size * .28, p.y - p.size * 1.7, p.size * .56, p.size * 2.2);
+        ctx.globalAlpha = p.alpha;
+        ctx.drawImage(p.sprite, p.x - p.size * .5, p.y - p.size * .5, p.size, p.size);
+      }
+      ctx.globalCompositeOperation = "source-over";
+      for (i = 0; i < ashes.length; i++) {
+        p = ashes[i]; p.y += p.vy * dt; p.phase += dt * .9; p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt;
+        if (p.y > H + p.size || p.x < -12) resetAsh(p, false);
+        ctx.globalAlpha = p.alpha;
+        ctx.drawImage(ashSprite, p.x - p.size * .5, p.y - p.size * .5, p.size, p.size);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      raf = window.requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf && visible && !reduceMQ.matches) { last = 0; raf = window.requestAnimationFrame(frame); } }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible) kick(); else if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+      }, { threshold: .01 }).observe(host);
+    }
+    resize(); kick();
+    if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); }).observe(canvas);
+    window.addEventListener("resize", resize, { passive: true });
+    var onReduce = function () { if (reduceMQ.matches) { if (raf) { window.cancelAnimationFrame(raf); raf = 0; } ctx.clearRect(0, 0, W, H); } else kick(); };
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
+  }
+
   function requestScrollUpdate() {
     if (scrollRaf) return;
     scrollRaf = window.requestAnimationFrame(function () { scrollRaf = 0; updateScroll(); });
@@ -590,6 +726,7 @@
   setupTilt();
   setupEmbers();
   setupRuinSparks();
+  setupReleaseParticles();
   setupHeroSpotlight();
   setupRipple();
   if ("MutationObserver" in window) new MutationObserver(applyLanguage).observe(doc, { attributes: true, attributeFilter: ["data-lang"] });

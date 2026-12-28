@@ -683,6 +683,33 @@ html, body { background: #040c17; }
 .site-footer-version { border-color: rgba(255,171,103,.34); color: #ffd0a0; }
 .footer-work:hover { color: #ffd1a6; }
 
+/* v13.16.3 — FH 06 · release: the supplied shotgun vista becomes the main background.
+   Bright edges are preserved; the radial scrim exists only behind the copy, with text shadows for contrast. */
+.fh-release { background: #04101c; }
+.fh-release::before {
+  background-image: radial-gradient(ellipse 76% 64% at 50% 52%, rgba(2,8,16,.58) 0%, rgba(2,8,16,.4) 50%, rgba(2,8,16,.08) 78%, rgba(2,8,16,0) 92%), url("../img/fh-release-storm.webp");
+  background-position: center, center 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 1;
+  filter: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.25) 2.5%, rgba(0,0,0,.64) 6%, #000 10%, #000 89.5%, rgba(0,0,0,.55) 94.5%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.25) 2.5%, rgba(0,0,0,.64) 6%, #000 10%, #000 89.5%, rgba(0,0,0,.55) 94.5%, transparent 100%);
+}
+@media (max-width: 720px) {
+  .fh-release::before { background-image: radial-gradient(ellipse 80% 62% at 50% 52%, rgba(2,8,16,.6) 0%, rgba(2,8,16,.42) 50%, rgba(2,8,16,.1) 78%, rgba(2,8,16,0) 92%), url("../img/fh-release-storm-sm.webp"); }
+}
+.fh-release__title, .fh-release__lead, .fh-release .section-code, .fh-release__kicker, .fh-release__plabel, .fh-release__note { text-shadow: 0 2px 14px rgba(0,0,0,.86), 0 0 30px rgba(0,0,0,.55); }
+.fh-release__title { text-shadow: 0 3px 20px rgba(0,0,0,.92), 0 2px 8px rgba(0,0,0,.8); }
+.fh-release__lead { color: rgba(235,244,255,.95); }
+.fh-release__plabel { color: rgba(230,241,252,.86); }
+.fh-release__note { color: rgba(232,243,255,.86); }
+.fh-release .section-code { color: #ffe2a3; }
+.fh-release__particles { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.fh-release__beam::after { content: ""; position: absolute; left: 50%; top: -10%; width: 8px; height: 96px; margin-left: -4px; border-radius: 50%; pointer-events: none; background: linear-gradient(to bottom, transparent, rgba(243,252,255,.96) 48%, transparent); filter: blur(3px); box-shadow: 0 0 22px rgba(124,236,255,.65); animation: fh-release-beam-run 3.8s linear infinite; }
+@keyframes fh-release-beam-run { 0% { top: -10%; opacity: 0; } 14% { opacity: 1; } 83% { opacity: .85; } 100% { top: 105%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fh-release__particles { display: none; } .fh-release__beam::after { animation: none; display: none; } }
+
 }
 #finalhours .fh-hero { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { #finalhours .fh-archive { height: auto !important; } }
