@@ -579,11 +579,11 @@
     });
   }
 
-  // v13.16.3 — the FH 06 release block gets its own falling-particle field:
+  // v13.16.3/13.16.4 — the FH 06 release and FH 01 manifesto blocks share a falling-particle field:
   // glowing embers with short trails, ash, twinkling stardust and rare light streaks.
-  function setupReleaseParticles() {
-    var canvas = $("#fh-release-particles");
-    var host = $("#fh-release");
+  function setupSceneParticles(canvasSelector, hostSelector, config) {
+    var canvas = $(canvasSelector);
+    var host = $(hostSelector);
     if (!canvas || !host) return;
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -638,11 +638,11 @@
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var narrow = W < 600, i, p;
-      embers = []; var ec = narrow ? 12 : 24;
+      embers = []; var ec = narrow ? config.embers[0] : config.embers[1];
       for (i = 0; i < ec; i++) { p = {}; resetEmber(p, true); embers.push(p); }
-      ashes = []; var ac = narrow ? 12 : 22;
+      ashes = []; var ac = narrow ? config.ashes[0] : config.ashes[1];
       for (i = 0; i < ac; i++) { p = {}; resetAsh(p, true); ashes.push(p); }
-      glints = []; var gc = narrow ? 20 : 36;
+      glints = []; var gc = narrow ? config.glints[0] : config.glints[1];
       for (i = 0; i < gc; i++) { p = {}; resetGlint(p, true); glints.push(p); }
       streak = null; nextStreak = 0;
       if (reduceMQ.matches) ctx.clearRect(0, 0, W, H);
@@ -675,7 +675,7 @@
           ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
           ctx.drawImage(starSprite, x - 7, y - 7, 14, 14);
         }
-        if (streak.age >= streak.life) { streak = null; nextStreak = t + (W < 600 ? 4200 : 2600) + Math.random() * 4000; }
+        if (streak.age >= streak.life) { streak = null; nextStreak = t + (W < 600 ? config.streak[0] : config.streak[1]) + Math.random() * 4000; }
       }
       for (i = 0; i < glints.length; i++) {
         p = glints[i]; p.y += p.vy * dt; p.phase += dt * .8; p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt;
@@ -715,6 +715,14 @@
     if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onReduce); else if (reduceMQ.addListener) reduceMQ.addListener(onReduce);
   }
 
+  function setupReleaseParticles() {
+    setupSceneParticles("#fh-release-particles", "#fh-release", { embers: [12, 24], ashes: [12, 22], glints: [20, 36], streak: [4200, 2600] });
+  }
+
+  function setupManifestoParticles() {
+    setupSceneParticles("#fh-manifesto-particles", "#fh-manifesto", { embers: [14, 26], ashes: [8, 14], glints: [18, 30], streak: [5200, 3400] });
+  }
+
   function requestScrollUpdate() {
     if (scrollRaf) return;
     scrollRaf = window.requestAnimationFrame(function () { scrollRaf = 0; updateScroll(); });
@@ -727,6 +735,7 @@
   setupEmbers();
   setupRuinSparks();
   setupReleaseParticles();
+  setupManifestoParticles();
   setupHeroSpotlight();
   setupRipple();
   if ("MutationObserver" in window) new MutationObserver(applyLanguage).observe(doc, { attributes: true, attributeFilter: ["data-lang"] });
