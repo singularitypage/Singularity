@@ -16,6 +16,8 @@
   var heroPin = $(".fh-hero__pin");
   var heroSpot = $("#fh-hero-spotlight");
   var heroCue = $(".fh-scroll-cue");
+  var heroBeam = $(".fh-hero__beam");
+  var heroBgImg = $(".fh-hero__bg img");
   var heroSteps = $$("[data-hero-step]");
   var heroStep = -1;
   var artCards = $$(".fh-art");
@@ -113,6 +115,27 @@
       var base = parseFloat(window.getComputedStyle(fhTitleMain).fontSize);
       fhTitleMain.style.fontSize = (base * avail / need * .985).toFixed(2) + "px";
     }
+  }
+
+  // v13.16.8 — end the hero light beam on the tip of the tower in the background crop.
+  // The background uses object-fit: cover + parallax, so its tip Y is calculated from the
+  // actual rendered image box instead of relying on a fixed percentage of the viewport.
+  function syncHeroBeam() {
+    if (!hero || !heroBeam || !heroBgImg) return;
+    var rect = heroBgImg.getBoundingClientRect();
+    var bw = heroBgImg.clientWidth, bh = heroBgImg.clientHeight;
+    if (!bw || !bh || !rect.height) return;
+    var nw = heroBgImg.naturalWidth || 1536;
+    var nh = heroBgImg.naturalHeight || 2304;
+    var renderedH = Math.max(bh, bw * nh / nw);
+    var pos = (window.getComputedStyle(heroBgImg).objectPosition || "50% 50%").split(/\s+/);
+    var posY = parseFloat(pos[1]) / 100;
+    if (!isFinite(posY)) posY = .5;
+    var localTip = (bh - renderedH) * posY + (1118 / 2304) * renderedH;
+    var tipY = rect.top + (localTip / bh) * rect.height;
+    var beamTop = heroBeam.getBoundingClientRect().top;
+    var h = tipY - beamTop;
+    if (isFinite(h)) hero.style.setProperty("--fh-beam-height", Math.max(0, h).toFixed(2) + "px");
   }
 
   function applyLanguage() {
@@ -738,6 +761,11 @@
   setupManifestoParticles();
   setupHeroSpotlight();
   setupRipple();
+  syncHeroBeam();
+  if (heroBgImg) heroBgImg.addEventListener("load", syncHeroBeam);
+  window.addEventListener("resize", syncHeroBeam, { passive: true });
+  window.addEventListener("load", syncHeroBeam);
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", syncHeroBeam); else if (reduceMQ.addListener) reduceMQ.addListener(syncHeroBeam);
   if ("MutationObserver" in window) new MutationObserver(applyLanguage).observe(doc, { attributes: true, attributeFilter: ["data-lang"] });
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", requestScrollUpdate, { passive: true });

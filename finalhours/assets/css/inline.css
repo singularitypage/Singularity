@@ -550,7 +550,7 @@ main { display: block; }
 .fh-hero__beam { height: 80%; transform: translateY(calc(18lvh - var(--bd) * 38lvh)); }
 .fh-hero__bg img { object-position: center 52%; }
 .fh-hero__beam::after { content: ""; position: absolute; left: 50%; top: -10%; width: 9px; height: 108px; margin-left: -4.5px; border-radius: 50%; background: linear-gradient(to bottom, transparent, rgba(243,252,255,.96) 48%, transparent); filter: blur(4px); box-shadow: 0 0 18px rgba(124,236,255,.6); animation: fh-beam-run 4.1s linear infinite; pointer-events: none; }
-@keyframes fh-beam-run { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 82% { opacity: .8; } 100% { transform: translateY(70lvh); opacity: 0; } }
+@keyframes fh-beam-run { 0% { top: -10%; opacity: 0; } 12% { opacity: 1; } 82% { opacity: .8; } 100% { top: calc(100% - 108px); opacity: 0; } }
 .fh-hero__spotlight { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 40%), rgba(255,224,147,.2) 0%, rgba(124,236,255,.1) 38%, transparent 72%); mix-blend-mode: screen; }
 .fh-hero__pin:hover .fh-hero__spotlight { opacity: 1; }
 .fh-hero__aura { position: absolute; z-index: 3; left: 50%; bottom: 0; width: min(74vw, 800px); height: 48%; pointer-events: none; background: radial-gradient(ellipse at 50% 78%, rgba(255,215,132,.3) 0%, rgba(124,236,255,.1) 34%, transparent 66%); filter: blur(10px); opacity: calc(var(--boy) * .55 + var(--girl) * .45); transform: translateX(-50%) scale(calc(.78 + var(--girl) * .22)); transform-origin: 50% 100%; }
@@ -838,6 +838,11 @@ html, body { background: #040c17; }
 }
 .fh-hero.is-entered #fh-hero-title { margin-top: clamp(26px, 3.4vh, 34px); }
 .fh-title__main .fh-lambda { transform: translate(0.055em, -0.122em) scaleY(-1); }
+
+/* v13.16.8 — the hero beam ends on the tower tip (height measured from the background crop). */
+@media (prefers-reduced-motion: no-preference) {
+  .fh-hero__beam { height: var(--fh-beam-height, 80%); }
+}
 
 }
 #finalhours .fh-hero { margin-top: 0; }
