@@ -3442,3 +3442,33 @@ html.is-rewinding .chaos-reset>span:first-child{display:inline-block;animation:c
 /* v13.16.0 · the gun returns at once: original icon lights up, portal folds away. */
 .hand-mode.is-rewinding.gun-home .chaos-portal{opacity:0;transform:translateY(-50%) scale(.26) rotate(-28deg);}
 .hand-mode.is-rewinding.gun-home .parallax-frame .magic-hand{opacity:1;filter:saturate(1);}
+
+/* ═══════════════════════════════════════════════════════════════════
+   v13.16.10 · seamless chapter flow.
+   Every stage fades its background into the shared night colour at both
+   edges, so adjacent sections meet through a continuous gradient instead
+   of a hard horizontal cut. The picture, overlays and copy stay untouched:
+   the layer sits above illustrations and below the content.
+   ═══════════════════════════════════════════════════════════════════ */
+.scene-edge {
+  position: absolute;
+  inset: -1px 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #040812 0%, rgba(4,8,18,.88) 20%, rgba(4,8,18,.5) 52%, rgba(4,8,18,.16) 80%, rgba(4,8,18,0) 100%) top / 100% var(--scene-edge-h, clamp(96px, 16vh, 180px)) no-repeat,
+    linear-gradient(0deg, #040812 0%, rgba(4,8,18,.88) 20%, rgba(4,8,18,.5) 52%, rgba(4,8,18,.16) 80%, rgba(4,8,18,0) 100%) bottom / 100% var(--scene-edge-h, clamp(96px, 16vh, 180px)) no-repeat;
+}
+/* The orange Universe ends in its own lower padding; keep the dark hand-off clear of the copy. */
+#universe .scene-edge {
+  z-index: 0;
+  --scene-edge-h: clamp(64px, 8vw, 132px);
+  background: linear-gradient(0deg, #040812 0%, rgba(4,8,18,.88) 20%, rgba(4,8,18,.5) 52%, rgba(4,8,18,.16) 80%, rgba(4,8,18,0) 100%) bottom / 100% var(--scene-edge-h) no-repeat;
+}
+/* #book already has its own overlay at z-index 1; keep the book copy above the new fade layer. */
+#book .book-grid, #book .book-synopsis { z-index: 3; }
+/* Parallax fades into the Playlist, while the Playlist keeps its verified lower edge for Final Hours. */
+#playlist .scene-edge {
+  z-index: 2;
+  background: linear-gradient(180deg, #040812 0%, rgba(4,8,18,.88) 20%, rgba(4,8,18,.5) 52%, rgba(4,8,18,.16) 80%, rgba(4,8,18,0) 100%) top / 100% var(--scene-edge-h, clamp(96px, 16vh, 180px)) no-repeat;
+}
