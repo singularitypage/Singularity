@@ -844,6 +844,37 @@ html, body { background: #040c17; }
   .fh-hero__beam { height: var(--fh-beam-height, 80%); }
 }
 
+/* v13.16.9 — dissolve the hard seam between the Playlist section and the Final Hours hero.
+   The veil starts with the sampled bottom colours of Playlist and fades over the hero art. */
+.fh-hero__veil::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(160px, 26vh, 260px);
+  pointer-events: none;
+  background: linear-gradient(90deg, #10151b 0%, #0f141a 14%, #0d1117 28%, #0b0f15 42%, #090c12 56%, #080b10 70%, #06090e 84%, #05070c 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.97) 10%, rgba(0,0,0,.82) 30%, rgba(0,0,0,.52) 56%, rgba(0,0,0,.2) 80%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.97) 10%, rgba(0,0,0,.82) 30%, rgba(0,0,0,.52) 56%, rgba(0,0,0,.2) 80%, rgba(0,0,0,0) 100%);
+}
+/* Playlist gets darker towards the bottom on narrower viewports; follow its sampled edge colour. */
+@media (max-width: 1279px) {
+  .fh-hero__veil::before { background: linear-gradient(90deg, #0d1217 0%, #0b0e13 25%, #090c10 50%, #070a0e 75%, #05070b 100%); }
+}
+@media (max-width: 1055px) {
+  .fh-hero__veil::before { background: linear-gradient(90deg, #0c1016 0%, #0b0e13 25%, #090c10 50%, #06090d 75%, #04070b 100%); }
+}
+@media (max-width: 819px) {
+  .fh-hero__veil::before { background: linear-gradient(90deg, #0a0e13 0%, #090c11 25%, #080b0f 50%, #06090d 75%, #05070b 100%); }
+}
+@media (max-width: 639px) {
+  .fh-hero__veil::before { background: linear-gradient(90deg, #0a0d11 0%, #080c10 25%, #070a0e 50%, #06090c 75%, #04070a 100%); }
+}
+@media (max-width: 479px) {
+  .fh-hero__veil::before { background: linear-gradient(90deg, #080b0f 0%, #070a0e 25%, #06090c 50%, #05080b 75%, #04060a 100%); }
+}
+
 }
 #finalhours .fh-hero { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { #finalhours .fh-archive { height: auto !important; } }
