@@ -77,11 +77,6 @@
   text-transform: uppercase;
   text-shadow: none;
   white-space: nowrap;
-  animation: beyond-access-pulse 3.6s ease-in-out infinite;
-}
-@keyframes beyond-access-pulse {
-  0%, 100% { box-shadow: 0 0 18px rgba(255, 190, 83, .08), inset 0 1px 0 rgba(255, 255, 255, .08); }
-  50% { box-shadow: 0 0 30px rgba(255, 190, 83, .2), inset 0 1px 0 rgba(255, 255, 255, .12); }
 }
 .beyond-tagline {
   max-width: 860px;
@@ -143,8 +138,6 @@
   color: #e8f5ff;
   background: rgba(6, 19, 37, .62);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 10px 30px rgba(0, 0, 0, .18);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   font: 700 .87rem/1.15 var(--display);
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -402,6 +395,7 @@
 }
 .beyond-shots-grid { display: grid; gap: clamp(12px, 1.4vw, 18px); }
 .beyond-shots-grid--ui { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.beyond-shots-grid--episodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .beyond-shots-grid--scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .beyond-shot {
   position: relative;
@@ -420,7 +414,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(2, 8, 18, 0) 45%, rgba(2, 8, 18, .78) 100%);
+  background: linear-gradient(180deg, rgba(2, 8, 18, 0) 38%, rgba(2, 8, 18, .86) 100%);
   pointer-events: none;
 }
 .beyond-shot img {
@@ -447,15 +441,17 @@
   bottom: 0;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 28px 14px 13px;
+  gap: 5px 8px;
+  padding: 30px 14px 13px;
   color: #eaf7ff;
-  font: 600 9px/1.3 var(--mono);
-  letter-spacing: .15em;
+  font: 600 9px/1.35 var(--mono);
+  letter-spacing: .09em;
   text-transform: uppercase;
   pointer-events: none;
 }
+.beyond-shot__cap > * { min-width: 0; }
 .beyond-shot__num {
   display: inline-grid;
   place-items: center;
@@ -542,8 +538,6 @@
   border-radius: 24px;
   background: linear-gradient(150deg, rgba(7, 23, 43, .88), rgba(3, 12, 25, .93));
   box-shadow: 0 30px 70px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 .beyond-download-card::before {
   content: "";
@@ -625,8 +619,6 @@
   border-radius: 24px;
   background: radial-gradient(circle at 50% 22%, rgba(38, 111, 185, .38), rgba(3, 13, 28, .94) 68%);
   box-shadow: 0 30px 70px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .07);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   text-align: center;
 }
 .beyond-steam-card__glow {
@@ -806,7 +798,7 @@ html.beyond-lightbox-open body { overflow: hidden; }
 }
 @media (max-width: 720px) {
   .beyond-features { grid-template-columns: 1fr; }
-  .beyond-shots-grid--scenes { grid-template-columns: 1fr; }
+  .beyond-shots-grid--episodes, .beyond-shots-grid--scenes { grid-template-columns: 1fr; }
   .beyond-section { padding-left: 18px; padding-right: 18px; }
   .beyond-heading { font-size: clamp(2.2rem, 10vw, 4rem); }
   .beyond-code { font-size: 8.5px; letter-spacing: .12em; gap: 9px; }
@@ -833,7 +825,6 @@ html.beyond-lightbox-open body { overflow: hidden; }
   .beyond-stat b { font-size: 1.55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .beyond-access { animation: none; }
   .beyond-download-note.is-flash { animation: none; }
   .beyond-feature:hover,
   .beyond-shot:hover,

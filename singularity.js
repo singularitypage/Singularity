@@ -770,11 +770,14 @@
       try { gunAudio[name].pause(); gunAudio[name].currentTime = 0; } catch (e) {}
     });
   }
-  // Warm the small channels while idle on desktop; phones never fetch them.
-  if (window.innerWidth > 720) {
+  // Do not fetch the whole foley set on page load. Warm it only when the
+  // user shows intent by hovering, focusing, or pressing the gravity-gun
+  // control; phones still never fetch it until it is actually used.
+  if (handButton) {
     var warmGun = function () { Object.keys(GUN_SFX).forEach(gunChannel); };
-    if ('requestIdleCallback' in window) window.requestIdleCallback(warmGun, { timeout: 1800 });
-    else window.setTimeout(warmGun, 900);
+    handButton.addEventListener('pointerenter', warmGun, { once: true, passive: true });
+    handButton.addEventListener('focus', warmGun, { once: true });
+    handButton.addEventListener('click', warmGun, { once: true });
   }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
