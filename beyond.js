@@ -1,21 +1,7 @@
 /* «Сингулярность: За гранью» — ранний доступ.
-   Лайтбокс для настоящих скриншотов и мягкая подсказка у ещё не
-   подключённой кнопки скачивания. Зависимостей нет. */
+   Лайтбокс для настоящих скриншотов. Зависимостей нет. */
 (function () {
   'use strict';
-
-  /* ── Download button placeholder ───────────────────────────────────── */
-  var downloadButton = document.getElementById('beyond-download-button');
-  var downloadNote = document.getElementById('beyond-download-note');
-  if (downloadButton && downloadNote) {
-    downloadButton.addEventListener('click', function (event) {
-      if (!downloadButton.hasAttribute('data-beyond-download-pending')) return;
-      event.preventDefault();
-      downloadNote.classList.remove('is-flash');
-      void downloadNote.offsetWidth;
-      downloadNote.classList.add('is-flash');
-    });
-  }
 
   /* ── Lightbox ─────────────────────────────────────────────────────── */
   var dialog = document.getElementById('beyond-lightbox');

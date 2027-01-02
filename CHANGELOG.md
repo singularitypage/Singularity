@@ -1,3 +1,18 @@
+## v13.19.0 — 2 января 2027
+
+### Скачать игру: Windows, Linux и Steam Proton
+
+- **Блок загрузки переписан под сборку 0.3.0.** Заголовок «Забрать первую часть» заменён на «Скачать игру», лид сообщает о сборке Windows и двух сборках для Linux — нативной и через Steam Proton. Карточка показывает `v0.3.0`, платформы `Windows · Linux · Steam Proton` и три ряда:
+  - **Windows 10/11 x64** — `setup.exe · 160 MB`, ссылка на `SingularityVN-0.3.0-win64-setup.exe`;
+  - **Linux · Native** — `x86_64 · tar.bz2 · 162 MB`, ссылка на `SingularityVN-0.3.0-linux.tar.bz2`;
+  - **Linux · Proton** — бейдж `Steam Proton`, `x86_64 · tar.gz · 168 MB`, ссылка на `SingularityVN-0.3.0-linux-proton.tar.gz`.
+- **Прямые ссылки на GitHub Releases.** Кнопки ведут на ассеты релиза `v0.3.0` (`target="_blank"`, `rel="noopener"`), под карточкой — ссылка на страницу релиза, в шапке карточки — версия и платформы. Исходники игры — в репозитории `singularitypage/SingularityVN`.
+- **Заглушка удалена.** Убраны `data-beyond-download-pending`, `#beyond-download-button`, примечание `#beyond-download-note` и соответствующий обработчик в `beyond.js`; в скрипте остался только лайтбокс.
+- **Стили.** Добавлены `.beyond-download-list`, `.beyond-download-item`, `.beyond-download-item__info`, `.beyond-download-item__title`, `.beyond-download-item__meta`, `.beyond-proton-badge`, `.beyond-release-link`; на ≤620 px ряды складываются в колонку, кнопка занимает всю ширину.
+- **19 языков.** Заголовок и лид переведены на все локали через `data-t`; кнопки «Скачать» используют существующие переводы.
+- **Проверка.** Локальный headless Chrome (1440×1000, 1024×1000, 768×1000, 390×844, 320×780): горизонтального переполнения нет; три платформенных ряда на месте; все 19 языков без пустых строк; переключение языка, лайтбокс (12 кадров) и его закрытие работают; JS-исключений нет; три ассета, страница релиза и репозиторий отвечают 200.
+- **Версия:** v13.19.0, `beyond.css?v=3`, `beyond.js?v=2`, `visitor-counter.js?v=3`; `singularity.css` и `singularity.js` без изменений.
+
 ## v13.18.0 — 2 января 2027
 
 ### Скорость и настоящие эпизоды

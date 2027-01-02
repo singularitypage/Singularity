@@ -782,6 +782,77 @@ html.beyond-lightbox-open body { overflow: hidden; }
   transition-delay: var(--delay, 0s), var(--delay, 0s), 0s, 0s;
 }
 
+
+.beyond-download-list {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin-top: clamp(24px, 3vw, 34px);
+}
+.beyond-download-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(146, 214, 255, .14);
+  border-radius: 14px;
+  background: rgba(3, 14, 27, .42);
+}
+.beyond-download-item__info { min-width: 0; }
+.beyond-download-item__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #f4fbff;
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.beyond-download-item__meta {
+  display: block;
+  margin-top: 4px;
+  color: rgba(157, 198, 229, .7);
+  font: 600 9px/1.45 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.beyond-download-item .beyond-download-btn {
+  position: relative;
+  flex: 0 0 auto;
+  margin-top: 0;
+  min-width: 142px;
+  padding: 12px 20px;
+}
+.beyond-proton-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 194, 102, .38);
+  border-radius: 999px;
+  color: #f0c574;
+  font: 600 9px/1.3 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.beyond-release-link {
+  position: relative;
+  margin: 14px 0 0;
+  color: rgba(190, 217, 239, .66);
+  font: 500 10px/1.5 var(--mono);
+  letter-spacing: .02em;
+}
+.beyond-release-link a {
+  color: rgba(255, 224, 160, .88);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Responsive ---------------------------------------------------------- */
 @media (max-width: 1120px) {
   .beyond-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -824,6 +895,12 @@ html.beyond-lightbox-open body { overflow: hidden; }
   .beyond-stats { max-width: 360px; gap: 13px 16px; }
   .beyond-stat b { font-size: 1.55rem; }
 }
+
+@media (max-width: 620px) {
+  .beyond-download-item { flex-direction: column; align-items: stretch; }
+  .beyond-download-item .beyond-download-btn { width: 100%; min-width: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .beyond-download-note.is-flash { animation: none; }
   .beyond-feature:hover,
