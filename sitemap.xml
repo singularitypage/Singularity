@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://singularityofficial.ru/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,6 +13,10 @@
     <image:image>
       <image:loc>https://singularityofficial.ru/assets/singularity_viktor.png</image:loc>
       <image:title>Сингулярность — ключевой арт</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://singularityofficial.ru/assets/beyond/ui-menu.webp</image:loc>
+      <image:title>Сингулярность: За гранью — ранний доступ</image:title>
     </image:image>
   </url>
   <url>
